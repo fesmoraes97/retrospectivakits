@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 277.44">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #232323;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <path class="cls-1" d="M399.35,103.41l-137.36,37.61c-48.93,11.32-92.2,28.18-131.7,13.2-56.37-22.53-54.48-86.54-13.1-154.23-73.34,62.03-206.93,257.74-28.18,276.5,22.53,3.77,63.91-3.77,109.07-22.53l201.27-84.66L800,3.77l-351.83,88.43-48.82,11.21h0Z"/>
+  </g>
+</svg>

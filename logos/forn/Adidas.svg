@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 502.31">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #232323;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <g>
+      <polygon class="cls-1" points="800 502.31 510.09 0 354.81 89.57 592.96 502.31 800 502.31"/>
+      <polygon class="cls-1" points="523.77 502.31 332.29 170.83 177.01 260.41 316.73 502.31 523.77 502.31"/>
+      <polygon class="cls-1" points="247.8 502.31 155.28 341.94 0 431.51 40.76 502.31 247.8 502.31"/>
+    </g>
+  </g>
+</svg>

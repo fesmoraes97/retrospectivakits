@@ -1,0 +1,1586 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Retrospectiva Kits 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: deck horizontal com snap; cada slide ocupa a tela e, no celular, rola na vertical por dentro. */
+  @font-face { font-family: "Balboa"; src: url("fonts/balboa-condensed.otf") format("opentype"); font-display: swap; }
+  @font-face { font-family: "Revoir"; src: url("fonts/RevoirNuvo-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Revoir"; src: url("fonts/RevoirNuvo-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Stage"; src: url("fonts/StageGrotesk-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Stage"; src: url("fonts/StageGrotesk-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Stage"; src: url("fonts/StageGrotesk-Black.otf") format("opentype"); font-weight: 900; font-display: swap; }
+
+  :root {
+    --navy: #131428;
+    --navy-2: #1d2040;
+    --royal: #2a3ad0;
+    --lime: #c7ff00;
+    --white: #ffffff;
+    --paper: #f3f4f7;
+    --line: #dcdee6;
+    --muted: #5d6178;
+    --gold: #d9a82b;
+    --silver: #aeb5c0;
+    --display: "Balboa", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --wide: "Revoir", "Arial Black", "Helvetica Neue", sans-serif;
+    --body: "Stage", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  html, body { height: 100%; }
+  body { background: var(--navy); color: var(--navy); font-family: var(--body); overflow: hidden; }
+
+  .deck { position: fixed; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; overflow-x: hidden; position: relative; }
+  .s-light { background-color: var(--white); background-image: linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px); background-size: 28px 28px; color: var(--navy); }
+  .s-dark { background: radial-gradient(ellipse at 50% 45%, var(--royal) 0%, #1d2690 38%, var(--navy) 85%); color: var(--white); }
+  .frame {
+    min-height: 100%; max-width: 1360px; margin: 0 auto; box-sizing: border-box;
+    display: grid; grid-template-rows: auto 1fr; gap: clamp(12px, 2.4vh, 28px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(18px, env(safe-area-inset-top, 0px)) calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 900px) { .frame { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
+
+  .sh { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { height: clamp(28px, 5vh, 44px); width: auto; color: var(--navy); flex: none; }
+  .s-dark .logo { color: var(--white); }
+  .chip { font-family: var(--wide); font-weight: 700; font-size: clamp(10px, 1.6vh, 13px); text-transform: uppercase; letter-spacing: .04em; background: var(--white); color: var(--navy); border: 1px solid var(--line); padding: 7px 12px; border-radius: 6px; white-space: nowrap; }
+  .s-dark .chip { background: var(--lime); border-color: var(--lime); }
+
+  .sb { display: grid; gap: clamp(16px, 3vw, 48px); align-items: center; align-content: center; }
+  .sb.split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .sb.split-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lead { display: grid; gap: clamp(10px, 2vh, 20px); align-content: center; min-width: 0; }
+  h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.02; letter-spacing: .005em; text-wrap: balance; padding-top: .06em; }
+  h1 { font-size: clamp(3rem, min(9vw, 12.5vh), 8.5rem); }
+  h2 { font-size: clamp(2.3rem, min(5.6vw, 9vh), 5.6rem); }
+  .lime { color: var(--lime); }
+  .s-light .hl { background-image: linear-gradient(var(--lime), var(--lime)); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .lead p, .p { margin: 0; font-size: clamp(1rem, min(1.4vw, 2.3vh), 1.3rem); line-height: 1.45; max-width: 46ch; }
+  .s-dark .lead p { color: #dfe3ff; }
+  .note { margin: 0; font-size: clamp(.78rem, 1.6vh, .9rem); color: var(--muted); line-height: 1.4; max-width: 60ch; }
+  .s-dark .note { color: #b9bfe6; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* camisas */
+  .kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--kw, 140px), 1fr)); gap: clamp(10px, 1.6vw, 20px); }
+  .kit { margin: 0; display: grid; gap: 6px; justify-items: center; text-align: center; position: relative; min-width: 0; }
+  .kit img { width: 100%; max-width: 220px; height: var(--kh, min(24vh, 190px)); object-fit: contain; filter: drop-shadow(0 6px 10px rgba(19, 20, 40, .16)); }
+  .kit figcaption { display: grid; gap: 2px; font-size: clamp(.78rem, 1.7vh, .95rem); line-height: 1.25; }
+  .kit b { font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(.68rem, 1.5vh, .82rem); letter-spacing: .03em; }
+  .kit .st { font-weight: 700; }
+  .kit.hero img { max-width: min(100%, 520px); }
+  .kit .sub { font-size: .82em; color: var(--muted); }
+  .s-dark .kit .st { color: var(--lime); }
+  .rank { position: absolute; top: 0; left: 4px; font-family: var(--display); font-size: clamp(1.6rem, 4vh, 2.4rem); line-height: 1; color: var(--navy); background: var(--lime); padding: 2px 7px 0; border-radius: 4px; }
+  .k10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pill { display: inline-block; font-family: var(--wide); font-weight: 700; font-size: .7rem; padding: 3px 7px; border-radius: 4px; background: var(--navy); color: var(--lime); text-transform: uppercase; letter-spacing: .03em; }
+
+  /* números grandes */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+  .tile { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: clamp(14px, 2.4vh, 22px); display: grid; gap: 4px; align-content: start; }
+  @media (min-width: 821px) { .tiles.t7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.t7 > :first-child { grid-row: span 2; align-content: center; } .tiles.t7 > :first-child .big { font-size: clamp(4rem, min(10vw, 17vh), 9rem); } }
+  .tile.on { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .big { font-family: var(--display); font-size: clamp(3rem, min(7vw, 11vh), 6rem); line-height: .95; font-variant-numeric: tabular-nums; }
+  .tile.on .big { color: var(--lime); }
+  .tile-l { font-family: var(--wide); font-weight: 700; font-size: clamp(.68rem, 1.5vh, .8rem); text-transform: uppercase; letter-spacing: .04em; }
+  .tile-s { font-size: clamp(.8rem, 1.7vh, .92rem); color: var(--muted); }
+  .tile.on .tile-s { color: #c9cdf0; }
+
+  /* barras */
+  .bars { display: grid; gap: clamp(4px, .8vh, 8px); min-width: 0; }
+  .bar { display: grid; grid-template-columns: minmax(96px, 30%) 1fr 3.4em; align-items: center; gap: 10px; font-size: clamp(.78rem, 1.7vh, .95rem); }
+  .bar-l { display: flex; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+  .bar-t { height: clamp(10px, 1.9vh, 18px); background: var(--paper); border-radius: 3px; overflow: hidden; }
+  .s-dark .bar-t { background: rgba(255, 255, 255, .12); }
+  .bar-f { display: block; height: 100%; background: var(--navy); border-radius: 3px; }
+  .s-dark .bar-f { background: var(--lime); }
+  .bar.hi .bar-f { background: var(--lime); box-shadow: inset 0 0 0 1px var(--navy); }
+  .bar-v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sw { width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--line); flex: none; }
+  .bars h3, .blk h3 { margin: 0 0 4px; font-family: var(--wide); font-weight: 700; font-size: clamp(.72rem, 1.6vh, .85rem); text-transform: uppercase; letter-spacing: .04em; }
+  .blk { display: grid; gap: 10px; align-content: start; min-width: 0; }
+
+  .stack { display: grid; gap: 14px; }
+  .stack-row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; font-family: var(--wide); font-weight: 700; font-size: .78rem; text-transform: uppercase; }
+  .stack-t { display: flex; height: clamp(40px, 7vh, 64px); border-radius: 6px; overflow: hidden; }
+  .stack-s { width: calc(var(--p, 0) * 1%); display: grid; place-items: center; font-family: var(--display); font-size: clamp(1.1rem, 3vh, 1.9rem); color: var(--white); overflow: hidden; white-space: nowrap; min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* gráficos svg */
+  .chart { width: 100%; min-width: 0; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--body); font-size: 12px; fill: var(--muted); }
+  .s-dark .chart text { fill: #c9cdf0; }
+  .chart .grid { stroke: var(--line); }
+  .s-dark .chart .grid { stroke: rgba(255, 255, 255, .14); }
+  .chart .band { fill: var(--lime); opacity: .22; }
+  .s-dark .chart .band { opacity: .14; }
+  .chart .band-t { font-family: var(--wide); font-weight: 700; font-size: 11px; text-transform: uppercase; fill: var(--navy); }
+  .s-dark .chart .band-t { fill: var(--lime); }
+
+  /* liderança */
+  .strip { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 4px; }
+  .cell { display: grid; place-items: center; align-content: center; height: clamp(44px, 8vh, 70px); border-radius: 5px; font-family: var(--wide); font-weight: 700; font-size: clamp(.62rem, 1.4vh, .8rem); border: 1px solid var(--line); line-height: 1.1; }
+  .cell small { font-family: var(--body); font-weight: 400; font-size: .66rem; opacity: .8; }
+
+  /* tabelas */
+  .tw { overflow-x: auto; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(.74rem, 1.65vh, .92rem); font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-family: var(--wide); font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .03em; padding: 5px 8px; border-bottom: 2px solid var(--navy); white-space: nowrap; }
+  td { padding: clamp(3px, .55vh, 6px) 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.n, th.n { text-align: right; }
+  tr.g4 td:first-child { box-shadow: inset 4px 0 0 var(--lime); }
+  tr.z4 td:first-child { box-shadow: inset 4px 0 0 #e0444f; }
+  tr.champ td { font-weight: 700; }
+  .t2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+
+  /* placar */
+  .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+  .score img { width: 100%; height: clamp(60px, 13vh, 120px); object-fit: contain; }
+  .score .sc { font-family: var(--display); font-size: clamp(1.8rem, 5vh, 3rem); background: var(--navy); color: var(--white); padding: 2px 12px 0; border-radius: 6px; white-space: nowrap; }
+  .match { display: grid; gap: 4px; text-align: center; font-size: .82rem; }
+  .match b { font-family: var(--wide); font-size: .72rem; text-transform: uppercase; }
+  .matches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); }
+
+  /* clubes */
+  .clubs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+  .club { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; min-width: 0; }
+  .club img { width: 100%; height: clamp(52px, 10vh, 104px); object-fit: contain; }
+  .club b { font-family: var(--wide); font-weight: 700; font-size: clamp(.64rem, 1.45vh, .78rem); text-transform: uppercase; }
+  .club dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; width: 100%; font-size: clamp(.68rem, 1.45vh, .8rem); }
+  .club dt { color: var(--muted); text-align: left; }
+  .club dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .club .top { font-size: clamp(.66rem, 1.4vh, .76rem); color: var(--muted); }
+
+  /* clube a clube */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: clamp(10px, 1.8vh, 18px) clamp(12px, 1.4vw, 20px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(12px, 1.6vw, 24px); align-items: center; min-width: 0; }
+  .card-i { display: grid; gap: clamp(6px, 1.3vh, 12px); min-width: 0; }
+  .card-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .card-h img { width: clamp(30px, 5.6vh, 48px); height: clamp(30px, 5.6vh, 48px); object-fit: contain; flex: none; }
+  .card-h div { display: grid; min-width: 0; }
+  .card-h b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(.74rem, 1.75vh, .95rem); letter-spacing: .02em; }
+  .card-h div span { font-size: clamp(.7rem, 1.5vh, .82rem); color: var(--muted); }
+  .pos { margin-left: auto; font-family: var(--display); font-size: clamp(1.5rem, 4.2vh, 2.4rem); line-height: 1; background: var(--lime); color: var(--navy); padding: 3px 8px 0; border-radius: 5px; flex: none; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(2px, .55vh, 6px) 12px; font-size: clamp(.7rem, 1.55vh, .86rem); }
+  .card dt { color: var(--muted); white-space: nowrap; }
+  .card dd { margin: 0; text-align: right; font-weight: 700; }
+  .ck { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 6px; align-items: end; --ch: min(19vh, 150px); }
+  .ck.two { --ch: min(8.4vh, 76px); }
+  .ck figure { margin: 0; display: grid; gap: 2px; justify-items: center; text-align: center; min-width: 0; }
+  .ck img { width: 100%; height: var(--ch); object-fit: contain; filter: drop-shadow(0 4px 7px rgba(19, 20, 40, .16)); }
+  .ck figcaption { display: grid; font-size: clamp(.58rem, 1.3vh, .72rem); line-height: 1.2; color: var(--muted); }
+  .ck figcaption b { font-weight: 700; color: var(--navy); }
+
+  /* patches */
+  .pt-sb { grid-template-rows: auto minmax(0, 1fr); align-content: center; gap: clamp(12px, 2.4vh, 26px); }
+  .pt-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: clamp(20px, 4vw, 64px); align-items: end; }
+  .pt-lead h2 { grid-row: span 2; }
+  .pt-lead p { margin: 0; }
+  .ptc { display: grid; grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); --ph: min(12.5vh, 112px); }
+  .pt { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: clamp(6px, 1.1vh, 10px) 6px clamp(5px, .9vh, 8px); display: grid; grid-template-rows: var(--ph) auto; gap: clamp(4px, .8vh, 8px); min-width: 0; }
+  .s-dark .pt { border-color: transparent; }
+  .pt > img { width: 100%; height: var(--ph); object-fit: contain; }
+  .pt figcaption { display: grid; gap: 1px; justify-items: center; text-align: center; color: var(--navy); }
+  .pt-c { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 3px 5px; }
+  .pt-c img { width: clamp(16px, 2.8vh, 24px); height: clamp(16px, 2.8vh, 24px); object-fit: contain; }
+  .pt.wide { grid-column: span 2; }
+  .pt-t { font-size: clamp(.56rem, 1.25vh, .7rem); line-height: 1.15; color: var(--muted); }
+  /* roda das fornecedoras */
+  .roda { width: 100%; max-width: min(100%, 60vh, 580px); justify-self: center; display: grid; gap: clamp(6px, 1.4vh, 14px); }
+  .roda .antes { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 22px; opacity: .5; filter: grayscale(1); }
+  .roda .antes > b { flex-basis: 100%; text-align: center; font-family: var(--wide); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .roda .old { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .roda .old .cr { width: 30px; height: 30px; object-fit: contain; }
+  .roda .old .fl { width: 64px; height: 22px; object-fit: contain; }
+  .roda svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .roda .seg-f { fill: var(--navy); }
+  .roda .seg-f.alt { fill: #2b2f5e; }
+  .roda .lead .seg-f { fill: var(--lime); }
+  .roda .seg-l { filter: brightness(0) invert(1); }
+  .roda .lead .seg-l { filter: none; }
+  .roda .mid-c { fill: var(--white); stroke: var(--line); }
+  .roda .mid { --lg-outline: var(--navy); --lg-accent: var(--lime); }
+  .roda .mid-n { font-family: var(--display); font-size: 40px; fill: var(--navy); }
+  .roda .mid-t { font-family: var(--wide); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; fill: var(--muted); }
+  .roda .crest { filter: drop-shadow(0 2px 3px rgba(19, 20, 40, .18)); }
+
+  /* linha do tempo */
+  .tl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); position: relative; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--kh2, min(22vh, 170px)) + 22px); height: 3px; background: var(--lime); }
+  .ev { display: grid; gap: 8px; justify-items: start; position: relative; min-width: 0; }
+  .ev img { width: 100%; height: var(--kh2, min(22vh, 170px)); object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3)); }
+  .ev .rd { font-family: var(--display); font-size: clamp(1.3rem, 3.4vh, 2rem); background: var(--lime); color: var(--navy); padding: 2px 8px 0; border-radius: 4px; line-height: 1; position: relative; z-index: 1; }
+  .ev h3 { margin: 0; font-family: var(--wide); font-weight: 700; font-size: clamp(.74rem, 1.7vh, .9rem); text-transform: uppercase; }
+  .ev p { margin: 0; font-size: clamp(.78rem, 1.75vh, .92rem); line-height: 1.4; color: #dfe3ff; }
+
+  .list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: clamp(.8rem, 1.75vh, .95rem); line-height: 1.4; columns: 2; column-gap: 36px; }
+  .list li { break-inside: avoid; margin-bottom: 6px; }
+
+  .wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, .8vw, 12px); }
+  .wall img { width: 100%; height: auto; max-height: 15vh; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(10px, 2vw, 28px); align-items: center; }
+  .vs-arrow { font-family: var(--display); font-size: clamp(2.4rem, 7vh, 4.4rem); color: var(--lime); }
+  .badge-ic { width: 54px; height: 48px; flex: none; }
+  .selos { display: grid; gap: 14px; }
+  .selo { display: flex; gap: 14px; align-items: center; font-size: clamp(.9rem, 1.9vh, 1.05rem); line-height: 1.35; }
+  .vde { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .vde div { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 10px; padding: 14px 6px; display: grid; gap: 2px; }
+  .vde span { font-family: var(--wide); font-weight: 700; font-size: .72rem; text-transform: uppercase; color: #c9cdf0; }
+
+  /* navegação */
+  .nav { position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; background: var(--navy); color: var(--white); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 5px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+  .nav button { appearance: none; border: 0; background: transparent; color: inherit; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .nav button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .nav svg { width: 20px; height: 20px; }
+  .count { font-family: var(--wide); font-weight: 700; font-size: .8rem; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .prog { position: fixed; z-index: 10; left: 0; top: env(safe-area-inset-top, 0px); height: 4px; background: var(--lime); width: 0; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .hint { font-size: .85rem; color: #b9bfe6; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .prog { transition: width .3s ease-out; }
+  }
+
+
+  /* texto */
+  p, li, h3, figcaption span, .tile-s, .note { text-wrap: pretty; }
+
+  /* logo monocromático nos slides escuros: sem contorno, verde vira branco */
+  .s-dark { --lg-accent: #ffffff; --lg-outline: transparent; }
+
+  /* ---------- motion, no espírito do Wrapped ---------- */
+  :root { --spring: cubic-bezier(.34, 1.56, .64, 1); --out: cubic-bezier(.16, 1, .3, 1); }
+  .s-dark::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background-size: 180% 180%; background-position: 0% 0%;
+    background-image: radial-gradient(circle at 30% 35%, rgba(199, 255, 0, .16), transparent 22%), radial-gradient(circle at 70% 65%, rgba(90, 120, 255, .55), transparent 30%); }
+  .deco { position: absolute; z-index: 0; pointer-events: none; width: var(--ds, 34vmin); height: auto; opacity: .9; }
+  .s-light .deco { fill: none; stroke: var(--lime); stroke-width: 2.2; }
+  .s-dark .deco { --lg-outline: transparent; --lg-accent: rgba(255, 255, 255, .09); }
+  .deco.p0 { top: 6%; right: -6vmin; transform: rotate(14deg); }
+  .deco.p1 { bottom: 4%; right: -4vmin; transform: rotate(-12deg); --ds: 40vmin; }
+  .deco.p2 { top: 18%; right: 3vw; transform: rotate(-22deg); --ds: 22vmin; }
+  .deco.p3 { bottom: 10%; right: 22vw; transform: rotate(8deg); --ds: 18vmin; }
+  .deco.p4 { top: 4%; right: 30vw; transform: rotate(28deg); --ds: 14vmin; }
+  .slide > .frame { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .s-dark::before { animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+    /* cada slide tem seu par de animações: título (--t) e itens (--e) */
+    [data-fx="rise"] { --t: tRise; --e: ePop; }
+    [data-fx="zoom"] { --t: tZoom; --e: eZoom; }
+    [data-fx="left"] { --t: tLeft; --e: eRight; }
+    [data-fx="drop"] { --t: tDrop; --e: eDrop; }
+    [data-fx="flip"] { --t: tFlip; --e: eFlip; }
+    [data-fx="track"] { --t: tTrack; --e: eFan; }
+    .motion .in .deco { animation: var(--deco, decoSpin) 1.4s .1s var(--out) both, decoFloat 7s 1.6s ease-in-out infinite alternate; }
+    @keyframes decoSpin { from { opacity: 0; scale: .4; rotate: -90deg; } to { opacity: .9; scale: 1; rotate: 0deg; } }
+    @keyframes decoFloat { from { translate: 0 0; } to { translate: 0 -14px; } }
+    @keyframes tRise { from { opacity: 0; transform: translateY(.5em); } to { opacity: 1; transform: none; } }
+    @keyframes tZoom { from { opacity: 0; transform: scale(1.35); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes tLeft { from { opacity: 0; transform: translateX(-12%) skewX(-10deg); } to { opacity: 1; transform: none; } }
+    @keyframes tDrop { 0% { opacity: 0; transform: translateY(-70%); } 60% { opacity: 1; transform: translateY(6%); } 100% { opacity: 1; transform: none; } }
+    @keyframes tFlip { from { opacity: 0; transform: perspective(600px) rotateX(-85deg); transform-origin: 50% 0; } to { opacity: 1; transform: none; } }
+    @keyframes tTrack { from { opacity: 0; letter-spacing: .35em; filter: blur(4px); } to { opacity: 1; letter-spacing: .005em; filter: none; } }
+    @keyframes ePop { from { opacity: 0; transform: translateY(46px) rotate(var(--r, -7deg)) scale(.72); } to { opacity: 1; transform: none; } }
+    @keyframes eZoom { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+    @keyframes eRight { from { opacity: 0; transform: translateX(80px) rotate(4deg); } to { opacity: 1; transform: none; } }
+    @keyframes eDrop { from { opacity: 0; transform: translateY(-70px) rotate(var(--r, -10deg)); } to { opacity: 1; transform: none; } }
+    @keyframes eFlip { from { opacity: 0; transform: perspective(500px) rotateY(80deg); } to { opacity: 1; transform: none; } }
+    @keyframes eFan { from { opacity: 0; transform: translateY(30px) rotate(calc(var(--r, -7deg) * 3)) scale(.85); transform-origin: 50% 120%; } to { opacity: 1; transform: none; } }
+
+    /* antes de entrar, o conteúdo animável espera fora de cena */
+    .motion .slide:not(.in) :is(.pt, .card, .roda .seg, .roda .crest, .roda .mid, .roda .antes, .deco, h1, h2, .lead p, .p, .note, .hint, .kit, .bar, .bars h3, .blk h3, .tile, .cell, .club, .ev, .wall img, .match, .vde > div, .stack-row, .chart, .tw, .list li, .selo, .legend, .vs > *, .chip, .tl, .swap, .pair) { opacity: 0; }
+
+    .motion .in :is(h1, h2) { animation: var(--t, tRise) .9s .15s var(--out) both; }
+    .motion .in .chip { animation: slideL .7s .2s var(--out) both; }
+    .motion .in :is(.lead p, .p, .note, .hint, .bars h3, .blk h3, .legend, .chart, .tw) { animation: fadeUp .7s .5s var(--out) both; }
+    .motion .in .hl { animation: wipe .7s .7s cubic-bezier(.7, 0, .3, 1) both; }
+    .motion .in .kit { animation: var(--e, ePop) .8s calc(.45s + var(--i, 0) * 75ms) var(--spring) both; }
+    .motion .in .tile { animation: var(--e, ePop) .75s calc(.4s + var(--i, 0) * 80ms) var(--spring) both; }
+    .motion .in .bar { animation: fadeUp .5s calc(.45s + var(--i, 0) * 40ms) var(--out) both; }
+    .motion .in .bar-f { transform-origin: left; animation: growX 1s calc(.55s + var(--i, 0) * 40ms) var(--out) both; }
+    .motion .in .stack-row { animation: fadeUp .6s calc(.45s + var(--i, 0) * 120ms) var(--out) both; }
+    .motion .in .stack-s { transform-origin: left; animation: growX .9s calc(.6s + var(--i, 0) * 120ms) var(--out) both; }
+    .motion .in .chart rect.col { transform-box: fill-box; transform-origin: bottom; animation: growY .7s calc(.6s + var(--i, 0) * 22ms) var(--out) both; }
+    .motion .in .cell { animation: flip .55s calc(.5s + var(--i, 0) * 28ms) var(--out) both; }
+    .motion .in .pt { animation: ePop .6s calc(.45s + var(--i, 0) * 45ms) var(--spring) both; }
+    .motion .in .card { animation: var(--e, ePop) .7s calc(.4s + var(--i, 0) * 90ms) var(--spring) both; }
+    .motion .in .roda .seg { transform-box: view-box; transform-origin: 50% 50%; animation: segIn .8s calc(.35s + var(--i, 0) * 70ms) var(--out) both; }
+    .motion .in .roda .crest { transform-box: fill-box; transform-origin: 50% 50%; animation: crestIn .6s calc(1s + var(--i, 0) * 40ms) var(--spring) both; }
+    .motion .in .roda .antes { animation: tRise .6s 1.5s var(--out) both; }
+    .motion .in .roda .mid { transform-box: view-box; transform-origin: 50% 50%; animation: crestIn .7s .3s var(--spring) both; }
+    @keyframes segIn { from { opacity: 0; transform: rotate(-30deg) scale(.7); } to { opacity: 1; transform: none; } }
+    @keyframes crestIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+    .motion .in .club { animation: var(--e, ePop) .7s calc(.4s + var(--i, 0) * 60ms) var(--spring) both; }
+    .motion .in .tl { animation: fadeUp .4s .3s ease-out both; }
+    .motion .in .tl::before { transform-origin: left; animation: growX 1.2s .4s var(--out) both; }
+    .motion .in .ev { animation: rise .8s calc(.5s + var(--i, 0) * 130ms) var(--spring) both; }
+    .motion .in :is(.match, .vde > div, .selo, .vs > *, .swap, .pair) { animation: var(--e, ePop) .75s calc(.5s + var(--i, 0) * 110ms) var(--spring) both; }
+    .motion .in .list li { animation: fadeUp .5s calc(.4s + var(--i, 0) * 45ms) var(--out) both; }
+    .motion .in .wall img { animation: drop .9s calc(.45s + var(--i, 0) * 55ms) var(--spring) both, float 3.6s calc(2s + var(--i, 0) * 170ms) ease-in-out infinite alternate; }
+    .motion .in .rank { animation: pop .6s calc(.9s + var(--i, 0) * 75ms) var(--spring) both; }
+
+    .kit img, .club img { transition: transform .35s var(--spring); }
+    .kit:hover img, .club:hover img { transform: translateY(-8px) rotate(-3deg) scale(1.04); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes slideL { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: translateY(46px) rotate(var(--r, -7deg)) scale(.72); } to { opacity: 1; transform: none; } }
+    @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes flip { from { opacity: 0; transform: perspective(400px) rotateY(95deg); } to { opacity: 1; transform: none; } }
+    @keyframes wipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+    @keyframes drop { from { opacity: 0; transform: translateY(-80px) rotate(var(--r, -10deg)); } to { opacity: 1; transform: none; } }
+    @keyframes float { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-7px) rotate(2deg); } }
+  }
+
+  /* telas baixas (notebook): tudo um pouco mais compacto para caber sem rolar */
+  @media (min-width: 821px) and (max-height: 720px) {
+    .frame { gap: 10px; padding-block: max(12px, env(safe-area-inset-top, 0px)) calc(68px + env(safe-area-inset-bottom, 0px)); }
+    h1 { font-size: clamp(2.6rem, 11vh, 7rem); }
+    h2 { font-size: clamp(2rem, 8vh, 4.6rem); }
+    .sb { gap: clamp(12px, 2vw, 32px); }
+    .lead { gap: 8px; }
+    .wall img { max-height: 13vh; }
+    .club img { height: 8.5vh; }
+    .club { padding: 6px 8px; gap: 3px; }
+    .clubs { gap: 8px; }
+    .list { gap: 4px; }
+    .list li { margin-bottom: 3px; }
+    .nav { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* ---------- celular: telas próprias (.m-only), montadas pelo script; cada uma ocupa a tela inteira, sem rolagem ---------- */
+  @media (min-width: 821px) { .slide.m-only { display: none; } }
+  @media (max-width: 820px) {
+    .slide.d-only, .nav { display: none; }
+    .deck { -webkit-tap-highlight-color: transparent; }
+    .prog { height: 3px; }
+    .frame {
+      height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); gap: clamp(12px, 2.2svh, 22px);
+      padding: max(14px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+    }
+    .logo { height: 30px; }
+    .chip { font-size: 10px; padding: 6px 9px; }
+
+    .m-sb { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: clamp(12px, 2.3svh, 22px); min-height: 0; }
+    .m-sb > * { flex: none; min-width: 0; }
+    .m-sb > .m-fill { flex: 1 1 0; min-height: 0; }
+    .m-only h1 { font-size: clamp(2.8rem, 14.5vw, 4.8rem); }
+    .m-only h2 { font-size: clamp(2.15rem, 10.6vw, 3.5rem); }
+    .m-only h2.h2c { font-size: clamp(1.55rem, 7.4vw, 2.4rem); }
+    .m-only .lead { gap: 10px; }
+    .m-only .lead p, .m-only .p, .m-sb > p:not(.note):not(.hint) { font-size: clamp(.95rem, 4.15vw, 1.12rem); line-height: 1.42; max-width: none !important; }
+    .m-only .note { font-size: clamp(.8rem, 3.5vw, .92rem); max-width: none; }
+    .m-only .hint { text-align: center; }
+
+    /* camisas em grade que preenche a altura */
+    .m-sb > .kits.m-fill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 2svh, 18px) 12px; }
+    .kits.m-fill > .kit:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .kits.m-fill.solo { grid-template-columns: minmax(0, 1fr); }
+    .kits.m-fill.rows { grid-template-columns: minmax(0, 1fr); }
+    .kits.m-fill.rows > .kit, .kits.m-fill.rows > .kit:last-child:nth-child(odd) { grid-column: auto; grid-template-columns: minmax(0, 56%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; column-gap: 16px; }
+    .kits.m-fill.rows .kit figcaption { font-size: clamp(.86rem, 3.8vw, 1rem); gap: 3px; }
+    .kits.m-fill.rows .kit b { font-size: clamp(.74rem, 3.3vw, .86rem); }
+    .pairs { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+    .pair { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; min-height: 0; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 14px; }
+    .pair .kit { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+    .pair .kit img { height: 100%; min-height: 0; width: 100%; max-width: none; }
+    .m-fill .kit, .kit.m-fill { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; justify-items: center; }
+    .m-fill .kit img, .kit.m-fill img { width: 100%; max-width: none; height: 100%; min-height: 0; }
+    .m-fill .kit figcaption { font-size: clamp(.78rem, 3.4vw, .9rem); }
+    .m-fill .rank { font-size: 1.9rem; }
+
+    /* capa */
+    .m-sb > .wall.m-fill { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 6px 10px; }
+    .wall.m-fill img { max-height: none; height: 100%; min-height: 0; }
+
+    /* números */
+    .m-sb > .tiles.m-fill { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+    .tiles.m-fill > :first-child { grid-column: 1 / -1; }
+    .tiles.m-fill .tile { align-content: center; padding: 12px 14px; }
+    .tiles.m-fill .big { font-size: clamp(2.6rem, 12vw, 4.4rem); }
+    .tiles.m-fill > :first-child .big { font-size: clamp(3.4rem, 17vw, 6rem); }
+
+    /* barras que ocupam a altura */
+    .m-sb > .bars.m-fill { display: flex; flex-direction: column; gap: 0; }
+    .bars.m-fill > h3 { flex: none; margin-bottom: 6px; }
+    .bars.m-fill .bar { flex: 1 1 0; min-height: 0; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 3em; font-size: clamp(.8rem, 3.5vw, .95rem); line-height: 1.15; }
+    .bars.m-fill .bar-t { height: clamp(10px, 2.2svh, 22px); }
+    .bars.m-fill.few .bar-t { height: clamp(16px, 3.4svh, 30px); }
+
+    /* titular x reserva: colunas verticais */
+    .m-sb > .stack.vert { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 16px; }
+    .stack.vert .stack-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; text-align: center; min-height: 0; }
+    .stack.vert .stack-t { flex-direction: column; height: 100%; }
+    .stack.vert .stack-s { width: auto; height: calc(var(--p, 0) * 1%); font-size: clamp(1.4rem, 7vw, 2.2rem); }
+    .m-only .stack-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+
+    /* gráficos de colunas */
+    .chart.m-fill { position: relative; }
+    .chart.m-fill svg { position: absolute; inset: 0; height: 100%; }
+
+    /* estreia dá sorte */
+    .m-sb > .vde.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+    .vde.m-fill > div { display: flex; align-items: center; justify-content: space-between; padding: 0 22px; text-align: left; }
+    .vde.m-fill > div > span { font-size: clamp(.82rem, 3.6vw, 1rem); }
+    .vde.m-fill .big { order: 2; font-size: clamp(3.4rem, 19vw, 6.4rem); }
+    .m-only .vde .big { font-size: clamp(2.6rem, 12vw, 4rem); }
+    .m-only .selos { gap: 12px; }
+    .m-only .selo { font-size: clamp(.92rem, 4vw, 1.05rem); }
+    .m-only .badge-ic { width: 46px; height: 41px; }
+
+    /* bets: o número grande */
+    .vs.m-big { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; }
+    .vs.m-big .big { font-size: clamp(5rem, 31vw, 11rem); line-height: .9; }
+    .vs.m-big .vs-arrow { font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: 1; transform: rotate(90deg); margin: 4px 0 4px .25em; }
+
+    /* antes e depois: uma camisa sobre a outra */
+    .m-sb > .vs.m-fill:not(.m-big) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); justify-items: stretch; gap: 2px; }
+    .vs.m-fill .kit { height: 100%; min-height: 0; }
+    .vs.m-fill .vs-arrow { justify-self: center; transform: rotate(90deg); line-height: 1; font-size: 2.6rem; }
+
+    /* patches */
+    .m-sb > .ptc.m-fill { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+    .ptc.m-fill .pt { grid-column: auto / span 2; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+    .ptc.m-fill .pt.wide { grid-column: auto / span 4; }
+    .ptc.m-fill .pt > img { height: 100%; min-height: 0; }
+    .ptc.m-fill .pt-t { font-size: clamp(.62rem, 2.8vw, .74rem); }
+    .ptc.m-fill .pt-c img { width: 20px; height: 20px; }
+
+    /* fornecedoras */
+    .roda.m-fill { max-width: none; width: 100%; position: relative; }
+    .roda.m-fill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .swaps { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+    .swap { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: clamp(12px, 2svh, 20px) 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; align-items: center; justify-items: center; gap: 8px 10px; min-height: 0; }
+    .sw-cr { grid-column: 1 / -1; width: 100%; height: 100%; max-height: 130px; min-height: 0; object-fit: contain; }
+    .sw-n { grid-column: 1 / -1; font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: .9rem; letter-spacing: .03em; }
+    .sw-f { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: .8rem; line-height: 1.25; color: var(--muted); }
+    .sw-f img { width: 100%; max-width: 120px; height: clamp(28px, 5svh, 44px); object-fit: contain; }
+    .sw-f.old img { opacity: .45; filter: grayscale(1); }
+    .sw-f b { color: var(--navy); }
+    .sw-a { font-family: var(--display); font-size: 2.4rem; color: var(--navy); }
+
+    /* liderança */
+    .m-sb > .strip.m-fill { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 5px; }
+    .strip.m-fill .cell { height: auto; font-size: .82rem; }
+
+    /* tabelas */
+    .tw.m-fill { overflow: hidden; }
+    .tw.m-fill table { height: 100%; font-size: clamp(.8rem, 3.6vw, .95rem); }
+    .tw.m-fill th { padding: 4px 3px 6px; font-size: .62rem; }
+    .tw.m-fill td { padding: 0 3px; }
+    .tw.m-fill:not(.adi) td:nth-child(2) { width: 100%; }
+    .tw.m-fill.adi td { white-space: normal; line-height: 1.25; padding: 4px; }
+    .tw.m-fill.adi td:nth-child(2), .tw.m-fill.adi th:nth-child(2) { white-space: nowrap; }
+    .tw.m-fill.adi td:nth-child(3) { width: 100%; }
+
+    /* goleadas */
+    .m-sb > .matches.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 2svh, 18px); }
+    .matches.m-fill .match { grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; }
+    .matches.m-fill .score { height: 100%; min-height: 0; }
+    .matches.m-fill .score img { height: 100%; min-height: 0; }
+    .matches.m-fill .sc { font-size: clamp(1.8rem, 9vw, 2.8rem); }
+
+    /* clube a clube: um clube por tela */
+    .m-sb > .cards.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
+    .cards.m-fill .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: clamp(12px, 2.4svh, 22px); padding: 16px; }
+    .cards.m-fill .card-h img { width: 52px; height: 52px; }
+    .cards.m-fill .card-h b { font-size: 1.05rem; white-space: normal; }
+    .cards.m-fill .pos { font-size: 2.4rem; }
+    .cards.m-fill .card dl { font-size: clamp(.84rem, 3.7vw, .95rem); gap: 6px 12px; }
+    .cards.m-fill .ck { grid-auto-rows: minmax(0, 1fr); gap: 10px 8px; align-items: stretch; }
+    .cards.m-fill .ck figure { grid-column-end: span 2; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+    .cards.m-fill .ck img { height: 100%; min-height: 0; }
+    .cards.m-fill .ck figcaption { font-size: clamp(.68rem, 3vw, .8rem); }
+
+    /* linha do tempo */
+    .m-sb > .tl.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 2svh, 18px); }
+    .tl.m-fill::before { display: none; }
+    .tl.m-fill .ev { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: 14px; row-gap: 6px; min-height: 0; }
+    .tl.m-fill .ev img { grid-row: 1 / -1; height: 100%; min-height: 0; align-self: stretch; }
+    .tl.m-fill .ev h3 { font-size: clamp(.8rem, 3.6vw, .95rem); }
+    .tl.m-fill .ev p { font-size: clamp(.82rem, 3.7vw, .95rem); }
+
+    /* encerramento */
+    .m-end { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: clamp(10px, 2svh, 20px); padding-top: 2svh; }
+    .m-end h2 { font-size: clamp(3rem, 17vw, 5.4rem); }
+    .m-end > svg { width: 82% !important; }
+  }
+  @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+    .motion .in .stack.vert .stack-s { transform-origin: top; animation-name: growY; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 389.01 118.53"><path fill="var(--lg-outline, currentColor)" d="M115.21,19c-.4-1.46-1.33-2.69-2.64-3.45L88.23,1.5c-.86-.49-1.84-.75-2.83-.75-.33,0-.66.03-1,.09-.34-.06-.67-.09-1-.09-.99,0-1.97.26-2.84.75l-21.15,12.21-6.28-10.87C52.12,1.09,50.24,0,48.22,0h-16.22q-.5,0-1,.09c-.33-.06-.66-.09-.99-.09H13.79c-2.02,0-3.9,1.09-4.91,2.83L.76,16.88C0,18.19-.2,19.72.2,21.18c.39,1.46,1.32,2.69,2.64,3.44l23.49,13.57v3.33c-1.95,1.44-3.23,2.87-3.73,3.47-.06.07-.11.14-.17.21-15.49,19.6-12.14,48.15,7.46,63.64,6.88,5.43,15.12,8.74,23.86,9.56.17.02.34.03.51.03l.5.04.71.04c.13.01.25.02.37.02h3.72c.12,0,.24,0,.37-.02l.81-.05.4-.03c.16,0,.34-.01.52-.03,24.87-2.34,43.21-24.48,40.87-49.35-.82-8.66-4.09-16.86-9.45-23.71-.01-.01-.02-.03-.03-.04-.27-.35-1.64-2.1-3.98-3.83v-1.29h12.55c2.02,0,3.9-1.09,4.91-2.84l8.11-14.04C115.4,21.99,115.6,20.46,115.21,19Z"/>
+<g>
+<path fill="var(--lg-accent, var(--lime))" d="M88.52,48.72h0s-1.13-1.51-3.12-2.91v9.62s-.02.01-.02.01c3.5,5.33,5.36,11.56,5.35,17.93-.05,14.63-9.69,27.48-23.72,31.63-.8-3.14-1.25-6.35-1.34-9.59.03-3.25.7-6.46,1.97-9.45q.76-2.21,1.87-4.27c1.03-1.93,2.24-3.75,3.62-5.44,1.02-1.44,1.79-2.39,2.12-2.76l-16.51-30.1v27.89c1.19.41,2.04,1.53,2.04,2.86,0,1.68-1.36,3.03-3.04,3.03s-3.03-1.35-3.03-3.03c0-1.33.85-2.45,2.03-2.86v-27.91l-16.51,30.12c.32.38,1.1,1.32,2.12,2.76,1.38,1.69,2.59,3.51,3.62,5.44q1.11,2.06,1.87,4.27c1.28,2.99,1.95,6.2,1.97,9.45-.09,3.24-.54,6.45-1.34,9.59-14.03-4.15-23.67-17-23.73-31.63-.01-6.34,1.81-12.55,5.26-17.87h0s0,0,0,0v-9.63c-2,1.4-3.12,2.84-3.12,2.84h0s0,0,0,0c-13.57,17.18-10.65,42.11,6.52,55.68,6.01,4.75,13.26,7.65,20.87,8.37h.22l.64.05.71.05h3.72l.71-.05.63-.05h.23c21.8-2.05,37.8-21.38,35.75-43.18C96.16,61.96,93.26,54.72,88.52,48.72Z"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="85.4 6.41 85.4 34.51 101.62 34.51 109.73 20.46 85.4 6.41"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="83.4 34.51 83.4 6.41 59.07 20.46 67.18 34.51 83.4 34.51"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="56.33 19.72 48.22 5.67 32 5.67 32 33.77 56.33 19.72"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="32 65.33 42.47 65.33 51.65 48.58 32 37.23 32 65.33"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="30.01 5.67 13.79 5.67 5.67 19.71 30 33.77 30.01 5.67"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="52.6 46.82 55.54 41.47 55.75 41.02 57.74 37.29 59.99 41.5 59.99 41.55 60.95 43.29 65.45 35.51 57.34 21.46 33.01 35.5 52.6 46.82"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="82.4 66.34 69.49 58.88 75.7 70.21 82.4 66.34"/>
+<polygon fill="var(--lg-accent, var(--lime))" points="83.41 36.51 67.18 36.51 62.08 45.35 67.65 55.5 83.4 64.61 83.41 36.51"/>
+</g>
+<g>
+<polygon fill="currentColor" points="140.25 34.51 139.87 33.88 130.92 33.88 123.15 43.68 123.15 33.88 114.74 33.88 114.74 61.47 123.15 61.47 123.15 52.98 124.68 51.2 131.81 61.47 140.59 61.47 140.98 60.83 130.75 46.23 140.25 34.51"/>
+<rect fill="currentColor" x="143.48" y="33.88" width="8.41" height="27.59"/>
+<polygon fill="currentColor" points="163.56 61.47 171.97 61.47 171.97 40.67 180.38 40.67 180.38 33.88 155.16 33.88 155.16 40.67 163.56 40.67 163.56 61.47"/>
+<path fill="currentColor" d="M205.13,53.28c0-6.24-5.39-7.86-10.15-9.22-1.86-.55-3.77-1.18-3.77-2.54,0-.98,1.06-1.57,2.67-1.57,2.76,0,5.09,1.7,6.28,2.8h.6l3.95-4.67v-.6c-2.08-2.33-6.33-4.11-11-4.11-6.54,0-11.08,3.48-11.08,8.53,0,5.43,5.01,7.81,9.26,9,2.75.76,4.62.89,4.62,2.38,0,1.06-1.31,1.7-3.35,1.7-2.59,0-5.73-1.66-7.26-3.15h-.59l-3.91,4.84v.6c2.5,2.76,7,4.71,12.23,4.71C199.78,61.98,205.13,59.01,205.13,53.28Z"/>
+<path fill="currentColor" d="M215.07,40.56v15.58h5.95c4.86,0,8.1-3.11,8.1-7.81s-3.24-7.77-8.1-7.77H215.07ZM227.37,48.35c0,3.77-2.49,6.26-6.35,6.26h-4.22v-12.51h4.22C224.88,42.1,227.37,44.59,227.37,48.35Z"/>
+<path fill="currentColor" d="M231.35,48.35c0,4.63,3.57,8.08,8.22,8.08s8.22-3.45,8.22-8.08-3.57-8.07-8.22-8.07S231.35,43.73,231.35,48.35ZM246.04,48.35c0,3.79-2.8,6.5-6.47,6.5s-6.47-2.71-6.47-6.5,2.8-6.49,6.47-6.49S246.04,44.57,246.04,48.35Z"/>
+<path fill="currentColor" d="M133.29,80.94c2.21-1.1,3.57-3.1,3.57-5.64,0-4.25-3.69-7.22-9.26-7.22h-12.86v27.59h13.5c6.07,0,10.11-2.97,10.11-7.77C138.35,84.08,135.84,81.92,133.29,80.94ZM123.15,74.06h2.97c1.65,0,2.76.98,2.76,2.51s-1.11,2.5-2.76,2.5h-2.97V74.06ZM126.8,89.69h-3.65v-5.52h3.65c1.99,0,3.31,1.1,3.31,2.76S128.79,89.69,126.8,89.69Z"/>
+<path fill="currentColor" d="M166.03,77.29c0-5.65-3.91-9.21-11.17-9.21h-12.65v27.59h8.41v-9.68h1.99l5.22,9.68h8.37l.38-.63-5.6-10.24C163.99,83.4,166.03,80.9,166.03,77.29ZM154.52,80.47h-3.9v-5.6h3.9c1.57,0,2.93,1.02,2.93,2.89S156.09,80.47,154.52,80.47Z"/>
+<path fill="currentColor" d="M180.29,68.08l-12.69,26.96.38.63h8.2l1.69-4.16h9.9l1.61,4.16h8.57l.39-.63-12.7-26.96H180.29ZM180.08,85.99l2.89-7.04,2.67,7.04H180.08Z"/>
+<path fill="currentColor" d="M212.14,78.27c-1.87-.55-3.78-1.19-3.78-2.55,0-.98,1.06-1.57,2.67-1.57,2.76,0,5.1,1.7,6.29,2.8h.59l3.95-4.67v-.59c-2.08-2.34-6.33-4.12-11-4.12-6.53,0-11.08,3.48-11.08,8.53,0,5.44,5.01,7.81,9.26,9,2.76.77,4.63.89,4.63,2.38,0,1.06-1.32,1.7-3.36,1.7-2.59,0-5.73-1.66-7.26-3.14h-.59l-3.91,4.84v.59c2.51,2.76,7.01,4.71,12.23,4.71,6.15,0,11.5-2.97,11.5-8.7C222.28,81.24,216.89,79.63,212.14,78.27Z"/>
+<rect fill="currentColor" x="226.49" y="68.08" width="8.41" height="27.59"/>
+<polygon fill="currentColor" points="248.82 68.08 240.41 68.08 240.41 95.67 259.35 95.67 259.35 88.88 248.82 88.88 248.82 68.08"/>
+<polygon fill="currentColor" points="271.03 85.06 280.62 85.06 280.62 78.69 271.03 78.69 271.03 74.87 283.63 74.87 283.63 68.08 262.62 68.08 262.62 95.67 283.76 95.67 283.76 88.88 271.03 88.88 271.03 85.06"/>
+<rect fill="currentColor" x="288.26" y="68.08" width="8.41" height="27.59"/>
+<path fill="currentColor" d="M326.01,77.29c0-5.65-3.91-9.21-11.17-9.21h-12.65v27.59h8.41v-9.68h1.99l5.22,9.68h8.37l.38-.63-5.61-10.24C323.97,83.4,326.01,80.9,326.01,77.29ZM314.5,80.47h-3.9v-5.6h3.9c1.57,0,2.93,1.02,2.93,2.89S316.07,80.47,314.5,80.47Z"/>
+<path fill="currentColor" d="M347.4,70.52c1.96,0,3.14-.68,4.21-2.12v-5.27l-.43-.29h-.34c-.59,1.06-1.82,1.78-3.44,1.78-2.42,0-6.11-1.78-9-1.78-1.91,0-3.09.67-4.2,2.12v5.26l.47.3h.34c.55-1.06,1.87-1.78,3.39-1.78.43,0,.93.08,1.47.19l-12.29,26.11.38.63h8.19l1.7-4.16h9.89l1.62,4.16h8.57l.38-.63-11.56-24.57C346.97,70.49,347.19,70.52,347.4,70.52ZM340.06,85.99l2.89-7.04,2.67,7.04H340.06Z"/>
+<path fill="currentColor" d="M373.6,67.57c-8.79,0-15.41,6.11-15.41,14.31s6.62,14.3,15.41,14.3,15.41-6.15,15.41-14.3S382.39,67.57,373.6,67.57ZM373.6,88.63c-3.78,0-6.83-2.81-6.83-6.75s3.05-6.75,6.83-6.75,6.84,2.8,6.84,6.75S377.38,88.63,373.6,88.63Z"/>
+<circle fill="currentColor" cx="167.77" cy="27.51" r="5.17"/>
+<rect fill="currentColor" x="211.52" y="34.56" width="39.83" height="2.1"/>
+<rect fill="currentColor" x="211.52" y="60.05" width="39.83" height="2.1"/>
+</g>
+</symbol>
+  <symbol id="icon" viewBox="0 0 116 118.53"><path fill="var(--lg-outline, currentColor)" d="M115.21,19c-.4-1.46-1.33-2.69-2.64-3.45L88.23,1.5c-.86-.49-1.84-.75-2.83-.75-.33,0-.66.03-1,.09-.34-.06-.67-.09-1-.09-.99,0-1.97.26-2.84.75l-21.15,12.21-6.28-10.87C52.12,1.09,50.24,0,48.22,0h-16.22q-.5,0-1,.09c-.33-.06-.66-.09-.99-.09H13.79c-2.02,0-3.9,1.09-4.91,2.83L.76,16.88C0,18.19-.2,19.72.2,21.18c.39,1.46,1.32,2.69,2.64,3.44l23.49,13.57v3.33c-1.95,1.44-3.23,2.87-3.73,3.47-.06.07-.11.14-.17.21-15.49,19.6-12.14,48.15,7.46,63.64,6.88,5.43,15.12,8.74,23.86,9.56.17.02.34.03.51.03l.5.04.71.04c.13.01.25.02.37.02h3.72c.12,0,.24,0,.37-.02l.81-.05.4-.03c.16,0,.34-.01.52-.03,24.87-2.34,43.21-24.48,40.87-49.35-.82-8.66-4.09-16.86-9.45-23.71-.01-.01-.02-.03-.03-.04-.27-.35-1.64-2.1-3.98-3.83v-1.29h12.55c2.02,0,3.9-1.09,4.91-2.84l8.11-14.04C115.4,21.99,115.6,20.46,115.21,19Z"/><path fill="var(--lg-accent, var(--lime))" d="M88.52,48.72h0s-1.13-1.51-3.12-2.91v9.62s-.02.01-.02.01c3.5,5.33,5.36,11.56,5.35,17.93-.05,14.63-9.69,27.48-23.72,31.63-.8-3.14-1.25-6.35-1.34-9.59.03-3.25.7-6.46,1.97-9.45q.76-2.21,1.87-4.27c1.03-1.93,2.24-3.75,3.62-5.44,1.02-1.44,1.79-2.39,2.12-2.76l-16.51-30.1v27.89c1.19.41,2.04,1.53,2.04,2.86,0,1.68-1.36,3.03-3.04,3.03s-3.03-1.35-3.03-3.03c0-1.33.85-2.45,2.03-2.86v-27.91l-16.51,30.12c.32.38,1.1,1.32,2.12,2.76,1.38,1.69,2.59,3.51,3.62,5.44q1.11,2.06,1.87,4.27c1.28,2.99,1.95,6.2,1.97,9.45-.09,3.24-.54,6.45-1.34,9.59-14.03-4.15-23.67-17-23.73-31.63-.01-6.34,1.81-12.55,5.26-17.87h0s0,0,0,0v-9.63c-2,1.4-3.12,2.84-3.12,2.84h0s0,0,0,0c-13.57,17.18-10.65,42.11,6.52,55.68,6.01,4.75,13.26,7.65,20.87,8.37h.22l.64.05.71.05h3.72l.71-.05.63-.05h.23c21.8-2.05,37.8-21.38,35.75-43.18C96.16,61.96,93.26,54.72,88.52,48.72Z"/><polygon fill="var(--lg-accent, var(--lime))" points="85.4 6.41 85.4 34.51 101.62 34.51 109.73 20.46 85.4 6.41"/><polygon fill="var(--lg-accent, var(--lime))" points="83.4 34.51 83.4 6.41 59.07 20.46 67.18 34.51 83.4 34.51"/><polygon fill="var(--lg-accent, var(--lime))" points="56.33 19.72 48.22 5.67 32 5.67 32 33.77 56.33 19.72"/><polygon fill="var(--lg-accent, var(--lime))" points="32 65.33 42.47 65.33 51.65 48.58 32 37.23 32 65.33"/><polygon fill="var(--lg-accent, var(--lime))" points="30.01 5.67 13.79 5.67 5.67 19.71 30 33.77 30.01 5.67"/><polygon fill="var(--lg-accent, var(--lime))" points="52.6 46.82 55.54 41.47 55.75 41.02 57.74 37.29 59.99 41.5 59.99 41.55 60.95 43.29 65.45 35.51 57.34 21.46 33.01 35.5 52.6 46.82"/><polygon fill="var(--lg-accent, var(--lime))" points="82.4 66.34 69.49 58.88 75.7 70.21 82.4 66.34"/><polygon fill="var(--lg-accent, var(--lime))" points="83.41 36.51 67.18 36.51 62.08 45.35 67.65 55.5 83.4 64.61 83.41 36.51"/></symbol>
+  <symbol id="shirt" viewBox="0 0 54 48"><path d="M17 0 0 10l7 13 6-3v28h28V20l6 3 7-13L37 0c0 5-4.5 8.5-10 8.5S17 5 17 0Z"/></symbol>
+</svg>
+
+<div class="prog" aria-hidden="true"></div>
+<main class="deck" id="deck" aria-roledescription="apresentação" aria-label="Retrospectiva Kits do Brasileirão 2026">
+
+  <!-- 1 Capa -->
+  <section class="slide s-dark" aria-label="Capa">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" role="img" aria-label="Kits do Brasileirão"><use href="#logo"/></svg><span class="chip">Temporada 2026</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h1><span class="lime">Retrospectiva</span><br>Brasileirão 2026</h1>
+          <p>As 38 rodadas contadas pelas camisas: <b data-v="meta.games"></b> jogos, <b data-v="resumo.modelos"></b> modelos, <b data-v="resumo.estreias"></b> estreias e <b data-v="resumo.modif"></b> modificações.</p>
+        </div>
+        <div class="wall" data-r="wall"></div>
+        <p class="hint">Use as setas do teclado, os botões abaixo ou deslize para avançar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Números -->
+  <section class="slide s-light" aria-label="A temporada em números">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">A temporada</span></header>
+      <div class="sb">
+        <h2>A temporada <span class="hl">em números</span></h2>
+        <div class="tiles t7">
+          <div class="tile on"><span class="tile-l">Jogos</span><span class="big" data-v="meta.games"></span><span class="tile-s">uma arte de feed para cada</span></div>
+          <div class="tile"><span class="tile-l">Gols</span><span class="big" data-v="meta.goals"></span><span class="tile-s"><span data-v="meta.avgGoals"></span> por jogo</span></div>
+          <div class="tile"><span class="tile-l">Modelos de camisa</span><span class="big" data-v="resumo.modelos"></span><span class="tile-s">titulares, reservas, alternativos e especiais</span></div>
+          <div class="tile"><span class="tile-l">Estreias</span><span class="big" data-v="resumo.estreias"></span><span class="tile-s">selos dourados</span></div>
+          <div class="tile"><span class="tile-l">Modificações</span><span class="big" data-v="resumo.modif"></span><span class="tile-s">selos prateados</span></div>
+          <div class="tile"><span class="tile-l">Stories de detalhe</span><span class="big" data-v="meta.realStories"></span><span class="tile-s">explicando cada mudança</span></div>
+          <div class="tile"><span class="tile-l">Artes no total</span><span class="big" data-v="meta.files"></span><span class="tile-s">feed, stories e capas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Rótulos -->
+  <section class="slide s-light" aria-label="Titular ou reserva">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Titular ou reserva</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Em casa, titular. <span class="hl">Fora, depende.</span></h2>
+          <p>Os mandantes entraram de titular em <b data-v="resumo.pctCasa"></b>% dos jogos. Os visitantes, em <b data-v="resumo.pctFora"></b>%. Em <b data-v="resumo.semTitular"></b> jogos nenhum dos dois times estava de titular.</p>
+        </div>
+        <div class="blk">
+          <div class="stack" data-r="rotulos" role="img" aria-label="Rótulo das camisas de mandantes e visitantes"></div>
+          <div class="legend" data-r="rotulos-legend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Titular por clube -->
+  <section class="slide s-light" aria-label="Jogos de titular por clube">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Titular ou reserva</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Mirassol, <span class="hl">o mais fiel</span></h2>
+          <p>Foi o único clube a entrar de titular nos 38 jogos: o modelo 2025 nas rodadas 1 e 2 e o 2026 da rodada 3 em diante. O Vasco foi o que menos usou o titular: <b data-v="clube.VAS.pctTit"></b>% dos jogos.</p>
+          <figure class="kit" style="--kh: min(26vh, 200px); justify-items: start"><img data-img="mirassol" alt="Camisa titular 2026 do Mirassol"></figure>
+        </div>
+        <div class="bars" data-r="bars-titular"><h3>% de jogos de titular</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Coritiba -->
+  <section class="slide s-light" aria-label="Os sete modelos do Coritiba">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Modelos por clube</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Os sete modelos <span class="hl">do Coritiba</span></h2>
+          <p>Ninguém usou mais camisas diferentes. Em ordem de estreia, com a rodada da primeira aparição e quantos jogos cada uma teve.</p>
+        </div>
+        <div class="kits k7" data-r="kits-ctb" style="--kw: 120px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Botafogo -->
+  <section class="slide s-light" aria-label="Os sete modelos do Botafogo">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Modelos por clube</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>E os sete <span class="hl">do Botafogo</span></h2>
+          <p>Da Reebok à Mizuno, passando pelo 4º uniforme inspirado nas cerejeiras japonesas.</p>
+        </div>
+        <div class="kits k7" data-r="kits-bot" style="--kw: 120px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Modelos por clube -->
+  <section class="slide s-light" aria-label="Modelos usados por clube">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Modelos por clube</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Quantos modelos <span class="hl">cada clube usou</span></h2>
+          <p>Conta cada versão separada: um titular novo lançado no meio do ano soma um modelo a mais.</p>
+        </div>
+        <div class="bars" data-r="bars-modelos"><h3>Modelos diferentes em campo</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Mais usadas -->
+  <section class="slide s-light" aria-label="As 10 camisas mais usadas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Camisas</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>As 10 que mais <span class="hl">entraram em campo</span></h2>
+        </div>
+        <div class="kits k10" data-r="kits-usadas" style="--kw: 150px; --kh: min(19vh, 160px)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Sorte -->
+  <section class="slide s-light" aria-label="Camisas da sorte">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Camisas</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Camisas <span class="hl">da sorte</span></h2>
+          <p>Aproveitamento é a porcentagem dos pontos possíveis que o clube somou vestindo a camisa. Só entram camisas com 5 jogos ou mais.</p>
+        </div>
+        <div class="kits" data-r="kits-sorte" style="--kw: 160px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Azar -->
+  <section class="slide s-light" aria-label="Camisas do azar">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Camisas</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Camisas <span class="hl">do azar</span></h2>
+          <p>A reserva 2026 do Grêmio entrou em campo <b data-v="azar0.J"></b> vezes e não venceu nenhuma.</p>
+        </div>
+        <div class="kits" data-r="kits-azar" style="--kw: 160px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Estreia dá sorte -->
+  <section class="slide s-dark" aria-label="Estreia dá sorte">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Estreias e modificações</span></header>
+      <div class="sb split-even">
+        <div class="lead">
+          <h2>Estreia <span class="lime">dá sorte?</span></h2>
+          <p>Nos <b data-v="resumo.estreias"></b> jogos em que um clube estreou camisa, o aproveitamento foi de <b data-v="calc.estreiaAprov"></b>%. A média geral do campeonato foi de <b data-v="calc.aprovGeral"></b>%.</p>
+          <div class="vde">
+            <div><b class="big lime" data-v="resumo.estreiaRec.V"></b><span>Vitórias</span></div>
+            <div><b class="big" data-v="resumo.estreiaRec.E"></b><span>Empates</span></div>
+            <div><b class="big" data-v="resumo.estreiaRec.D"></b><span>Derrotas</span></div>
+          </div>
+        </div>
+        <div class="selos">
+          <div class="selo"><svg class="badge-ic" aria-hidden="true" style="fill: var(--gold)"><use href="#shirt"/></svg><span><b>Selo dourado:</b> estreia de camisa ou primeira aparição dela no perfil. Foram <b data-v="resumo.estreias"></b> na temporada.</span></div>
+          <div class="selo"><svg class="badge-ic" aria-hidden="true" style="fill: var(--silver)"><use href="#shirt"/></svg><span><b>Selo prateado:</b> camisa já conhecida com alguma mudança, como patch, patrocínio novo ou retirado. Foram <b data-v="resumo.modif"></b>.</span></div>
+          <div class="kits" style="--kw: 130px; --kh: min(20vh, 160px)">
+            <figure class="kit"><img data-img="goldEx" alt="Titular do Atlético estreado na rodada 1"><figcaption><b>Atlético-MG · R1</b><span>Estreia da Nike</span></figcaption></figure>
+            <figure class="kit"><img data-img="silverEx" alt="Titular do Corinthians com o patch do Brasileirão"><figcaption><b>Corinthians · R12</b><span>Patch do Brasileirão</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Selos por rodada -->
+  <section class="slide s-light" aria-label="Selos por rodada">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Estreias e modificações</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Ouro no começo, <span class="hl">prata no fim</span></h2>
+          <p style="max-width: 70ch">A rodada 1 teve <b data-v="selos.1.E"></b> estreias. As modificações dispararam com o patch do Brasileirão (<b data-v="selos.13.M"></b> na rodada 13) e com o fim das bets (<b data-v="selos.31.M"></b> na rodada 31).</p>
+        </div>
+        <div class="blk">
+          <div class="legend"><span><svg class="sw" style="fill: var(--gold); border: 0" aria-hidden="true"><rect width="13" height="13" rx="3"/></svg>Estreias</span><span><svg class="sw" style="fill: var(--silver); border: 0" aria-hidden="true"><rect width="13" height="13" rx="3"/></svg>Modificações</span></div>
+          <div class="chart" data-r="chart-selos" role="img" aria-label="Estreias e modificações em cada uma das 38 rodadas"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Bets -->
+  <section class="slide s-dark" aria-label="O fim das bets">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patrocínio master</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>O dia em que as bets <span class="lime">saíram do peito</span></h2>
+          <div class="vs" style="grid-template-columns: auto auto auto; justify-content: start">
+            <span class="big lime"><span data-v="calc.betAntes"></span>%</span><span class="vs-arrow">→</span><span class="big" data-v="betPhase.depois.bet"></span>
+          </div>
+          <p>Até 6 de outubro, <span data-v="calc.betAntes"></span>% das camisas em campo tinham casa de apostas no master. Da rodada 29 em diante, nenhuma.</p>
+        </div>
+        <div class="blk">
+          <h3>Camisas com bet no master, por rodada (de 20)</h3>
+          <div class="chart" data-r="chart-bets" role="img" aria-label="Camisas com casa de apostas no master em cada rodada"></div>
+          <p class="note">A rodada 21 aparece mais baixa porque quatro jogos dela foram disputados entre setembro e novembro, alguns depois da proibição.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Antes e depois -->
+  <section class="slide s-light" aria-label="Antes e depois da proibição">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patrocínio master</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Uma rodada <span class="hl">de diferença</span></h2>
+          <p>O Flamengo abriu o protesto. Fluminense e São Paulo usaram a mesma frase depois, e no Fla-Flu da rodada 30 as duas camisas traziam "Proibir não é proteger".</p>
+        </div>
+        <div class="vs">
+          <figure class="kit hero" style="--kh: min(40vh, 300px)"><img data-img="antesDepois.antes" alt="Titular do Flamengo com Betano na rodada 28"><figcaption><b>Rodada 28</b><span>Betano</span></figcaption></figure>
+          <span class="vs-arrow" style="color: var(--navy)">→</span>
+          <figure class="kit hero" style="--kh: min(40vh, 300px)"><img data-img="antesDepois.depois" alt="Titular do Flamengo com Proibir não é proteger na rodada 29"><figcaption><b>Rodada 29</b><span>"Proibir não é proteger"</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Patches: Patches: causas -->
+  <section class="slide s-light" aria-label="Patches: causas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patches · 1/2</span></header>
+      <div class="sb pt-sb">
+        <div class="lead pt-lead">
+          <h2>Causas <span class="hl">na camisa</span></h2>
+          <p>Entre as rodadas 9 e 13, cinco clubes levaram patches sobre o autismo. Na reta final, nove clubes vestiram o "Racismo Não" nas rodadas 35 e 36.</p>
+          <p class="note">Em ordem de rodada. O patch do Brasileirão, comum a todos os clubes, fica de fora.</p>
+        </div>
+        <div class="ptc" data-r="patches-causas" style="--cols: 11"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patches: Patches: homenagens e datas -->
+  <section class="slide s-dark" aria-label="Patches: homenagens e datas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patches · 2/2</span></header>
+      <div class="sb pt-sb">
+        <div class="lead pt-lead">
+          <h2><span class="lime">Homenagens</span> e datas</h2>
+          <p>Ídolos, torcedores e aniversários. O Corinthians lembrou Sabotage, Oscar Schmidt e Wladimir; o Santos, Pelé, Juary e a torcedora Naty Potira.</p>
+          <p class="note">Na rodada 37, Palmeiras e Chapecoense entraram com o mesmo patch pelos 10 anos de amizade.</p>
+        </div>
+        <div class="ptc" data-r="patches-homenagens"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 Fornecedores -->
+  <section class="slide s-light" aria-label="Fornecedoras">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Fornecedoras</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Puma <span class="hl">na frente</span></h2>
+          <p>Quatro clubes jogaram de Puma: Palmeiras, Bragantino, Fluminense e Bahia. <span class="m-x">Grêmio (Umbro para New Balance, rodada 7) e Botafogo (Reebok para Mizuno, rodada 17) trocaram de fornecedora no meio do ano.</span> Na roda, cada clube está com a fornecedora atual.</p>
+          <p class="note">Dez fornecedoras vestem os vinte clubes hoje, onze passaram pelo campeonato. A Puma vestiu <b data-v="calc.puma"></b> das 760 camisas em campo.</p>
+        </div>
+        <div class="roda" data-r="roda" role="img" aria-label="As fornecedoras atuais dos vinte clubes e, abaixo, as que Grêmio e Botafogo usaram antes da troca"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 Cores -->
+  <section class="slide s-light" aria-label="Cores em campo">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Cores</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Branco na linha, <span class="hl">amarelo no gol</span></h2>
+          <p style="max-width: 70ch">A cor predominante de cada camisa de linha e de goleiro nas artes. Em nenhum jogo os dois times entraram com a mesma cor.</p>
+        </div>
+        <div class="sb split-even" style="align-items: start">
+          <div class="bars" data-r="bars-cores"><h3>Camisa de linha</h3></div>
+          <div class="bars" data-r="bars-gk"><h3>Camisa de goleiro</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 Temas -->
+  <section class="slide s-light" aria-label="Temas dos stories">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Stories</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Do que falaram <span class="hl">os stories</span></h2>
+          <p>Os <b data-v="meta.realStories"></b> stories de detalhe explicaram cada estreia e mudança. Entrada e saída de patrocínio foi o assunto mais comum, em <b data-v="temas.0.n"></b> deles. Um story pode ter mais de um tema.</p>
+        </div>
+        <div class="bars" data-r="bars-temas"><h3>Stories por tema</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 Corrida -->
+  <section class="slide s-light" aria-label="A corrida pelo título">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">O título</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>O Palmeiras liderou mais. <span class="hl">O&nbsp;Flamengo, na hora certa.</span></h2>
+          <p style="max-width: 70ch">Palmeiras: <b data-v="lideranca.PAL"></b> rodadas em primeiro. Flamengo: as últimas <b data-v="lideranca.FLA"></b>, da 26 à 38. Cada quadrado é uma rodada e mostra quem terminou nela na liderança.</p>
+        </div>
+        <div class="strip" data-r="strip" role="img" aria-label="Líder ao fim de cada uma das 38 rodadas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 Campeão -->
+  <section class="slide s-dark" aria-label="Flamengo campeão">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">O título</span></header>
+      <div class="sb split-even">
+        <div class="lead">
+          <h2><span class="lime">Flamengo</span><br>campeão</h2>
+          <p>A camisa da última rodada: "Energia da Nação" no peito e o patch dourado de campeão na manga.</p>
+          <div class="vde" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+            <div><b class="big lime" data-v="tab0.P"></b><span>Pontos</span></div>
+            <div><b class="big" data-v="tab0.V"></b><span>Vitórias</span></div>
+            <div><b class="big" data-v="tab0.GP"></b><span>Gols marcados</span></div>
+            <div><b class="big" data-v="tab0.D"></b><span>Derrotas</span></div>
+          </div>
+        </div>
+        <figure class="kit hero" style="--kh: min(58vh, 440px)"><img data-img="campeao" alt="Titular do Flamengo na rodada 38, com Energia da Nação no peito"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 Placares -->
+  <section class="slide s-light" aria-label="Placares">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Placares</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>2 a 1, <span class="hl">o placar da temporada</span></h2>
+          <p><b data-v="placar.mand"></b> vitórias do mandante, <b data-v="placar.emp"></b> empates e <b data-v="placar.vis"></b> do visitante. Só <b data-v="placar.zero"></b> jogos terminaram 0 a 0.</p>
+        </div>
+        <div class="blk">
+          <div class="stack" data-r="resultados" role="img" aria-label="Vitórias do mandante, empates e vitórias do visitante"></div>
+          <div class="bars" data-r="bars-placares"><h3>Placares mais comuns</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 Goleadas -->
+  <section class="slide s-light" aria-label="As maiores goleadas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Placares</span></header>
+      <div class="sb">
+        <div class="lead"><h2>As maiores <span class="hl">goleadas</span></h2></div>
+        <div class="matches" data-r="goleadas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 Calendário -->
+  <section class="slide s-light" aria-label="Calendário e estádios">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Calendário</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Domingo é dia <span class="hl">de Brasileirão</span></h2>
+          <p style="max-width: 70ch">O Maracanã, casa de Flamengo e Fluminense, recebeu <b data-v="estadio0.n"></b> jogos. O Cícero de Souza Marques, do Bragantino, vem em segundo porque o São Paulo também mandou dois jogos lá.</p>
+        </div>
+        <div class="sb split-even" style="align-items: start">
+          <div class="bars" data-r="bars-dias"><h3>Jogos por dia da semana</h3></div>
+          <div class="bars" data-r="bars-estadios"><h3>Estádios com mais jogos</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 Adiados -->
+  <section class="slide s-light" aria-label="Jogos adiados">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Calendário</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2><span data-v="calc.adiadosTxt"></span> jogos <span class="hl">adiados</span></h2>
+          <p>O mais atrasado, Flamengo x Mirassol, era da rodada 4 e só foi disputado em 2 de setembro. A rodada 21 teve quatro jogos remarcados.</p>
+        </div>
+        <div class="tw" data-r="adiados"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clube a clube -->
+  <section class="slide s-light" aria-label="Clube a clube, parte 1">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 1/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards1"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 2">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 2/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards2"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 3">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 3/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards3"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 4">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 4/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards4"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 5">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 5/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 e 29 Linha do tempo -->
+  <section class="slide s-dark" aria-label="Linha do tempo, parte 1">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Linha do tempo · 1/2</span></header>
+      <div class="sb">
+        <h2>Os momentos <span class="lime">da temporada</span></h2>
+        <div class="tl" data-r="tl1"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-dark" aria-label="Linha do tempo, parte 2">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Linha do tempo · 2/2</span></header>
+      <div class="sb">
+        <h2>Os momentos <span class="lime">da temporada</span></h2>
+        <div class="tl" data-r="tl2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 31 Encerramento -->
+  <section class="slide s-dark" aria-label="Encerramento">
+    <div class="frame">
+      <header class="sh"><span></span><span class="chip">Temporada 2026</span></header>
+      <div class="sb" style="justify-items: center; text-align: center">
+        <svg viewBox="0 0 389.01 118.53" role="img" aria-label="Kits do Brasileirão" style="width: min(80vw, 520px); height: auto; color: var(--white)"><use href="#logo"/></svg>
+        <h2>Até <span class="lime">2027</span></h2>
+        <p class="p" style="color: #dfe3ff; max-width: 52ch">Retrospectiva montada a partir das <b data-v="meta.files"></b> artes do perfil: uma por jogo, as capas e os stories de cada rodada.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navegação dos slides">
+  <button type="button" id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 33</span>
+  <button type="button" id="next" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button type="button" id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const D = {"meta":{"rounds":38,"games":380,"apps":760,"files":783,"stories":328,"realStories":314,"goals":1011,"avgGoals":2.66,"homeW":185,"draws":100,"awayW":95,"zeroZero":22},"resumo":{"modelos":88,"estreias":64,"modif":252,"pctCasa":86,"pctFora":49,"semTitular":32,"estreiaRec":{"V":27,"E":21,"D":16},"adiados":9},"rotulos":[{"k":"Titular","casa":328,"fora":186},{"k":"Reserva","casa":24,"fora":161},{"k":"Alternativo","casa":26,"fora":32},{"k":"Especial","casa":2,"fora":0},{"k":"4º uniforme","casa":0,"fora":1}],"clubes":[{"tm":"MIR","clube":"Mirassol","modelos":2,"pctTit":100,"pctCasa":100,"pctFora":100,"estreias":1,"modif":5,"stories":6,"fornecedor":"Athleta","goleiro":"verde-claro","goleiroJ":14,"top":"Titular 2026","topJ":36,"img":"img/MIR-38.png"},{"tm":"SAO","clube":"São Paulo","modelos":4,"pctTit":87,"pctCasa":89,"pctFora":84,"estreias":2,"modif":10,"stories":12,"fornecedor":"New Balance","goleiro":"azul","goleiroJ":18,"top":"Titular 2026","topJ":32,"img":"img/SAO-38.png"},{"tm":"CTB","clube":"Coritiba","modelos":7,"pctTit":79,"pctCasa":84,"pctFora":74,"estreias":7,"modif":11,"stories":18,"fornecedor":"Diadora","goleiro":"azul","goleiroJ":17,"top":"Titular 2026","topJ":23,"img":"img/CTB-38.png"},{"tm":"FLA","clube":"Flamengo","modelos":4,"pctTit":79,"pctCasa":100,"pctFora":58,"estreias":3,"modif":12,"stories":14,"fornecedor":"Adidas","goleiro":"amarelo","goleiroJ":14,"top":"Titular","topJ":30,"img":"img/FLA-38.png"},{"tm":"COR","clube":"Corinthians","modelos":4,"pctTit":74,"pctCasa":79,"pctFora":68,"estreias":2,"modif":19,"stories":21,"fornecedor":"Nike","goleiro":"cinza","goleiroJ":13,"top":"Titular 2026","topJ":16,"img":"img/COR-38.png"},{"tm":"CRU","clube":"Cruzeiro","modelos":4,"pctTit":71,"pctCasa":89,"pctFora":53,"estreias":3,"modif":12,"stories":15,"fornecedor":"Adidas","goleiro":"roxo","goleiroJ":12,"top":"Titular","topJ":27,"img":"img/CRU-38.png"},{"tm":"GRE","clube":"Grêmio","modelos":5,"pctTit":71,"pctCasa":95,"pctFora":47,"estreias":3,"modif":10,"stories":13,"fornecedor":"Umbro → New Balance","goleiro":"turquesa","goleiroJ":18,"top":"Titular 2026","topJ":23,"img":"img/GRE-38.png"},{"tm":"INT","clube":"Internacional","modelos":3,"pctTit":71,"pctCasa":95,"pctFora":47,"estreias":2,"modif":19,"stories":21,"fornecedor":"Adidas","goleiro":"amarelo","goleiroJ":22,"top":"Titular","topJ":27,"img":"img/INT-37.png"},{"tm":"SAN","clube":"Santos","modelos":6,"pctTit":68,"pctCasa":95,"pctFora":42,"estreias":3,"modif":21,"stories":24,"fornecedor":"Umbro","goleiro":"bordô","goleiroJ":16,"top":"Titular 2026","topJ":22,"img":"img/SAN-38.png"},{"tm":"VIT","clube":"Vitória","modelos":4,"pctTit":68,"pctCasa":100,"pctFora":37,"estreias":2,"modif":14,"stories":16,"fornecedor":"Volt","goleiro":"verde","goleiroJ":24,"top":"Titular 2026","topJ":21,"img":"img/VIT-38.png"},{"tm":"CAP","clube":"Athletico-PR","modelos":5,"pctTit":66,"pctCasa":100,"pctFora":32,"estreias":5,"modif":10,"stories":14,"fornecedor":"Umbro","goleiro":"amarelo","goleiroJ":21,"top":"Titular 2026","topJ":24,"img":"img/CAP-38.png"},{"tm":"CAM","clube":"Atlético-MG","modelos":3,"pctTit":66,"pctCasa":95,"pctFora":37,"estreias":3,"modif":14,"stories":17,"fornecedor":"Nike","goleiro":"amarelo","goleiroJ":33,"top":"Titular","topJ":25,"img":"img/CAM-37.png"},{"tm":"BAH","clube":"Bahia","modelos":5,"pctTit":61,"pctCasa":53,"pctFora":68,"estreias":3,"modif":11,"stories":14,"fornecedor":"Puma","goleiro":"laranja","goleiroJ":16,"top":"Titular 2026","topJ":22,"img":"img/BAH-37.png"},{"tm":"FLU","clube":"Fluminense","modelos":3,"pctTit":61,"pctCasa":89,"pctFora":32,"estreias":3,"modif":13,"stories":16,"fornecedor":"Puma","goleiro":"roxo","goleiroJ":27,"top":"Titular","topJ":23,"img":"img/FLU-37.png"},{"tm":"REM","clube":"Remo","modelos":4,"pctTit":61,"pctCasa":95,"pctFora":26,"estreias":4,"modif":9,"stories":13,"fornecedor":"Volt","goleiro":"verde","goleiroJ":14,"top":"Titular","topJ":23,"img":"img/REM-38.png"},{"tm":"CHA","clube":"Chapecoense","modelos":4,"pctTit":58,"pctCasa":89,"pctFora":26,"estreias":4,"modif":15,"stories":19,"fornecedor":"Kappa","goleiro":"bordô","goleiroJ":22,"top":"Titular","topJ":22,"img":"img/CHA-37.png"},{"tm":"PAL","clube":"Palmeiras","modelos":5,"pctTit":58,"pctCasa":79,"pctFora":37,"estreias":4,"modif":10,"stories":14,"fornecedor":"Puma","goleiro":"vermelho","goleiroJ":21,"top":"Titular","topJ":22,"img":"img/PAL-38.png"},{"tm":"BOT","clube":"Botafogo","modelos":7,"pctTit":55,"pctCasa":95,"pctFora":16,"estreias":4,"modif":15,"stories":19,"fornecedor":"Reebok → Mizuno","goleiro":"azul","goleiroJ":19,"top":"Titular 2026","topJ":14,"img":"img/BOT-37.png"},{"tm":"RBB","clube":"Red Bull Bragantino","modelos":6,"pctTit":55,"pctCasa":47,"pctFora":63,"estreias":3,"modif":5,"stories":8,"fornecedor":"Puma","goleiro":"roxo","goleiroJ":22,"top":"Titular 2026","topJ":19,"img":"img/RBB-35.png"},{"tm":"VAS","clube":"Vasco","modelos":3,"pctTit":45,"pctCasa":58,"pctFora":32,"estreias":3,"modif":17,"stories":20,"fornecedor":"Nike","goleiro":"verde","goleiroJ":23,"top":"Reserva","topJ":17,"img":"img/VAS-37.png"}],"cards":[{"tm":"FLA","clube":"Flamengo","pos":1,"P":82,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":30,"aprov":69,"primeira":1,"img":"img/FLA-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":2,"aprov":100,"primeira":3,"img":"img/FLA-6.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":4,"aprov":67,"primeira":16,"img":"img/FLA-33.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":100,"primeira":23,"img":"img/FLA-26.png"}],"modif":12,"stories":14,"forn":"Adidas","gk":"amarelo","gkJ":14,"sorte":{"modelo":"Home","aprov":69,"J":30}},{"tm":"PAL","clube":"Palmeiras","pos":2,"P":75,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":22,"aprov":68,"primeira":2,"img":"img/PAL-38.png"},{"modelo":"Away","ordem":1,"ano":0,"J":11,"aprov":55,"primeira":1,"img":"img/PAL-37.png"},{"modelo":"Third 2025","ordem":2,"ano":25,"J":2,"aprov":50,"primeira":5,"img":"img/PAL-18.png"},{"modelo":"Third 2026","ordem":2,"ano":26,"J":2,"aprov":100,"primeira":29,"img":"img/PAL-32.png"},{"modelo":"Special","ordem":4,"ano":0,"J":1,"aprov":100,"primeira":34,"img":"img/PAL-34.png"}],"modif":10,"stories":14,"forn":"Puma","gk":"vermelho","gkJ":21,"sorte":{"modelo":"Home","aprov":68,"J":22}},{"tm":"CRU","clube":"Cruzeiro","pos":3,"P":72,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":27,"aprov":64,"primeira":1,"img":"img/CRU-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":3,"aprov":44,"primeira":5,"img":"img/CRU-16.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":6,"aprov":72,"primeira":18,"img":"img/CRU-37.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":50,"primeira":22,"img":"img/CRU-27.png"}],"modif":12,"stories":15,"forn":"Adidas","gk":"roxo","gkJ":12,"sorte":{"modelo":"Away 2026","aprov":72,"J":6}},{"tm":"FLU","clube":"Fluminense","pos":4,"P":63,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":23,"aprov":67,"primeira":1,"img":"img/FLU-37.png"},{"modelo":"Away","ordem":1,"ano":0,"J":12,"aprov":28,"primeira":2,"img":"img/FLU-38.png"},{"modelo":"Third","ordem":2,"ano":0,"J":3,"aprov":78,"primeira":21,"img":"img/FLU-35.png"}],"modif":13,"stories":16,"forn":"Puma","gk":"roxo","gkJ":27,"sorte":{"modelo":"Third","aprov":78,"J":3}},{"tm":"BAH","clube":"Bahia","pos":5,"P":60,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":1,"aprov":100,"primeira":6,"img":"img/BAH-6.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":22,"aprov":39,"primeira":4,"img":"img/BAH-37.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":5,"aprov":73,"primeira":1,"img":"img/BAH-11.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":7,"aprov":67,"primeira":14,"img":"img/BAH-38.png"},{"modelo":"Third","ordem":2,"ano":0,"J":3,"aprov":67,"primeira":27,"img":"img/BAH-36.png"}],"modif":11,"stories":14,"forn":"Puma","gk":"laranja","gkJ":16,"sorte":{"modelo":"Away 2025","aprov":73,"J":5}},{"tm":"CAP","clube":"Athletico-PR","pos":6,"P":58,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":1,"aprov":100,"primeira":3,"img":"img/CAP-3.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":24,"aprov":54,"primeira":2,"img":"img/CAP-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":5,"aprov":20,"primeira":1,"img":"img/CAP-15.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":6,"aprov":56,"primeira":17,"img":"img/CAP-35.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":50,"primeira":22,"img":"img/CAP-37.png"}],"modif":10,"stories":14,"forn":"Umbro","gk":"amarelo","gkJ":21,"sorte":{"modelo":"Away 2026","aprov":56,"J":6}},{"tm":"SAN","clube":"Santos","pos":7,"P":56,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":4,"aprov":33,"primeira":1,"img":"img/SAN-4.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":22,"aprov":41,"primeira":6,"img":"img/SAN-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":2,"aprov":33,"primeira":5,"img":"img/SAN-8.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":4,"aprov":83,"primeira":13,"img":"img/SAN-35.png"},{"modelo":"Third 2025","ordem":2,"ano":25,"J":4,"aprov":58,"primeira":10,"img":"img/SAN-28.png"},{"modelo":"Third 2026","ordem":2,"ano":26,"J":2,"aprov":100,"primeira":27,"img":"img/SAN-31.png"}],"modif":21,"stories":24,"forn":"Umbro","gk":"bordô","gkJ":16,"sorte":{"modelo":"Away 2026","aprov":83,"J":4}},{"tm":"RBB","clube":"Bragantino","pos":8,"P":53,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":2,"aprov":33,"primeira":4,"img":"img/RBB-5.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":19,"aprov":40,"primeira":6,"img":"img/RBB-35.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":2,"aprov":50,"primeira":1,"img":"img/RBB-3.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":9,"aprov":56,"primeira":12,"img":"img/RBB-38.png"},{"modelo":"Third 2025","ordem":2,"ano":25,"J":3,"aprov":67,"primeira":2,"img":"img/RBB-10.png"},{"modelo":"Third 2026","ordem":2,"ano":26,"J":3,"aprov":44,"primeira":22,"img":"img/RBB-30.png"}],"modif":5,"stories":8,"forn":"Puma","gk":"roxo","gkJ":22,"sorte":{"modelo":"Third 2025","aprov":67,"J":3}},{"tm":"VAS","clube":"Vasco","pos":9,"P":53,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":17,"aprov":37,"primeira":2,"img":"img/VAS-35.png"},{"modelo":"Away","ordem":1,"ano":0,"J":17,"aprov":47,"primeira":1,"img":"img/VAS-37.png"},{"modelo":"Third","ordem":2,"ano":0,"J":4,"aprov":83,"primeira":25,"img":"img/VAS-38.png"}],"modif":17,"stories":20,"forn":"Nike","gk":"verde","gkJ":23,"sorte":{"modelo":"Third","aprov":83,"J":4}},{"tm":"CAM","clube":"Atlético-MG","pos":10,"P":52,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":25,"aprov":56,"primeira":1,"img":"img/CAM-37.png"},{"modelo":"Away","ordem":1,"ano":0,"J":12,"aprov":25,"primeira":2,"img":"img/CAM-38.png"},{"modelo":"Third","ordem":2,"ano":0,"J":1,"aprov":33,"primeira":28,"img":"img/CAM-28.png"}],"modif":14,"stories":17,"forn":"Nike","gk":"amarelo","gkJ":33,"sorte":{"modelo":"Home","aprov":56,"J":25}},{"tm":"SAO","clube":"São Paulo","pos":11,"P":49,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":1,"aprov":100,"primeira":1,"img":"img/SAO-1.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":32,"aprov":40,"primeira":3,"img":"img/SAO-38.png"},{"modelo":"Away","ordem":1,"ano":0,"J":3,"aprov":78,"primeira":2,"img":"img/SAO-6.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":17,"primeira":23,"img":"img/SAO-35.png"}],"modif":10,"stories":12,"forn":"New Balance","gk":"azul","gkJ":18,"sorte":{"modelo":"Away","aprov":78,"J":3}},{"tm":"COR","clube":"Corinthians","pos":12,"P":47,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":12,"aprov":39,"primeira":1,"img":"img/COR-13.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":16,"aprov":38,"primeira":16,"img":"img/COR-38.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":8,"aprov":58,"primeira":15,"img":"img/COR-37.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":17,"primeira":6,"img":"img/COR-14.png"}],"modif":19,"stories":21,"forn":"Nike","gk":"cinza","gkJ":13,"sorte":{"modelo":"Away 2026","aprov":58,"J":8}},{"tm":"CTB","clube":"Coritiba","pos":13,"P":47,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":7,"aprov":48,"primeira":1,"img":"img/CTB-8.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":23,"aprov":32,"primeira":9,"img":"img/CTB-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":1,"aprov":100,"primeira":5,"img":"img/CTB-5.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":4,"aprov":42,"primeira":17,"img":"img/CTB-28.png"},{"modelo":"Third 2025","ordem":2,"ano":25,"J":1,"aprov":100,"primeira":16,"img":"img/CTB-16.png"},{"modelo":"Third 2026","ordem":2,"ano":26,"J":1,"aprov":100,"primeira":24,"img":"img/CTB-24.png"},{"modelo":"Special","ordem":4,"ano":0,"J":1,"aprov":33,"primeira":30,"img":"img/CTB-30.png"}],"modif":11,"stories":18,"forn":"Diadora","gk":"azul","gkJ":17,"sorte":{"modelo":"Home 2025","aprov":48,"J":7}},{"tm":"VIT","clube":"Vitória","pos":14,"P":44,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":5,"aprov":80,"primeira":1,"img":"img/VIT-11.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":21,"aprov":40,"primeira":12,"img":"img/VIT-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":9,"aprov":15,"primeira":2,"img":"img/VIT-20.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":3,"aprov":33,"primeira":22,"img":"img/VIT-36.png"}],"modif":14,"stories":16,"forn":"Volt","gk":"verde","gkJ":24,"sorte":{"modelo":"Home 2025","aprov":80,"J":5}},{"tm":"GRE","clube":"Grêmio","pos":15,"P":44,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":4,"aprov":58,"primeira":2,"img":"img/GRE-5.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":23,"aprov":45,"primeira":7,"img":"img/GRE-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":2,"aprov":17,"primeira":1,"img":"img/GRE-6.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":6,"aprov":6,"primeira":9,"img":"img/GRE-37.png"},{"modelo":"Third","ordem":2,"ano":0,"J":3,"aprov":44,"primeira":25,"img":"img/GRE-29.png"}],"modif":10,"stories":13,"forn":"Umbro → New Balance","gk":"turquesa","gkJ":18,"sorte":{"modelo":"Home 2025","aprov":58,"J":4}},{"tm":"MIR","clube":"Mirassol","pos":16,"P":44,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":2,"aprov":67,"primeira":1,"img":"img/MIR-2.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":36,"aprov":37,"primeira":3,"img":"img/MIR-38.png"}],"modif":5,"stories":6,"forn":"Athleta","gk":"verde-claro","gkJ":14,"sorte":{"modelo":"Home 2026","aprov":37,"J":36}},{"tm":"BOT","clube":"Botafogo","pos":17,"P":43,"kits":[{"modelo":"Home 2025","ordem":0,"ano":25,"J":7,"aprov":52,"primeira":1,"img":"img/BOT-16.png"},{"modelo":"Home 2026","ordem":0,"ano":26,"J":14,"aprov":40,"primeira":17,"img":"img/BOT-37.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":1,"aprov":100,"primeira":8,"img":"img/BOT-8.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":3,"aprov":22,"primeira":4,"img":"img/BOT-38.png"},{"modelo":"Third 2025","ordem":2,"ano":25,"J":7,"aprov":33,"primeira":2,"img":"img/BOT-15.png"},{"modelo":"Third 2026","ordem":2,"ano":26,"J":5,"aprov":20,"primeira":20,"img":"img/BOT-35.png"},{"modelo":"Fourth","ordem":3,"ano":0,"J":1,"aprov":0,"primeira":33,"img":"img/BOT-33.png"}],"modif":15,"stories":19,"forn":"Reebok → Mizuno","gk":"azul","gkJ":19,"sorte":{"modelo":"Home 2025","aprov":52,"J":7}},{"tm":"INT","clube":"Inter","pos":18,"P":41,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":27,"aprov":43,"primeira":1,"img":"img/INT-37.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":2,"aprov":33,"primeira":2,"img":"img/INT-4.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":9,"aprov":15,"primeira":16,"img":"img/INT-38.png"}],"modif":19,"stories":21,"forn":"Adidas","gk":"amarelo","gkJ":22,"sorte":{"modelo":"Home","aprov":43,"J":27}},{"tm":"REM","clube":"Remo","pos":19,"P":32,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":23,"aprov":32,"primeira":2,"img":"img/REM-38.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":6,"aprov":28,"primeira":1,"img":"img/REM-14.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":7,"aprov":19,"primeira":16,"img":"img/REM-36.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":17,"primeira":29,"img":"img/REM-37.png"}],"modif":9,"stories":13,"forn":"Volt","gk":"verde","gkJ":14,"sorte":{"modelo":"Home","aprov":32,"J":23}},{"tm":"CHA","clube":"Chape","pos":20,"P":25,"kits":[{"modelo":"Home","ordem":0,"ano":0,"J":22,"aprov":27,"primeira":1,"img":"img/CHA-37.png"},{"modelo":"Away 2025","ordem":1,"ano":25,"J":1,"aprov":33,"primeira":2,"img":"img/CHA-2.png"},{"modelo":"Away 2026","ordem":1,"ano":26,"J":13,"aprov":15,"primeira":11,"img":"img/CHA-38.png"},{"modelo":"Third","ordem":2,"ano":0,"J":2,"aprov":0,"primeira":21,"img":"img/CHA-36.png"}],"modif":15,"stories":19,"forn":"Kappa","gk":"bordô","gkJ":22,"sorte":{"modelo":"Home","aprov":27,"J":22}}],"roda":{"atuais":[{"f":"Puma","file":"logos/forn/Puma.svg","n":152,"clubes":[{"tm":"BAH","clube":"Bahia","file":"logos/escudos/BAH.svg"},{"tm":"FLU","clube":"Fluminense","file":"logos/escudos/FLU.svg"},{"tm":"PAL","clube":"Palmeiras","file":"logos/escudos/PAL.svg"},{"tm":"RBB","clube":"Red Bull Bragantino","file":"logos/escudos/RBB.svg"}]},{"f":"Nike","file":"logos/forn/Nike.svg","n":114,"clubes":[{"tm":"CAM","clube":"Atlético-MG","file":"logos/escudos/CAM.svg"},{"tm":"COR","clube":"Corinthians","file":"logos/escudos/COR.svg"},{"tm":"VAS","clube":"Vasco","file":"logos/escudos/VAS.svg"}]},{"f":"Adidas","file":"logos/forn/Adidas.svg","n":114,"clubes":[{"tm":"CRU","clube":"Cruzeiro","file":"logos/escudos/CRU.svg"},{"tm":"FLA","clube":"Flamengo","file":"logos/escudos/FLA.svg"},{"tm":"INT","clube":"Internacional","file":"logos/escudos/INT.svg"}]},{"f":"Umbro","file":"logos/forn/Umbro.svg","n":82,"clubes":[{"tm":"CAP","clube":"Athletico-PR","file":"logos/escudos/CAP.svg"},{"tm":"SAN","clube":"Santos","file":"logos/escudos/SAN.svg"}]},{"f":"New Balance","file":"logos/forn/NewBalance.svg","n":70,"clubes":[{"tm":"GRE","clube":"Grêmio","file":"logos/escudos/GRE.svg"},{"tm":"SAO","clube":"São Paulo","file":"logos/escudos/SAO.svg"}]},{"f":"Volt","file":"logos/forn/Volt.svg","n":76,"clubes":[{"tm":"REM","clube":"Remo","file":"logos/escudos/REM.svg"},{"tm":"VIT","clube":"Vitória","file":"logos/escudos/VIT.svg"}]},{"f":"Diadora","file":"logos/forn/Diadora.svg","n":38,"clubes":[{"tm":"CTB","clube":"Coritiba","file":"logos/escudos/CTB.svg"}]},{"f":"Kappa","file":"logos/forn/Kappa.svg","n":38,"clubes":[{"tm":"CHA","clube":"Chapecoense","file":"logos/escudos/CHA.svg"}]},{"f":"Athleta","file":"logos/forn/Athleta.svg","n":38,"clubes":[{"tm":"MIR","clube":"Mirassol","file":"logos/escudos/MIR.svg"}]},{"f":"Mizuno","file":"logos/forn/Mizuno.svg","n":22,"clubes":[{"tm":"BOT","clube":"Botafogo","file":"logos/escudos/BOT.svg"}]}],"antigas":[{"tm":"GRE","clube":"Grêmio","file":"logos/escudos/GRE.svg","f":"Umbro","ffile":"logos/forn/Umbro.svg","ate":6},{"tm":"BOT","clube":"Botafogo","file":"logos/escudos/BOT.svg","f":"Reebok","ffile":"logos/forn/Reebok.svg","ate":16}]},"patches":{"causas":[{"clubes":[{"nome":"Atlético-MG","crest":"logos/escudos/CAM.svg"}],"file":"patches/We-Remember.svg","r":[1,3],"t":"Memória do Holocausto","largo":false},{"clubes":[{"nome":"Corinthians","crest":"logos/escudos/COR.svg"}],"file":"patches/Racismo-E-Crime.svg","r":[4],"t":"Racismo é crime","largo":false},{"clubes":[{"nome":"São Paulo","crest":"logos/escudos/SAO.svg"}],"file":"patches/Dia-Nacional-da-Sindrome-de-Down.svg","r":[8],"t":"Síndrome de Down","largo":false},{"clubes":[{"nome":"Inter","crest":"logos/escudos/INT.svg"}],"file":"patches/O-Clube-Pela-Inclusao-do-Povo-2.svg","r":[9],"t":"Autismo","largo":false},{"clubes":[{"nome":"Santos","crest":"logos/escudos/SAN.svg"}],"file":"patches/Conscientizacao-Sobre-o-Autismo.svg","r":[9],"t":"Autismo","largo":false},{"clubes":[{"nome":"São Paulo","crest":"logos/escudos/SAO.svg"}],"file":"patches/TEA-Tricolor.svg","r":[10],"t":"Autismo","largo":false},{"clubes":[{"nome":"Botafogo","crest":"logos/escudos/BOT.svg"}],"file":"patches/Conscientizacao-Autismo.svg","r":[11],"t":"Autismo","largo":false},{"clubes":[{"nome":"Atlético-MG","crest":"logos/escudos/CAM.svg"}],"file":"patches/Autistas-Atleticanos.svg","r":[13],"t":"Autismo","largo":false},{"clubes":[{"nome":"São Paulo","crest":"logos/escudos/SAO.svg"}],"file":"patches/Pega-Essa-Visao.svg","r":[17],"t":"Pega essa visão","largo":false},{"clubes":[{"nome":"Coritiba","crest":"logos/escudos/CTB.svg"}],"file":"patches/Dia-Mundial-do-Cerebro.svg","r":[19],"t":"Dia Mundial do Cérebro","largo":false},{"clubes":[{"nome":"Athletico-PR","crest":"logos/escudos/CAP.svg"}],"file":"patches/Fuerza-Colombia.svg","r":[23],"t":"Fuerza, Colombia","largo":false},{"clubes":[{"nome":"Inter","crest":"logos/escudos/INT.svg"}],"file":"patches/O-Clube-Pela-Inclusao-do-Povo.svg","r":[24],"t":"Inclusão","largo":false},{"clubes":[{"nome":"Fluminense","crest":"logos/escudos/FLU.svg"}],"file":"patches/Laco-Setembro-Amarelo.svg","r":[26],"t":"Setembro Amarelo","largo":false},{"clubes":[{"nome":"Coritiba","crest":"logos/escudos/CTB.svg"}],"file":"patches/Setembro-Caramelo.svg","r":[26],"t":"Setembro Caramelo","largo":false},{"clubes":[{"nome":"Vasco","crest":"logos/escudos/VAS.svg"}],"file":"patches/Vasco-Setembro-Amarelo.svg","r":[28],"t":"Setembro Amarelo","largo":false},{"clubes":[{"nome":"Inter","crest":"logos/escudos/INT.svg"}],"file":"patches/Um-Toque-de-Cuidado.svg","r":[29],"t":"Outubro Rosa","largo":false},{"clubes":[{"nome":"Vasco","crest":"logos/escudos/VAS.svg"}],"file":"patches/Outubro-Rosa.svg","r":[29],"t":"Outubro Rosa","largo":false},{"clubes":[{"nome":"Mirassol","crest":"logos/escudos/MIR.svg"}],"file":"patches/Laco-Outubro-Rosa.svg","r":[31,32,33],"t":"Outubro Rosa","largo":false},{"clubes":[{"nome":"São Paulo","crest":"logos/escudos/SAO.svg"},{"nome":"Vasco","crest":"logos/escudos/VAS.svg"}],"file":"patches/De-Olho-Nos-Olhinhos.svg","r":[31],"t":"De Olho nos Olhinhos","largo":false},{"clubes":[{"nome":"Athletico-PR","crest":"logos/escudos/CAP.svg"},{"nome":"Bahia","crest":"logos/escudos/BAH.svg"},{"nome":"Botafogo","crest":"logos/escudos/BOT.svg"},{"nome":"Coritiba","crest":"logos/escudos/CTB.svg"},{"nome":"Flamengo","crest":"logos/escudos/FLA.svg"},{"nome":"Grêmio","crest":"logos/escudos/GRE.svg"},{"nome":"Inter","crest":"logos/escudos/INT.svg"},{"nome":"Santos","crest":"logos/escudos/SAN.svg"},{"nome":"São Paulo","crest":"logos/escudos/SAO.svg"}],"file":"patches/Patch-Racismo-Nao.svg","r":[35,36],"t":"Racismo Não","largo":true},{"clubes":[{"nome":"Fluminense","crest":"logos/escudos/FLU.svg"}],"file":"patches/Fluminense-Consciencia-Negra.svg","r":[36],"t":"Consciência Negra","largo":false}],"homenagens":[{"clubes":[{"nome":"Corinthians","crest":"logos/escudos/COR.svg"}],"file":"patches/Sabotage.svg","r":[10],"t":"Sabotage","largo":false},{"clubes":[{"nome":"Santos","crest":"logos/escudos/SAN.svg"}],"file":"patches/Pele-Brand.svg","r":[11],"t":"Marca Pelé","largo":false},{"clubes":[{"nome":"Corinthians","crest":"logos/escudos/COR.svg"}],"file":"patches/Oscar-14.svg","r":[13],"t":"Oscar Schmidt","largo":false},{"clubes":[{"nome":"Atlético-MG","crest":"logos/escudos/CAM.svg"}],"file":"patches/Obrigado-Hulk.svg","r":[15],"t":"Despedida do Hulk","largo":false},{"clubes":[{"nome":"Fluminense","crest":"logos/escudos/FLU.svg"}],"file":"patches/Maracana-2000-Jogos.svg","r":[16],"t":"2000 jogos no Maracanã","largo":false},{"clubes":[{"nome":"Vasco","crest":"logos/escudos/VAS.svg"}],"file":"patches/Geovani-Eterno.svg","r":[17],"t":"Geovani","largo":false},{"clubes":[{"nome":"Atlético-MG","crest":"logos/escudos/CAM.svg"}],"file":"patches/Instituto-Galo-5-Anos.svg","r":[19,31],"t":"Instituto Galo, 5 anos","largo":false},{"clubes":[{"nome":"Inter","crest":"logos/escudos/INT.svg"}],"file":"patches/50-Anos-FECI.svg","r":[19],"t":"FECI, 50 anos","largo":false},{"clubes":[{"nome":"Santos","crest":"logos/escudos/SAN.svg"}],"file":"patches/Naty-Potira.svg","r":[21],"t":"Naty Potira","largo":false},{"clubes":[{"nome":"Bahia","crest":"logos/escudos/BAH.svg"}],"file":"patches/Pisamos-Antes-Do-Mapa.svg","r":[22,23,24,25],"t":"Pisamos antes do mapa","largo":false},{"clubes":[{"nome":"Inter","crest":"logos/escudos/INT.svg"}],"file":"patches/20-Anos-de-um-Dia-Sem-Fim.svg","r":[23],"t":"Libertadores 2006, 20 anos","largo":false},{"clubes":[{"nome":"Corinthians","crest":"logos/escudos/COR.svg"}],"file":"patches/Todo-Poderoso-Cascao.svg","r":[26],"t":"Cascão","largo":false},{"clubes":[{"nome":"Corinthians","crest":"logos/escudos/COR.svg"}],"file":"patches/116-Anos.svg","r":[27,28],"t":"116 anos","largo":false},{"clubes":[{"nome":"Santos","crest":"logos/escudos/SAN.svg"}],"file":"patches/Santos-Pele-86.svg","r":[32],"t":"Pelé, 86 anos","largo":false},{"clubes":[{"nome":"Corinthians","crest":"logos/escudos/COR.svg"}],"file":"patches/Corinthians-Wladimir.svg","r":[35],"t":"Wladimir","largo":false},{"clubes":[{"nome":"Santos","crest":"logos/escudos/SAN.svg"}],"file":"patches/Santos-Juary.svg","r":[37],"t":"Juary","largo":false},{"clubes":[{"nome":"Atlético-MG","crest":"logos/escudos/CAM.svg"}],"file":"patches/Atletico-Everson.svg","r":[37],"t":"Everson, 400 jogos","largo":false},{"clubes":[{"nome":"Palmeiras","crest":"logos/escudos/PAL.svg"},{"nome":"Chape","crest":"logos/escudos/CHA.svg"}],"file":"patches/Palmeiras-e-Chape-Amizade.svg","r":[37],"t":"10 anos de amizade","largo":false}]},"capa":[{"tm":"CAP","clube":"Athletico-PR","r":22,"img":"img/CAP-22.png"},{"tm":"CAM","clube":"Atlético-MG","r":28,"img":"img/CAM-28.png"},{"tm":"BAH","clube":"Bahia","r":27,"img":"img/BAH-27.png"},{"tm":"BOT","clube":"Botafogo","r":33,"img":"img/BOT-33.png"},{"tm":"CHA","clube":"Chapecoense","r":21,"img":"img/CHA-21.png"},{"tm":"COR","clube":"Corinthians","r":6,"img":"img/COR-6.png"},{"tm":"CTB","clube":"Coritiba","r":30,"img":"img/CTB-30.png"},{"tm":"CRU","clube":"Cruzeiro","r":22,"img":"img/CRU-22.png"},{"tm":"FLA","clube":"Flamengo","r":23,"img":"img/FLA-23.png"},{"tm":"FLU","clube":"Fluminense","r":21,"img":"img/FLU-21.png"},{"tm":"GRE","clube":"Grêmio","r":25,"img":"img/GRE-25.png"},{"tm":"INT","clube":"Internacional","r":16,"img":"img/INT-16.png"},{"tm":"MIR","clube":"Mirassol","r":3,"img":"img/MIR-3.png"},{"tm":"PAL","clube":"Palmeiras","r":29,"img":"img/PAL-29.png"},{"tm":"RBB","clube":"Red Bull Bragantino","r":12,"img":"img/RBB-12.png"},{"tm":"REM","clube":"Remo","r":29,"img":"img/REM-29.png"},{"tm":"SAN","clube":"Santos","r":27,"img":"img/SAN-27.png"},{"tm":"SAO","clube":"São Paulo","r":23,"img":"img/SAO-23.png"},{"tm":"VAS","clube":"Vasco","r":25,"img":"img/VAS-25.png"},{"tm":"VIT","clube":"Vitória","r":12,"img":"img/VIT-12.png"}],"maisUsadas":[{"kid":"MIR-TITULAR-26","tm":"MIR","J":36,"V":10,"E":10,"D":16,"aprov":37,"clube":"Mirassol","modelo":"Titular 2026","primeira":3,"img":"img/MIR-38.png"},{"kid":"SAO-TITULAR-26","tm":"SAO","J":32,"V":10,"E":8,"D":14,"aprov":40,"clube":"São Paulo","modelo":"Titular 2026","primeira":3,"img":"img/SAO-38.png"},{"kid":"FLA-TITULAR","tm":"FLA","J":30,"V":18,"E":8,"D":4,"aprov":69,"clube":"Flamengo","modelo":"Titular","primeira":1,"img":"img/FLA-38.png"},{"kid":"CRU-TITULAR","tm":"CRU","J":27,"V":16,"E":4,"D":7,"aprov":64,"clube":"Cruzeiro","modelo":"Titular","primeira":1,"img":"img/CRU-38.png"},{"kid":"INT-TITULAR","tm":"INT","J":27,"V":9,"E":8,"D":10,"aprov":43,"clube":"Internacional","modelo":"Titular","primeira":1,"img":"img/INT-37.png"},{"kid":"CAM-TITULAR","tm":"CAM","J":25,"V":12,"E":6,"D":7,"aprov":56,"clube":"Atlético-MG","modelo":"Titular","primeira":1,"img":"img/CAM-37.png"},{"kid":"CAP-TITULAR-26","tm":"CAP","J":24,"V":10,"E":9,"D":5,"aprov":54,"clube":"Athletico-PR","modelo":"Titular 2026","primeira":2,"img":"img/CAP-38.png"},{"kid":"FLU-TITULAR","tm":"FLU","J":23,"V":14,"E":4,"D":5,"aprov":67,"clube":"Fluminense","modelo":"Titular","primeira":1,"img":"img/FLU-37.png"},{"kid":"GRE-TITULAR-26","tm":"GRE","J":23,"V":8,"E":7,"D":8,"aprov":45,"clube":"Grêmio","modelo":"Titular 2026","primeira":7,"img":"img/GRE-38.png"},{"kid":"REM-TITULAR","tm":"REM","J":23,"V":5,"E":7,"D":11,"aprov":32,"clube":"Remo","modelo":"Titular","primeira":2,"img":"img/REM-38.png"}],"sorte":[{"kid":"VIT-TITULAR-25","tm":"VIT","J":5,"V":4,"E":0,"D":1,"aprov":80,"clube":"Vitória","modelo":"Titular 2025","primeira":1,"img":"img/VIT-11-w1100.png"},{"kid":"BAH-RESERVA-25","tm":"BAH","J":5,"V":3,"E":2,"D":0,"aprov":73,"clube":"Bahia","modelo":"Reserva 2025","primeira":1,"img":"img/BAH-11.png"},{"kid":"CRU-RESERVA-26","tm":"CRU","J":6,"V":4,"E":1,"D":1,"aprov":72,"clube":"Cruzeiro","modelo":"Reserva 2026","primeira":18,"img":"img/CRU-37.png"},{"kid":"FLA-TITULAR","tm":"FLA","J":30,"V":18,"E":8,"D":4,"aprov":69,"clube":"Flamengo","modelo":"Titular","primeira":1,"img":"img/FLA-38.png"},{"kid":"PAL-TITULAR","tm":"PAL","J":22,"V":12,"E":9,"D":1,"aprov":68,"clube":"Palmeiras","modelo":"Titular","primeira":2,"img":"img/PAL-38.png"}],"azar":[{"kid":"GRE-RESERVA-26","tm":"GRE","J":6,"V":0,"E":1,"D":5,"aprov":6,"clube":"Grêmio","modelo":"Reserva 2026","primeira":9,"img":"img/GRE-37-w1100.png"},{"kid":"CHA-RESERVA-26","tm":"CHA","J":13,"V":1,"E":3,"D":9,"aprov":15,"clube":"Chapecoense","modelo":"Reserva 2026","primeira":11,"img":"img/CHA-38.png"},{"kid":"VIT-RESERVA-25","tm":"VIT","J":9,"V":0,"E":4,"D":5,"aprov":15,"clube":"Vitória","modelo":"Reserva 2025","primeira":2,"img":"img/VIT-20.png"},{"kid":"INT-RESERVA-26","tm":"INT","J":9,"V":1,"E":1,"D":7,"aprov":15,"clube":"Internacional","modelo":"Reserva 2026","primeira":16,"img":"img/INT-38.png"},{"kid":"REM-RESERVA-26","tm":"REM","J":7,"V":1,"E":1,"D":5,"aprov":19,"clube":"Remo","modelo":"Reserva 2026","primeira":16,"img":"img/REM-36.png"}],"ctb":[{"kid":"CTB-TITULAR-25","modelo":"Titular 2025","J":7,"primeira":1,"img":"img/CTB-1.png"},{"kid":"CTB-RESERVA-25","modelo":"Reserva 2025","J":1,"primeira":5,"img":"img/CTB-5.png"},{"kid":"CTB-TITULAR-26","modelo":"Titular 2026","J":23,"primeira":9,"img":"img/CTB-9.png"},{"kid":"CTB-ALTERNATIVO-25","modelo":"Alternativo 2025","J":1,"primeira":16,"img":"img/CTB-16.png"},{"kid":"CTB-RESERVA-26","modelo":"Reserva 2026","J":4,"primeira":17,"img":"img/CTB-17.png"},{"kid":"CTB-ALTERNATIVO-26","modelo":"Alternativo 2026","J":1,"primeira":24,"img":"img/CTB-24.png"},{"kid":"CTB-ESPECIAL","modelo":"Especial","J":1,"primeira":30,"img":"img/CTB-30.png"}],"bot":[{"kid":"BOT-TITULAR-25","modelo":"Titular 2025","J":7,"primeira":1,"img":"img/BOT-1.png"},{"kid":"BOT-ALTERNATIVO-25","modelo":"Alternativo 2025","J":7,"primeira":2,"img":"img/BOT-2.png"},{"kid":"BOT-RESERVA-26","modelo":"Reserva 2026","J":3,"primeira":4,"img":"img/BOT-4.png"},{"kid":"BOT-RESERVA-25","modelo":"Reserva 2025","J":1,"primeira":8,"img":"img/BOT-8.png"},{"kid":"BOT-TITULAR-26","modelo":"Titular 2026","J":14,"primeira":17,"img":"img/BOT-17.png"},{"kid":"BOT-ALTERNATIVO-26","modelo":"Alternativo 2026","J":5,"primeira":20,"img":"img/BOT-20.png"},{"kid":"BOT-4º UNIFORME","modelo":"4º uniforme","J":1,"primeira":33,"img":"img/BOT-33.png"}],"selos":[{"r":1,"E":11,"M":8},{"r":2,"E":7,"M":5},{"r":3,"E":3,"M":4},{"r":4,"E":1,"M":5},{"r":5,"E":1,"M":6},{"r":6,"E":2,"M":5},{"r":7,"E":2,"M":3},{"r":8,"E":0,"M":4},{"r":9,"E":2,"M":6},{"r":10,"E":0,"M":6},{"r":11,"E":1,"M":4},{"r":12,"E":2,"M":13},{"r":13,"E":1,"M":15},{"r":14,"E":1,"M":8},{"r":15,"E":1,"M":6},{"r":16,"E":5,"M":2},{"r":17,"E":3,"M":6},{"r":18,"E":1,"M":3},{"r":19,"E":0,"M":10},{"r":20,"E":1,"M":5},{"r":21,"E":2,"M":4},{"r":22,"E":4,"M":6},{"r":23,"E":2,"M":5},{"r":24,"E":1,"M":2},{"r":25,"E":2,"M":4},{"r":26,"E":0,"M":7},{"r":27,"E":2,"M":6},{"r":28,"E":1,"M":5},{"r":29,"E":2,"M":12},{"r":30,"E":1,"M":11},{"r":31,"E":0,"M":13},{"r":32,"E":0,"M":7},{"r":33,"E":1,"M":5},{"r":34,"E":1,"M":5},{"r":35,"E":0,"M":9},{"r":36,"E":0,"M":8},{"r":37,"E":0,"M":11},{"r":38,"E":0,"M":8}],"bets":[{"r":1,"n":12},{"r":2,"n":12},{"r":3,"n":12},{"r":4,"n":13},{"r":5,"n":12},{"r":6,"n":12},{"r":7,"n":12},{"r":8,"n":12},{"r":9,"n":12},{"r":10,"n":12},{"r":11,"n":12},{"r":12,"n":12},{"r":13,"n":13},{"r":14,"n":13},{"r":15,"n":13},{"r":16,"n":13},{"r":17,"n":13},{"r":18,"n":13},{"r":19,"n":12},{"r":20,"n":13},{"r":21,"n":10},{"r":22,"n":13},{"r":23,"n":13},{"r":24,"n":13},{"r":25,"n":13},{"r":26,"n":13},{"r":27,"n":13},{"r":28,"n":13},{"r":29,"n":0},{"r":30,"n":0},{"r":31,"n":0},{"r":32,"n":0},{"r":33,"n":0},{"r":34,"n":0},{"r":35,"n":0},{"r":36,"n":0},{"r":37,"n":0},{"r":38,"n":0}],"betPhase":{"antes":{"bet":349,"J":558},"depois":{"bet":0,"J":202}},"antesDepois":{"antes":"img/FLA-28-w760.png","depois":"img/FLA-29-w760.png"},"fornecedores":[{"f":"Puma","n":152,"clubes":"Palmeiras, Red Bull Bragantino, Fluminense, Bahia"},{"f":"Nike","n":114,"clubes":"Atlético-MG, Corinthians, Vasco"},{"f":"Adidas","n":114,"clubes":"Internacional, Flamengo, Cruzeiro"},{"f":"Umbro","n":82,"clubes":"Athletico-PR, Grêmio, Santos"},{"f":"Volt","n":76,"clubes":"Vitória, Remo"},{"f":"New Balance","n":70,"clubes":"Grêmio, São Paulo"},{"f":"Diadora","n":38,"clubes":"Coritiba"},{"f":"Kappa","n":38,"clubes":"Chapecoense"},{"f":"Athleta","n":38,"clubes":"Mirassol"},{"f":"Mizuno","n":22,"clubes":"Botafogo"},{"f":"Reebok","n":16,"clubes":"Botafogo"}],"cores":[{"c":"branco","n":302},{"c":"preto","n":123},{"c":"vermelho","n":91},{"c":"verde","n":52},{"c":"azul","n":44},{"c":"amarelo","n":44},{"c":"azul-marinho","n":28},{"c":"azul-celeste","n":27},{"c":"grená","n":23},{"c":"bege","n":10},{"c":"azul-claro","n":6},{"c":"verde-petróleo","n":3},{"c":"bordô","n":3},{"c":"rosa","n":2},{"c":"laranja","n":1},{"c":"verde-escuro","n":1}],"goleiros":[{"c":"amarelo","n":131},{"c":"roxo","n":92},{"c":"verde","n":82},{"c":"azul","n":69},{"c":"laranja","n":62},{"c":"bordô","n":53},{"c":"cinza","n":38},{"c":"verde-limão","n":37},{"c":"vermelho","n":30},{"c":"azul-marinho","n":29}],"temas":[{"t":"Entrada e saída de patrocínio","n":138,"clubes":20},{"t":"Patch do Brasileirão 2026","n":36,"clubes":20},{"t":"Proibição das bets","n":35,"clubes":13},{"t":"Homenagens","n":28,"clubes":13},{"t":"Consciência Negra","n":11,"clubes":11},{"t":"Sócio-torcedor no peito","n":10,"clubes":5},{"t":"Autismo / Abril Azul","n":7,"clubes":7},{"t":"Luto","n":5,"clubes":4},{"t":"Outubro Rosa","n":4,"clubes":4},{"t":"Copa do Mundo","n":3,"clubes":3}],"tabela":[{"pos":1,"tm":"FLA","clube":"Flamengo","P":82,"J":38,"V":24,"E":10,"D":4,"GP":76,"GC":33,"SG":43},{"pos":2,"tm":"PAL","clube":"Palmeiras","P":75,"J":38,"V":21,"E":12,"D":5,"GP":65,"GC":30,"SG":35},{"pos":3,"tm":"CRU","clube":"Cruzeiro","P":72,"J":38,"V":22,"E":6,"D":10,"GP":63,"GC":52,"SG":11},{"pos":4,"tm":"FLU","clube":"Fluminense","P":63,"J":38,"V":18,"E":9,"D":11,"GP":58,"GC":45,"SG":13},{"pos":5,"tm":"BAH","clube":"Bahia","P":60,"J":38,"V":16,"E":12,"D":10,"GP":54,"GC":48,"SG":6},{"pos":6,"tm":"CAP","clube":"Athletico-PR","P":58,"J":38,"V":16,"E":10,"D":12,"GP":57,"GC":51,"SG":6},{"pos":7,"tm":"SAN","clube":"Santos","P":56,"J":38,"V":15,"E":11,"D":12,"GP":58,"GC":53,"SG":5},{"pos":8,"tm":"RBB","clube":"Red Bull Bragantino","P":53,"J":38,"V":15,"E":8,"D":15,"GP":48,"GC":43,"SG":5},{"pos":9,"tm":"VAS","clube":"Vasco","P":53,"J":38,"V":15,"E":8,"D":15,"GP":52,"GC":52,"SG":0},{"pos":10,"tm":"CAM","clube":"Atlético-MG","P":52,"J":38,"V":14,"E":10,"D":14,"GP":46,"GC":45,"SG":1},{"pos":11,"tm":"SAO","clube":"São Paulo","P":49,"J":38,"V":13,"E":10,"D":15,"GP":44,"GC":43,"SG":1},{"pos":12,"tm":"COR","clube":"Corinthians","P":47,"J":38,"V":12,"E":11,"D":15,"GP":47,"GC":44,"SG":3},{"pos":13,"tm":"CTB","clube":"Coritiba","P":47,"J":38,"V":12,"E":11,"D":15,"GP":44,"GC":55,"SG":-11},{"pos":14,"tm":"VIT","clube":"Vitória","P":44,"J":38,"V":12,"E":8,"D":18,"GP":44,"GC":60,"SG":-16},{"pos":15,"tm":"GRE","clube":"Grêmio","P":44,"J":38,"V":11,"E":11,"D":16,"GP":42,"GC":50,"SG":-8},{"pos":16,"tm":"MIR","clube":"Mirassol","P":44,"J":38,"V":11,"E":11,"D":16,"GP":42,"GC":50,"SG":-8},{"pos":17,"tm":"BOT","clube":"Botafogo","P":43,"J":38,"V":11,"E":10,"D":17,"GP":48,"GC":64,"SG":-16},{"pos":18,"tm":"INT","clube":"Internacional","P":41,"J":38,"V":10,"E":11,"D":17,"GP":44,"GC":52,"SG":-8},{"pos":19,"tm":"REM","clube":"Remo","P":32,"J":38,"V":7,"E":11,"D":20,"GP":42,"GC":67,"SG":-25},{"pos":20,"tm":"CHA","clube":"Chapecoense","P":25,"J":38,"V":5,"E":10,"D":23,"GP":37,"GC":74,"SG":-37}],"lideres":[{"r":1,"tm":"BOT","P":3,"gap":0,"vice":"Chapecoense"},{"r":2,"tm":"RBB","P":6,"gap":2,"vice":"Palmeiras"},{"r":3,"tm":"PAL","P":7,"gap":0,"vice":"São Paulo"},{"r":4,"tm":"PAL","P":10,"gap":0,"vice":"São Paulo"},{"r":5,"tm":"SAO","P":13,"gap":3,"vice":"Palmeiras"},{"r":6,"tm":"SAO","P":16,"gap":3,"vice":"Palmeiras"},{"r":7,"tm":"PAL","P":16,"gap":0,"vice":"São Paulo"},{"r":8,"tm":"PAL","P":19,"gap":3,"vice":"São Paulo"},{"r":9,"tm":"PAL","P":22,"gap":3,"vice":"Fluminense"},{"r":10,"tm":"PAL","P":25,"gap":5,"vice":"São Paulo"},{"r":11,"tm":"PAL","P":26,"gap":6,"vice":"Flamengo"},{"r":12,"tm":"PAL","P":29,"gap":6,"vice":"Flamengo"},{"r":13,"tm":"PAL","P":32,"gap":6,"vice":"Flamengo"},{"r":14,"tm":"PAL","P":33,"gap":6,"vice":"Flamengo"},{"r":15,"tm":"PAL","P":34,"gap":4,"vice":"Flamengo"},{"r":16,"tm":"PAL","P":35,"gap":4,"vice":"Flamengo"},{"r":17,"tm":"PAL","P":38,"gap":7,"vice":"Flamengo"},{"r":18,"tm":"PAL","P":41,"gap":7,"vice":"Flamengo"},{"r":19,"tm":"PAL","P":44,"gap":7,"vice":"Flamengo"},{"r":20,"tm":"PAL","P":44,"gap":6,"vice":"Flamengo"},{"r":21,"tm":"PAL","P":47,"gap":8,"vice":"Flamengo"},{"r":22,"tm":"PAL","P":48,"gap":6,"vice":"Flamengo"},{"r":23,"tm":"PAL","P":48,"gap":3,"vice":"Flamengo"},{"r":24,"tm":"PAL","P":51,"gap":6,"vice":"Flamengo"},{"r":25,"tm":"PAL","P":52,"gap":4,"vice":"Flamengo"},{"r":26,"tm":"FLA","P":54,"gap":1,"vice":"Palmeiras"},{"r":27,"tm":"FLA","P":57,"gap":1,"vice":"Palmeiras"},{"r":28,"tm":"FLA","P":60,"gap":3,"vice":"Palmeiras"},{"r":29,"tm":"FLA","P":61,"gap":1,"vice":"Palmeiras"},{"r":30,"tm":"FLA","P":64,"gap":1,"vice":"Palmeiras"},{"r":31,"tm":"FLA","P":67,"gap":1,"vice":"Palmeiras"},{"r":32,"tm":"FLA","P":70,"gap":1,"vice":"Palmeiras"},{"r":33,"tm":"FLA","P":73,"gap":3,"vice":"Palmeiras"},{"r":34,"tm":"FLA","P":76,"gap":3,"vice":"Palmeiras"},{"r":35,"tm":"FLA","P":79,"gap":6,"vice":"Palmeiras"},{"r":36,"tm":"FLA","P":80,"gap":6,"vice":"Palmeiras"},{"r":37,"tm":"FLA","P":81,"gap":7,"vice":"Palmeiras"},{"r":38,"tm":"FLA","P":82,"gap":7,"vice":"Palmeiras"}],"lideranca":{"BOT":1,"RBB":1,"PAL":21,"SAO":2,"FLA":13},"goleadas":[{"r":34,"h":"PAL","a":"REM","s":"6x1","hk":"Especial","ak":"Reserva","hc":"Palmeiras","ac":"Remo","hi":"img/PAL-34.png","ai":"img/REM-34.png"},{"r":28,"h":"VAS","a":"CTB","s":"5x0","hk":"Alternativo","ak":"Reserva","hc":"Vasco","ac":"Coritiba","hi":"img/VAS-28.png","ai":"img/CTB-28.png"},{"r":2,"h":"PAL","a":"VIT","s":"5x1","hk":"Titular","ak":"Reserva","hc":"Palmeiras","ac":"Vitória","hi":"img/PAL-2.png","ai":"img/VIT-2.png"},{"r":23,"h":"MIR","a":"FLA","s":"1x5","hk":"Titular","ak":"Alternativo","hc":"Mirassol","ac":"Flamengo","hi":"img/MIR-23.png","ai":"img/FLA-23.png"},{"r":1,"h":"BOT","a":"CRU","s":"4x0","hk":"Titular","ak":"Titular","hc":"Botafogo","ac":"Cruzeiro","hi":"img/BOT-1.png","ai":"img/CRU-1.png"},{"r":9,"h":"CHA","a":"CAM","s":"0x4","hk":"Titular","ak":"Reserva","hc":"Chapecoense","ac":"Atlético-MG","hi":"img/CHA-9.png","ai":"img/CAM-9.png"}],"dias":[{"d":"Domingo","n":129},{"d":"Segunda","n":16},{"d":"Terça","n":6},{"d":"Quarta","n":84},{"d":"Quinta","n":41},{"d":"Sexta","n":10},{"d":"Sábado","n":94}],"estadios":[{"e":"MARACANÃ","n":39},{"e":"CÍCERO DE SOUZA MARQUES","n":21},{"e":"ARENA MRV","n":19},{"e":"COUTO PEREIRA","n":19},{"e":"BEIRA-RIO","n":19},{"e":"BARRADÃO","n":19},{"e":"ARENA CONDÁ","n":19},{"e":"VILA BELMIRO","n":19}],"adiados":[{"r":2,"h":"CAP","a":"COR","d":"19/02","s":"0x1","hc":"Athletico-PR","ac":"Corinthians"},{"r":4,"h":"BOT","a":"VIT","d":"23/07","s":"0x0","hc":"Botafogo","ac":"Vitória"},{"r":4,"h":"BAH","a":"CHA","d":"17/07","s":"2x0","hc":"Bahia","ac":"Chapecoense"},{"r":4,"h":"FLA","a":"MIR","d":"02/09","s":"2x0","hc":"Flamengo","ac":"Mirassol"},{"r":5,"h":"CAP","a":"BOT","d":"29/03","s":"4x1","hc":"Athletico-PR","ac":"Botafogo"},{"r":21,"h":"BOT","a":"GRE","d":"16/09","s":"3x2","hc":"Botafogo","ac":"Grêmio"},{"r":21,"h":"SAO","a":"SAN","d":"02/10","s":"1x2","hc":"São Paulo","ac":"Santos"},{"r":21,"h":"CAM","a":"RBB","d":"03/10","s":"1x0","hc":"Atlético-MG","ac":"Red Bull Bragantino"},{"r":21,"h":"CHA","a":"VAS","d":"14/11","s":"0x2","hc":"Chapecoense","ac":"Vasco"}],"placar":{"mand":185,"emp":100,"vis":95,"zero":22},"placares":[{"p":"2 a 1","n":78},{"p":"1 a 0","n":64},{"p":"1 a 1","n":55},{"p":"2 a 0","n":44},{"p":"3 a 1","n":22},{"p":"0 a 0","n":22}],"tempo":[{"r":"1","t":"A abertura das estreias","d":"Onze camisas novas na primeira rodada. O Atlético estreia a Nike.","img":"img/CAM-1.png"},{"r":"7","t":"Grêmio de New Balance","d":"O tricolor deixa a Umbro e estreia o novo titular.","img":"img/GRE-7.png"},{"r":"12–13","t":"Chega o patch do Brasileirão","d":"Vinte e oito selos prateados em duas rodadas.","img":"img/COR-12.png"},{"r":"17","t":"Botafogo de Mizuno","d":"Primeiro titular da nova fornecedora.","img":"img/BOT-17.png"},{"r":"18","t":"Clima de Copa","d":"Patch da Seleção na manga antes da pausa de 31/05 a 16/07.","img":"img/FLA-18.png"},{"r":"29","t":"Fim das bets","d":"Os masters de apostas somem de uma rodada para a outra.","img":"img/FLA-29.png"},{"r":"30","t":"Coritiba de rosa","d":"Uniforme especial do Outubro Rosa, com Amigas da Mama.","img":"img/CTB-30.png"},{"r":"33","t":"Cerejeiras do Botafogo","d":"O 4º uniforme, rosa e branco, estreia contra o Remo.","img":"img/BOT-33.png"},{"r":"37","t":"10 anos de amizade","d":"Chapecoense e Palmeiras com patch da amizade no confronto direto.","img":"img/CHA-37.png"},{"r":"38","t":"Energia da Nação","d":"Os 10 jogos às 21h30. O Flamengo campeão com o patch dourado.","img":"img/FLA-38.png"}],"goldEx":"img/CAM-1.png","silverEx":"img/COR-12.png","campeao":"img/FLA-38-w1100.png","mirassol":"img/MIR-38-w1100.png"};
+  const nf = new Intl.NumberFormat('pt-BR');
+  const fmt = (v) => (typeof v === 'number' ? nf.format(v) : String(v));
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const COR = {
+    preto: '#151515', branco: '#ffffff', 'azul-marinho': '#1b2a4a', vermelho: '#d0202e', bege: '#e6d8bc', 'grená': '#7a1f2b',
+    'azul-claro': '#8ec9ec', verde: '#1e7b45', azul: '#1f4fb4', amarelo: '#f5d10d', 'azul-celeste': '#3ba7e0', 'verde-petróleo': '#0e5a57',
+    'bordô': '#6d1a2c', laranja: '#f07a1a', rosa: '#f4a6c0', 'verde-escuro': '#1f3d2b', 'verde-limão': '#c6f02a', cinza: '#9aa0a6',
+    'verde-claro': '#9ed9a8', roxo: '#7b3fb3', 'lilás': '#c3a6e6', marrom: '#6b4a2e', turquesa: '#2ec4c0', 'verde-água': '#7fd6c2', 'cinza-escuro': '#4a4f55',
+  };
+  const CURTO = Object.fromEntries(D.cards.map((c) => [c.tm, c.clube]));
+  const TIME = { FLA: ['#c8102e', '#fff'], PAL: ['#1e7b45', '#fff'], SAO: ['#fff', '#b5121b'], BOT: ['#151515', '#fff'], RBB: ['#fff', '#c8102e'] };
+
+  // valores derivados usados no texto
+  const rec = D.resumo.estreiaRec;
+  const calc = {
+    estreiaAprov: Math.round(100 * (3 * rec.V + rec.E) / (3 * (rec.V + rec.E + rec.D))),
+    aprovGeral: Math.round(100 * (3 * (D.placar.mand + D.placar.vis) + 2 * D.placar.emp) / (6 * D.meta.games)),
+    betAntes: Math.round(100 * D.betPhase.antes.bet / D.betPhase.antes.J),
+    puma: (D.roda.atuais.find((r) => r.f === 'Puma') || {}).n,
+    adiadosTxt: ['Zero', 'Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez'][D.adiados.length] || String(D.adiados.length),
+  };
+  const ctx = {
+    ...D, calc, azar0: D.azar[0], tab0: D.tabela[0], estadio0: D.estadios[0],
+    clube: Object.fromEntries(D.clubes.map((c) => [c.tm, c])),
+    selos: Object.fromEntries(D.selos.map((s) => [s.r, s])),
+  };
+  const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), ctx);
+  document.querySelectorAll('[data-v]').forEach((e) => { const v = get(e.dataset.v); e.textContent = v == null ? '—' : fmt(v); });
+  document.querySelectorAll('img[data-img]').forEach((e) => { e.src = get(e.dataset.img); e.decoding = 'async'; });
+
+  const kit = ({ img, alt, club, line, sub, stat, rank }) => {
+    const f = el('figure', 'kit');
+    const i = el('img'); i.src = img; i.alt = alt; i.loading = 'lazy'; i.decoding = 'async';
+    f.append(i);
+    if (rank) f.append(el('span', 'rank', String(rank)));
+    const c = el('figcaption');
+    c.append(el('b', null, club));
+    if (line) c.append(el('span', null, line));
+    if (sub) c.append(el('span', 'sub', sub));
+    if (stat) c.append(el('span', 'st', stat));
+    f.append(c);
+    return f;
+  };
+  const bars = (host, rows, { label, value, suffix = '', swatch, hi }) => {
+    const max = Math.max(...rows.map(value), 1);
+    for (const r of rows) {
+      const b = el('div', 'bar' + (hi && hi(r) ? ' hi' : ''));
+      const l = el('span', 'bar-l');
+      if (swatch) { const s = el('i', 'sw'); s.style.background = swatch(r); l.append(s); }
+      l.append(document.createTextNode(label(r)));
+      const t = el('span', 'bar-t'); const f = el('span', 'bar-f'); f.style.width = (100 * value(r) / max) + '%'; t.append(f);
+      b.append(l, t, el('span', 'bar-v', fmt(value(r)) + suffix));
+      host.append(b);
+    }
+  };
+  const stack = (host, rows, colors, label) => {
+    for (const row of rows) {
+      const total = row.parts.reduce((s, p) => s + p.v, 0);
+      const line = el('div', 'stack-row'); line.append(el('span', null, row.name));
+      const t = el('div', 'stack-t');
+      row.parts.forEach((p, i) => {
+        if (!p.v) return;
+        const s = el('div', 'stack-s', p.v / total >= 0.07 ? fmt(p.v) : '');
+        s.style.setProperty('--p', 100 * p.v / total); s.style.background = colors[i].bg; s.style.color = colors[i].fg;
+        s.title = `${row.name}: ${p.v} ${label(i)}`;
+        t.append(s);
+      });
+      line.append(t); host.append(line);
+    }
+  };
+  const columns = (host, rows, series, bands) => {
+    const draw = () => {
+      host.replaceChildren();
+      const W = Math.max(300, host.clientWidth); const H = host.classList.contains('m-fill') && host.clientHeight > 120 ? host.clientHeight : Math.round(Math.min(320, Math.max(180, W * 0.36)));
+      const m = { t: 24, r: 4, b: 24, l: 28 };
+      const n = rows.length; const step = (W - m.l - m.r) / n; const bw = step * 0.78;
+      const total = (r) => series.reduce((s, x) => s + r[x.k], 0);
+      const top = Math.max(...rows.map(total)); const ymax = Math.ceil(top / 5) * 5 || 5;
+      const y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
+      const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; svg.append(e); return e; };
+      for (const b of bands) {
+        const x0 = m.l + (b.from - 1) * step; const x1 = m.l + b.to * step;
+        add('rect', { class: 'band', x: x0, y: m.t - 18, width: x1 - x0, height: H - m.b - m.t + 18 });
+        add('text', { class: 'band-t', x: b.end ? x1 - 4 : x0 + 4, y: m.t - 6, 'text-anchor': b.end ? 'end' : 'start' }, b.label);
+      }
+      for (let v = 0; v <= ymax; v += ymax / 4) {
+        add('line', { class: 'grid', x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) });
+        add('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, fmt(Math.round(v)));
+      }
+      const every = W < 560 ? 5 : 2;
+      rows.forEach((r, i) => {
+        const x = m.l + i * step + (step - bw) / 2;
+        let base = 0;
+        for (const s of series) {
+          const v = r[s.k];
+          if (v > 0) add('rect', { class: 'col', style: '--i:' + i, x, width: bw, y: y(base + v), height: y(base) - y(base + v), fill: s.c, rx: 1.5 });
+          base += v;
+        }
+        const tip = add('rect', { x: m.l + i * step, width: step, y: m.t, height: H - m.t - m.b, fill: 'transparent' });
+        const t = document.createElementNS(NS, 'title'); t.textContent = `Rodada ${r.r}: ` + series.map((s) => `${r[s.k]} ${s.name}`).join(', '); tip.append(t);
+        if (r.r === 1 || r.r % every === 0) add('text', { x: x + bw / 2, y: H - 6, 'text-anchor': 'middle' }, r.r);
+      });
+      host.append(svg);
+    };
+    draw();
+    new ResizeObserver(() => draw()).observe(host);
+  };
+
+  const R = {
+    wall: (h) => D.capa.forEach((c) => { const i = el('img'); i.src = c.img; i.alt = c.clube + ', rodada ' + c.r; i.title = c.clube + ' · rodada ' + c.r; i.decoding = 'async'; h.append(i); }),
+    rotulos: (h) => {
+      const colors = [{ bg: '#131428', fg: '#fff' }, { bg: '#3e5bc7', fg: '#fff' }, { bg: '#9cb4e8', fg: '#131428' }, { bg: '#c7ff00', fg: '#131428' }, { bg: '#c7ff00', fg: '#131428' }];
+      stack(h, [
+        { name: 'Mandantes', parts: D.rotulos.map((r) => ({ v: r.casa })) },
+        { name: 'Visitantes', parts: D.rotulos.map((r) => ({ v: r.fora })) },
+      ], colors, (i) => D.rotulos[i].k.toLowerCase());
+    },
+    'rotulos-legend': (h) => {
+      [['#131428', 'Titular'], ['#3e5bc7', 'Reserva'], ['#9cb4e8', 'Alternativo'], ['#c7ff00', 'Especial e 4º uniforme']].forEach(([c, t]) => {
+        const s = el('span'); const i = el('i', 'sw'); i.style.background = c; s.append(i, document.createTextNode(t)); h.append(s);
+      });
+    },
+    'bars-titular': (h) => bars(h, D.clubes, { label: (r) => CURTO[r.tm] || r.clube, value: (r) => r.pctTit, suffix: '%', hi: (r) => r.tm === 'MIR' }),
+    'bars-modelos': (h) => bars(h, [...D.clubes].sort((a, b) => b.modelos - a.modelos || a.clube.localeCompare(b.clube)), { label: (r) => CURTO[r.tm] || r.clube, value: (r) => r.modelos, hi: (r) => r.modelos >= 7 }),
+    'kits-ctb': (h) => D.ctb.forEach((k) => h.append(kit({ img: k.img, alt: `Coritiba ${k.modelo}`, club: k.modelo, line: `Estreia na rodada ${k.primeira}`, stat: `${k.J} ${k.J === 1 ? 'jogo' : 'jogos'}` }))),
+    'kits-bot': (h) => D.bot.forEach((k) => h.append(kit({ img: k.img, alt: `Botafogo ${k.modelo}`, club: k.modelo, line: `Estreia na rodada ${k.primeira}`, stat: `${k.J} ${k.J === 1 ? 'jogo' : 'jogos'}` }))),
+    'kits-usadas': (h) => D.maisUsadas.forEach((k, i) => h.append(kit({ img: k.img, alt: `${k.clube} ${k.modelo}`, club: k.clube, line: k.modelo, sub: /-26$/.test(k.kid) && k.primeira > 1 ? `Estreou na rodada ${k.primeira}` : '', stat: `${k.J} jogos`, rank: i + 1 }))),
+    'kits-sorte': (h) => D.sorte.forEach((k) => h.append(kit({ img: k.img, alt: `${k.clube} ${k.modelo}`, club: k.clube, line: `${k.modelo} · ${k.V}V ${k.E}E ${k.D}D`, stat: `${k.aprov}% de aproveitamento` }))),
+    'kits-azar': (h) => D.azar.forEach((k) => h.append(kit({ img: k.img, alt: `${k.clube} ${k.modelo}`, club: k.clube, line: `${k.modelo} · ${k.V}V ${k.E}E ${k.D}D`, stat: `${k.aprov}% de aproveitamento` }))),
+    'chart-selos': (h) => columns(h, D.selos, [{ k: 'E', c: '#d9a82b', name: 'estreias' }, { k: 'M', c: '#aeb5c0', name: 'modificações' }],
+      [{ from: 12, to: 13, label: 'Patch' }, { from: 29, to: 31, label: 'Fim das bets', end: true }]),
+    'chart-bets': (h) => columns(h, D.bets, [{ k: 'n', c: '#c7ff00', name: 'com bet no master' }], [{ from: 29, to: 38, label: 'Proibição' }]),
+    'kits-trocas': (h) => D.trocas.forEach((t) => h.append(kit({ img: t.img, alt: `${t.clube} na rodada ${t.r}`, club: t.clube, line: `Rodada ${t.r} · antes: ${t.de}`, stat: t.para }))),
+    'bars-forn': (h) => bars(h, D.fornecedores, { label: (r) => r.f, value: (r) => r.n, hi: (r) => r.f === 'Puma' }),
+    'bars-cores': (h) => bars(h, D.cores.slice(0, 10), { label: (r) => r.c, value: (r) => r.n, swatch: (r) => COR[r.c] || 'transparent' }),
+    'bars-gk': (h) => bars(h, D.goleiros, { label: (r) => r.c, value: (r) => r.n, swatch: (r) => COR[r.c] || 'transparent' }),
+    'bars-temas': (h) => bars(h, D.temas, { label: (r) => r.t, value: (r) => r.n }),
+    strip: (h) => D.lideres.forEach((l) => {
+      const [bg, fg] = TIME[l.tm] || ['#f3f4f7', '#131428'];
+      const c = el('div', 'cell'); c.style.background = bg; c.style.color = fg;
+      c.title = `Rodada ${l.r}: ${l.tm} com ${l.P} pontos, ${l.gap} à frente do ${l.vice}`;
+      c.append(el('small', null, 'R' + l.r), document.createTextNode(l.tm));
+      h.append(c);
+    }),
+    resultados: (h) => stack(h, [{ name: 'Resultados', parts: [{ v: D.placar.mand }, { v: D.placar.emp }, { v: D.placar.vis }] }],
+      [{ bg: '#131428', fg: '#fff' }, { bg: '#aeb5c0', fg: '#131428' }, { bg: '#c7ff00', fg: '#131428' }], (i) => ['vitórias do mandante', 'empates', 'vitórias do visitante'][i]),
+    'bars-placares': (h) => bars(h, D.placares, { label: (r) => r.p, value: (r) => r.n, suffix: '', hi: (r, i) => r.p === '2 a 1' }),
+    goleadas: (h) => D.goleadas.forEach((g) => {
+      const m = el('div', 'match');
+      const s = el('div', 'score');
+      const a = el('img'); a.src = g.hi; a.alt = `${g.hc}, ${g.hk}`; a.loading = 'lazy';
+      const b = el('img'); b.src = g.ai; b.alt = `${g.ac}, ${g.ak}`; b.loading = 'lazy';
+      s.append(a, el('span', 'sc', `${g.s.replace('x', ' x ')}`), b);
+      m.append(s, el('b', null, `${g.hc} x ${g.ac}`), el('span', null, `Rodada ${g.r}`));
+      h.append(m);
+    }),
+    'bars-dias': (h) => bars(h, D.dias, { label: (r) => r.d, value: (r) => r.n, hi: (r) => r.d === 'Domingo' }),
+    'bars-estadios': (h) => bars(h, D.estadios, { label: (r) => r.e.toLowerCase().split(' ').map((w, i) => (/^[a-z]{2,4}$/.test(w) && !/[aeiouáéíóúâêôãõ]/.test(w) ? w.toUpperCase() : i && ['de', 'do', 'da'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ').replace(/-([a-zà-ú])/g, (m, c) => '-' + c.toUpperCase()), value: (r) => r.n }),
+    adiados: (h) => {
+      const t = el('table'); const head = el('thead'); const tr = el('tr');
+      [['Rodada', 0], ['Disputado em', 0], ['Jogo', 0], ['Placar', 1]].forEach(([n, num]) => tr.append(el('th', num ? 'n' : null, n)));
+      head.append(tr); t.append(head);
+      const b = el('tbody');
+      for (const p of D.adiados) {
+        const row = el('tr');
+        row.append(el('td', null, String(p.r)), el('td', null, p.d), el('td', null, `${p.hc} x ${p.ac}`), el('td', 'n', p.s.replace('x', ' x ')));
+        b.append(row);
+      }
+      t.append(b); h.append(t);
+    },
+    'patches-causas': (h) => D.patches.causas.forEach((p, i) => h.append(patchTile(p, i))),
+    'patches-homenagens': (h) => D.patches.homenagens.forEach((p, i) => h.append(patchTile(p, i))),
+    cards1: (h) => D.cards.slice(0, 4).forEach((c) => h.append(card(c))),
+    cards2: (h) => D.cards.slice(4, 8).forEach((c) => h.append(card(c))),
+    cards3: (h) => D.cards.slice(8, 12).forEach((c) => h.append(card(c))),
+    cards4: (h) => D.cards.slice(12, 16).forEach((c) => h.append(card(c))),
+    cards5: (h) => D.cards.slice(16, 20).forEach((c) => h.append(card(c))),
+    roda: (h) => roda(h),
+    tl1: (h) => D.tempo.slice(0, 5).forEach((t) => h.append(ev(t))),
+    tl2: (h) => D.tempo.slice(5).forEach((t) => h.append(ev(t))),
+  };
+  function patchTile(p, i) {
+    const nomes = p.clubes.map((c) => c.nome).join(', ');
+    const f = el('figure', 'pt' + (p.largo ? ' wide' : '')); f.style.setProperty('--i', i); f.title = `${nomes} · ${p.t}`;
+    const im = el('img'); im.src = p.file; im.alt = `Patch ${p.t}: ${nomes}`; im.loading = 'lazy';
+    const fc = el('figcaption');
+    const cs = el('span', 'pt-c');
+    p.clubes.forEach((c) => { const cr = el('img'); cr.src = c.crest; cr.alt = c.nome; cs.append(cr); });
+    fc.append(cs, el('span', 'pt-t', p.t));
+    f.append(im, fc);
+    return f;
+  }
+  function card(c) {
+    const d = el('article', 'card');
+    const info = el('div', 'card-i');
+    const top = el('div', 'card-h');
+    const cr = el('img'); cr.src = 'logos/escudos/' + c.tm + '.svg'; cr.alt = ''; cr.loading = 'lazy';
+    const nm = el('div'); nm.append(el('b', null, c.clube), el('span', null, fmt(c.P) + ' pontos'));
+    top.append(cr, nm, el('span', 'pos', c.pos + 'º'));
+    const dl = el('dl');
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    [['Fornecedora', c.forn], ['Camisa da sorte', c.sorte ? `${c.sorte.modelo} · ${c.sorte.aprov}%` : '—'], ['Modificações', fmt(c.modif)], ['Stories de detalhe', fmt(c.stories)], ['Goleiro', `${cap(c.gk)} · ${c.gkJ} jogos`]]
+      .forEach(([k, v]) => dl.append(el('dt', null, k), el('dd', null, v)));
+    info.append(top, dl);
+    const n = c.kits.length;
+    const ks = el('div', 'ck' + (n > 4 ? ' two' : ''));
+    ks.style.setProperty('--n', n > 4 ? Math.ceil(n / 2) : n);
+    c.kits.forEach((k) => {
+      const fg = el('figure');
+      const i = el('img'); i.src = k.img; i.alt = `${c.clube}, ${k.modelo}`; i.loading = 'lazy';
+      const fc = el('figcaption'); fc.append(el('b', null, k.modelo), el('span', null, `${k.J} ${k.J === 1 ? 'jogo' : 'jogos'}`));
+      fg.append(i, fc); ks.append(fg);
+    });
+    d.append(info, ks);
+    return d;
+  }
+  function roda(host) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '-292 -292 584 584');
+    const add = (p, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); p.append(e); return e; };
+    const RD = D.roda.atuais;
+    const slots = RD.reduce((s, r) => s + r.clubes.length, 0);
+    const step = 2 * Math.PI / slots; const R = 206; const r = 104; const RC = 252;
+    const pt = (rad, a) => [rad * Math.cos(a), rad * Math.sin(a)];
+    let a = -Math.PI / 2 - RD[0].clubes.length * step / 2; let ci = 0;
+    RD.forEach((s, i) => {
+      const a0 = a; const a1 = a + s.clubes.length * step; const mid = (a0 + a1) / 2;
+      const g = add(svg, 'g', { class: 'seg' + (i === 0 ? ' lead' : ''), style: '--i:' + i });
+      const big = a1 - a0 > Math.PI ? 1 : 0; const gap = 0.012;
+      const [x0, y0] = pt(R, a0 + gap); const [x1, y1] = pt(R, a1 - gap); const [x2, y2] = pt(r, a1 - gap); const [x3, y3] = pt(r, a0 + gap);
+      add(g, 'path', { d: `M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${big} 0 ${x3} ${y3}Z`, class: 'seg-f' + (i % 2 ? ' alt' : '') });
+      const t = add(g, 'title', {}); t.textContent = `${s.f}: ${s.clubes.map((c) => c.clube).join(', ')} · ${s.n} camisas em campo`;
+      const [cx, cy] = pt((R + r) / 2, mid);
+      const one = s.clubes.length === 1;
+      const w = one ? 74 : Math.min(86, 0.62 * (a1 - a0) * (R + r) / 2); const hgt = one ? 30 : 44;
+      let deg = one ? mid * 180 / Math.PI : 0; if (one && Math.cos(mid) < 0) deg += 180;
+      add(g, 'image', { href: s.file, x: cx - w / 2, y: cy - hgt / 2, width: w, height: hgt, class: 'seg-l', transform: `rotate(${deg} ${cx} ${cy})` });
+      s.clubes.forEach((c, k) => {
+        const ac = a0 + (k + 0.5) * step; const [ex, ey] = pt(RC, ac); const z = 50;
+        const im = add(svg, 'image', { href: c.file, x: ex - z / 2, y: ey - z / 2, width: z, height: z, class: 'crest', style: '--i:' + ci++ });
+        const tt = add(im, 'title', {}); tt.textContent = `${c.clube} · ${s.f}`;
+      });
+      a = a1;
+    });
+    const mid = add(svg, 'g', { class: 'mid' });
+    add(mid, 'circle', { r: r - 10, class: 'mid-c' });
+    add(mid, 'use', { href: '#icon', x: -27, y: -80, width: 54, height: 55 });
+    const t1 = add(mid, 'text', { y: 24, class: 'mid-n', 'text-anchor': 'middle' }); t1.textContent = String(RD.length);
+    const t2 = add(mid, 'text', { y: 46, class: 'mid-t', 'text-anchor': 'middle' }); t2.textContent = 'fornecedoras';
+    host.append(svg);
+    const antes = el('div', 'antes'); antes.append(el('b', null, 'Antes da troca'));
+    D.roda.antigas.forEach((o) => {
+      const d = el('div', 'old'); d.title = `${o.clube} vestiu ${o.f} até a rodada ${o.ate}`;
+      const c = el('img', 'cr'); c.src = o.file; c.alt = o.clube;
+      const f = el('img', 'fl'); f.src = o.ffile; f.alt = o.f;
+      d.append(c, f, el('span', null, 'até a R' + o.ate)); antes.append(d);
+    });
+    host.append(antes);
+  }
+  function ev(t) {
+    const d = el('div', 'ev');
+    const i = el('img'); i.src = t.img; i.alt = t.t; i.loading = 'lazy';
+    d.append(i, el('span', 'rd', 'R' + t.r), el('h3', null, t.t), el('p', null, t.d));
+    return d;
+  }
+  document.querySelectorAll('[data-r]').forEach((h) => { const f = R[h.dataset.r]; if (f) f(h); });
+  // ---------- celular: cada slide vira uma ou mais telas próprias (.m-only), sem rolagem ----------
+  // O slide de desktop fica como .d-only. Cada receita devolve as telas: uma lista de partes por tela.
+  // A parte marcada com F() ocupa a altura que sobra.
+  function buildMobile() {
+    const F = (n, ...cls) => { n.classList.add('m-fill', ...cls); return n; };
+    const h2 = (html, compact) => { const e = el('h2', compact ? 'h2c' : null); e.innerHTML = html; return e; };
+    const curto = (tm, nome) => CURTO[tm] || nome;
+    const helper = (s) => ({
+      c: (sel) => { const n = s.querySelector(sel); return n ? n.cloneNode(true) : null; },
+      t: (compact) => { const h = s.querySelector('h1, h2').cloneNode(true); if (compact) { h.classList.add('h2c'); h.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); } return h; },
+      take: (sel, a, b = Infinity) => {
+        const n = s.querySelector(sel).cloneNode(true); n.removeAttribute('style');
+        [...n.children].filter((x) => x.tagName !== 'H3').forEach((x, i) => { if (i < a || i >= b) x.remove(); });
+        return n;
+      },
+      // gráficos são redesenhados (não clonados) para medir a própria tela
+      fresh: (sel) => { const n = s.querySelector(sel).cloneNode(false); R[n.dataset.r](n); return n; },
+    });
+    const kitsBox = (h, a, b) => { const k = h.take('.kits', a, b); k.classList.add(k.children.length === 1 ? 'solo' : 'rows'); return k; };
+
+    // patches: 3 por linha; a primeira tela leva o texto e duas linhas, as outras até quatro linhas
+    const patchPages = (h) => {
+      const tiles = [...h.s.querySelectorAll('.ptc > .pt')];
+      const w = (t) => (t.classList.contains('wide') ? 2 : 1);
+      const total = tiles.reduce((a, t) => a + w(t), 0);
+      const first = 6; const rest = Math.max(0, total - first); const pages = 1 + Math.ceil(rest / 12); const per = Math.ceil(rest / Math.max(1, pages - 1));
+      const out = [[]]; let acc = 0;
+      for (const t of tiles) {
+        const lim = out.length === 1 ? first : per;
+        if (acc + w(t) > lim && out.length < pages) { out.push([]); acc = 0; }
+        out[out.length - 1].push(t); acc += w(t);
+      }
+      return out.map((list, k) => {
+        const box = h.s.querySelector('.ptc').cloneNode(false); box.removeAttribute('style');
+        let col = 0; const row = [];
+        const center = () => { const used = row.reduce((a, c) => a + w(c), 0); if (used < 3 && row.length) row[0].style.gridColumnStart = String(3 - used + 1); };
+        list.forEach((t, i) => { const c = t.cloneNode(true); c.style.setProperty('--i', i); box.append(c); if (col + w(t) > 3) { center(); row.length = 0; col = 0; } row.push(c); col += w(t); if (col === 3) { row.length = 0; col = 0; } });
+        center();
+        return k === 0 ? [h.t(), ...[...h.s.querySelectorAll('.lead p')].map((p) => p.cloneNode(true)), F(box)] : [h.t(true), F(box)];
+      });
+    };
+    const adiadosM = () => {
+      const w = el('div', 'tw adi'); const t = el('table'); const tr = el('tr');
+      [['R', 0], ['Data', 0], ['Jogo', 0], ['Placar', 1]].forEach(([n, num]) => tr.append(el('th', num ? 'n' : null, n)));
+      const head = el('thead'); head.append(tr); t.append(head); const b = el('tbody');
+      D.adiados.forEach((p) => { const r = el('tr'); r.append(el('td', null, String(p.r)), el('td', null, p.d), el('td', null, `${curto(p.h, p.hc)} x ${curto(p.a, p.ac)}`), el('td', 'n', p.s.replace('x', ' x '))); b.append(r); });
+      t.append(b); w.append(t); return w;
+    };
+    const swaps = () => {
+      const box = el('div', 'swaps');
+      D.roda.antigas.forEach((o, i) => {
+        const nova = D.roda.atuais.find((r) => r.clubes.some((c) => c.tm === o.tm));
+        const d = el('div', 'swap'); d.style.setProperty('--i', i);
+        const cr = el('img', 'sw-cr'); cr.src = o.file; cr.alt = o.clube;
+        const a = el('div', 'sw-f old'); const ai = el('img'); ai.src = o.ffile; ai.alt = o.f; a.append(ai, el('span', null, 'até a rodada ' + o.ate));
+        const b = el('div', 'sw-f'); const bi = el('img'); bi.src = nova.file; bi.alt = nova.f; const bs = el('span'); bs.append(el('b', null, 'da rodada ' + (o.ate + 1)), document.createTextNode(' em diante')); b.append(bi, bs);
+        d.append(cr, el('b', 'sw-n', o.clube), a, el('span', 'sw-a', '→'), b);
+        box.append(d);
+      });
+      return box;
+    };
+    const cardBox = (c) => {
+      const b = el('div', 'cards'); const k = card(c); b.append(k);
+      const ck = k.querySelector('.ck'); ck.dataset.n = c.kits.length; ckCols(ck);
+      (roCk = roCk || new ResizeObserver((es) => es.forEach((x) => ckCols(x.target)))).observe(ck);
+      return b;
+    };
+    const tlBox = (a, b) => { const t = el('div', 'tl'); D.tempo.slice(a, b).forEach((x) => t.append(ev(x))); return t; };
+
+    const REC = {
+      'Capa': (h) => [[h.c('.lead'), F(h.c('.wall')), el('p', 'hint', 'Deslize para o lado ou toque na borda direita da tela para avançar.')]],
+      'A temporada em números': (h) => [[h.t(), F(h.c('.tiles'))]],
+      'Titular ou reserva': (h) => [[h.c('.lead'), F(h.c('.stack'), 'vert'), h.c('.legend')]],
+      'Jogos de titular por clube': (h) => { const k = h.c('.lead .kit'); k.removeAttribute('style'); return [[h.t(), h.c('.lead p'), F(k)], [h.t(true), F(h.c('.bars'))]]; },
+      'Os sete modelos do Coritiba': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 3))], [h.t(true), F(kitsBox(h, 3))]],
+      'Os sete modelos do Botafogo': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 3))], [h.t(true), F(kitsBox(h, 3))]],
+      'Modelos usados por clube': (h) => [[h.c('.lead'), F(h.c('.bars'))]],
+      'As 10 camisas mais usadas': (h) => [[h.t(), F(kitsBox(h, 0, 4))], [h.t(true), F(kitsBox(h, 4, 7))], [h.t(true), F(kitsBox(h, 7))]],
+      'Camisas da sorte': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 1))], [h.t(true), F(kitsBox(h, 1))]],
+      'Camisas do azar': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 1))], [h.t(true), F(kitsBox(h, 1))]],
+      'Estreia dá sorte': (h) => {
+        const kits = [...h.s.querySelectorAll('.selos .kit')]; const box = el('div', 'pairs');
+        [...h.s.querySelectorAll('.selo')].forEach((x, i) => { const p = el('div', 'pair'); p.style.setProperty('--i', i); p.append(x.cloneNode(true), kits[i].cloneNode(true)); box.append(p); });
+        return [[h.t(), h.c('.lead p'), F(h.c('.vde'))], [h2('<span class="lime">Ouro</span> e prata'), F(box)]];
+      },
+      'Selos por rodada': (h) => [[h.c('.lead'), h.c('.legend'), F(h.fresh('[data-r="chart-selos"]'))]],
+      'O fim das bets': (h) => { const vs = h.c('.vs'); vs.removeAttribute('style'); return [[h.t(), F(vs, 'm-big'), h.c('.lead p')], [h.t(true), h.c('.blk h3'), F(h.fresh('[data-r="chart-bets"]')), h.c('.blk .note')]]; },
+      'Antes e depois da proibição': (h) => [[h.c('.lead'), F(h.c('.vs'))]],
+      'Patches: causas': patchPages,
+      'Patches: homenagens e datas': patchPages,
+      'Fornecedoras': (h) => {
+        const p = h.c('.lead p'); const x = p.querySelector('.m-x'); const troca = x.textContent.trim(); x.remove();
+        const roda = h.c('.roda'); roda.querySelector('.antes').remove();
+        return [[h.t(), p, F(roda)], [h2('Troca <span class="hl">no meio do ano</span>'), el('p', 'p', troca), F(swaps())]];
+      },
+      'Cores em campo': (h) => [[h.c('.lead'), F(h.c('[data-r="bars-cores"]'))], [h.t(true), F(h.c('[data-r="bars-gk"]'))]],
+      'Temas dos stories': (h) => [[h.c('.lead'), F(h.c('.bars'))]],
+      'A corrida pelo título': (h) => [[h.c('.lead'), F(h.c('.strip'))]],
+      'Flamengo campeão': (h) => { const k = h.c('.kit'); k.removeAttribute('style'); return [[h.t(), h.c('.lead p'), h.c('.vde'), F(k)]]; },
+      'Placares': (h) => [[h.c('.lead'), h.c('.stack'), F(h.c('.bars'), 'few')]],
+      'As maiores goleadas': (h) => [[h.t(), F(h.take('.matches', 0, 3))], [h.t(true), F(h.take('.matches', 3))]],
+      'Calendário e estádios': (h) => [[h.t(), F(h.c('[data-r="bars-dias"]'), 'few')], [h.t(true), h.c('.lead p'), F(h.c('[data-r="bars-estadios"]'), 'few')]],
+      'Jogos adiados': (h) => [[h.c('.lead'), F(adiadosM())]],
+      'Clube a clube, parte 1': () => D.cards.map((c, i) => [i ? null : h2('A temporada <span class="hl">de cada clube</span>', true), F(cardBox(c))]),
+      'Clube a clube, parte 2': () => [], 'Clube a clube, parte 3': () => [], 'Clube a clube, parte 4': () => [], 'Clube a clube, parte 5': () => [],
+      'Linha do tempo, parte 1': (h) => [[0, 4], [4, 7], [7, 10]].map(([a, b], k) => [h.t(k > 0), F(tlBox(a, b))]),
+      'Linha do tempo, parte 2': () => [],
+      'Encerramento': (h) => { const e = h.c('.sb'); e.className = 'm-end'; e.removeAttribute('style'); return [[e, F(document.querySelector('.slide[aria-label="Capa"] .wall').cloneNode(true))]]; },
+    };
+
+    [...document.querySelectorAll('#deck > .slide')].forEach((s, g) => {
+      s.dataset.g = g;
+      const rec = REC[s.getAttribute('aria-label')];
+      if (!rec) return;
+      const base = s.className;
+      const pages = rec({ s, ...helper(s) });
+      s.classList.add('d-only');
+      let at = s;
+      pages.forEach((parts, k) => {
+        const sec = el('section', base + ' m-only');
+        sec.setAttribute('aria-label', s.getAttribute('aria-label').replace(/, parte \d+$/, '') + (pages.length > 1 ? ` (${k + 1} de ${pages.length})` : ''));
+        sec.dataset.g = g;
+        const fr = el('div', 'frame'); const hd = s.querySelector('.sh').cloneNode(true);
+        const chip = hd.querySelector('.chip'); if (chip) chip.textContent = chip.textContent.replace(/\s*·\s*\d+\/\d+\s*$/, '');
+        const sb = el('div', 'sb m-sb');
+        parts.filter(Boolean).forEach((p) => sb.append(p));
+        fr.append(hd, sb); sec.append(fr); at.after(sec); at = sec;
+      });
+    });
+  }
+  // colunas da grade de camisas de cada clube: medidas na própria tela, para as camisas ficarem o maior possível
+  let roCk;
+  function ckCols(ck) {
+    const n = +ck.dataset.n; const W = ck.clientWidth || Math.min(innerWidth, 820) - 74; const H = ck.clientHeight || innerHeight * 0.55;
+    let best = 1; let size = 0;
+    for (let c = 1; c <= Math.min(n, 4); c++) { const s = Math.min(W / c - 8, (H / Math.ceil(n / c) - 44) * 1.15); if (s > size + 1) { size = s; best = c; } }
+    ck.style.setProperty('--n', best * 2);
+    const kids = [...ck.children]; kids.forEach((k) => { k.style.gridColumnStart = ''; });
+    const k = n % best; if (k) kids[n - k].style.gridColumnStart = String(best - k + 1);
+  }
+
+  buildMobile();
+
+  // estilo de entrada de cada slide, alternando para nunca repetir em seguida
+  const FX = ['zoom', 'rise', 'left', 'drop', 'flip', 'track'];
+  const seq = (list) => list.forEach((s, k) => { s.dataset.fx = FX[k % FX.length]; });
+  seq([...document.querySelectorAll('.slide:not(.m-only)')]);
+  seq([...document.querySelectorAll('.slide:not(.d-only)')]);
+
+  // motion: índice de cada item para o escalonamento e uma inclinação alternada
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motion) document.documentElement.classList.add('motion');
+  document.querySelectorAll('.cards, .kits, .tiles, .strip, .clubs, .tl, .wall, .matches, .vde, .list, .stack, .stack-t, .selos, .vs, .ptc, .swaps').forEach((p) => {
+    [...p.children].forEach((c, k) => { c.style.setProperty('--i', k); c.style.setProperty('--r', (k % 2 ? 7 : -7) + 'deg'); });
+  });
+  document.querySelectorAll('.bars').forEach((p) => p.querySelectorAll('.bar').forEach((b, k) => { b.style.setProperty('--i', k); b.querySelector('.bar-f').style.setProperty('--i', k); }));
+  document.querySelectorAll('.kits').forEach((p) => p.querySelectorAll('.rank').forEach((r, k) => r.style.setProperty('--i', k)));
+
+  // números grandes contam do zero até o valor
+  const counters = [...document.querySelectorAll('.big[data-v], .big [data-v]')].map((e) => ({ e, v: get(e.dataset.v) })).filter((c) => typeof c.v === 'number');
+  const countUp = (slide) => {
+    if (!motion) return;
+    for (const c of counters) {
+      if (!slide.contains(c.e)) continue;
+      const t0 = performance.now() + 450; const dur = 1100; const dec = Number.isInteger(c.v) ? 0 : 2;
+      const tick = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / dur)); const k = 1 - Math.pow(1 - p, 4);
+        c.e.textContent = fmt(dec ? +(c.v * k).toFixed(dec) : Math.round(c.v * k));
+        if (p < 1) requestAnimationFrame(tick); else c.e.textContent = fmt(c.v);
+      };
+      c.e.textContent = fmt(0);
+      requestAnimationFrame(tick);
+    }
+  };
+  const enter = (slide) => {
+    document.querySelectorAll('.slide.in').forEach((s) => { if (s !== slide) s.classList.remove('in'); });
+    if (slide.classList.contains('in')) return;
+    slide.classList.add('in');
+    countUp(slide);
+  };
+
+
+  // navegação
+  const deck = document.getElementById('deck');
+  // só contam as telas visíveis: as de desktop ou as do celular, conforme a largura
+  const every = [...deck.querySelectorAll('.slide')];
+  const visible = () => every.filter((s) => getComputedStyle(s).display !== 'none');
+  let slides = visible();
+  const mqM = matchMedia('(max-width: 820px)');
+  const count = document.getElementById('count');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const prog = document.querySelector('.prog');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+  const idx = () => Math.round(deck.scrollLeft / deck.clientWidth);
+  const go = (i, instant) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: instant || reduce ? 'auto' : 'smooth' });
+  };
+  const update = () => {
+    const i = idx();
+    if (i === cur && count.dataset.ready) return;
+    cur = i; count.dataset.ready = '1';
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    prog.style.width = (100 * (i + 1) / slides.length) + '%';
+    slides.forEach((s, k) => s.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+    enter(slides[i]);
+    try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) { /* o visualizador pode bloquear */ }
+  };
+  let raf = 0;
+  deck.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  // roda do mouse vertical vira troca de slide quando o slide não tem o que rolar
+  let lock = 0;
+  deck.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) < 12) return;
+    const s = slides[cur];
+    const down = e.deltaY > 0;
+    const canScroll = down ? s.scrollTop + s.clientHeight < s.scrollHeight - 2 : s.scrollTop > 2;
+    if (canScroll) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lock < 700) return;
+    lock = now;
+    go(cur + (down ? 1 : -1));
+  }, { passive: false });
+  addEventListener('resize', () => { go(cur, true); });
+  // ao cruzar a largura do celular, troca o conjunto de telas e fica no mesmo assunto
+  mqM.addEventListener('change', () => {
+    const g = slides[cur] && slides[cur].dataset.g;
+    slides = visible();
+    const i = Math.max(0, slides.findIndex((s) => s.dataset.g === g));
+    count.dataset.ready = '';
+    go(i, true); requestAnimationFrame(() => { cur = -1; update(); });
+  });
+  // no celular, tocar na borda direita avança e na esquerda volta, como nos stories
+  deck.addEventListener('click', (e) => {
+    if (!mqM.matches || (e.target.closest && e.target.closest('a, button'))) return;
+    const x = e.clientX / innerWidth;
+    if (x > 0.72) go(cur + 1); else if (x < 0.28) go(cur - 1);
+  });
+
+  const fs = document.getElementById('fs');
+  if (!document.documentElement.requestFullscreen) fs.hidden = true;
+  fs.addEventListener('click', () => {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => { fs.hidden = true; });
+  });
+
+  const start = /^#s(\d+)$/.exec(location.hash);
+  requestAnimationFrame(() => { if (start) go(+start[1] - 1, true); update(); });
+  addEventListener('hashchange', () => { const m = /^#s(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== cur) go(+m[1] - 1); });
+})();
+</script>
+</body></html>

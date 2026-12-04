@@ -1,0 +1,1551 @@
+<title>Retrospectiva Kits 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: deck horizontal com snap; cada slide ocupa a tela e, no celular, rola na vertical por dentro. */
+  @font-face { font-family: "Balboa"; src: url("fonts/balboa-condensed.otf") format("opentype"); font-display: swap; }
+  @font-face { font-family: "Revoir"; src: url("fonts/RevoirNuvo-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Revoir"; src: url("fonts/RevoirNuvo-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Stage"; src: url("fonts/StageGrotesk-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Stage"; src: url("fonts/StageGrotesk-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Stage"; src: url("fonts/StageGrotesk-Black.otf") format("opentype"); font-weight: 900; font-display: swap; }
+
+  :root {
+    --navy: #131428;
+    --navy-2: #1d2040;
+    --royal: #2a3ad0;
+    --lime: #c7ff00;
+    --white: #ffffff;
+    --paper: #f3f4f7;
+    --line: #dcdee6;
+    --muted: #5d6178;
+    --gold: #d9a82b;
+    --silver: #aeb5c0;
+    --display: "Balboa", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --wide: "Revoir", "Arial Black", "Helvetica Neue", sans-serif;
+    --body: "Stage", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  html, body { height: 100%; }
+  body { background: var(--navy); color: var(--navy); font-family: var(--body); overflow: hidden; }
+
+  .deck { position: fixed; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; overflow-x: hidden; position: relative; }
+  .s-light { background-color: var(--white); background-image: linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px); background-size: 28px 28px; color: var(--navy); }
+  .s-dark { background: radial-gradient(ellipse at 50% 45%, var(--royal) 0%, #1d2690 38%, var(--navy) 85%); color: var(--white); }
+  .frame {
+    min-height: 100%; max-width: 1360px; margin: 0 auto; box-sizing: border-box;
+    display: grid; grid-template-rows: auto 1fr; gap: clamp(12px, 2.4vh, 28px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(18px, env(safe-area-inset-top, 0px)) calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 900px) { .frame { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
+
+  .sh { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { height: clamp(28px, 5vh, 44px); width: auto; color: var(--navy); flex: none; }
+  .s-dark .logo { color: var(--white); }
+  .chip { font-family: var(--wide); font-weight: 700; font-size: clamp(10px, 1.6vh, 13px); text-transform: uppercase; letter-spacing: .04em; background: var(--white); color: var(--navy); border: 1px solid var(--line); padding: 7px 12px; border-radius: 6px; white-space: nowrap; }
+  .s-dark .chip { background: var(--lime); border-color: var(--lime); }
+
+  .sb { display: grid; gap: clamp(16px, 3vw, 48px); align-items: center; align-content: center; }
+  .sb.split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .sb.split-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lead { display: grid; gap: clamp(10px, 2vh, 20px); align-content: center; min-width: 0; }
+  h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.02; letter-spacing: .005em; text-wrap: balance; padding-top: .06em; }
+  h1 { font-size: clamp(3rem, min(9vw, 12.5vh), 8.5rem); }
+  h2 { font-size: clamp(2.3rem, min(5.6vw, 9vh), 5.6rem); }
+  .lime { color: var(--lime); }
+  .s-light .hl { background-image: linear-gradient(var(--lime), var(--lime)); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .lead p, .p { margin: 0; font-size: clamp(1rem, min(1.4vw, 2.3vh), 1.3rem); line-height: 1.45; max-width: 46ch; }
+  .s-dark .lead p { color: #dfe3ff; }
+  .note { margin: 0; font-size: clamp(.78rem, 1.6vh, .9rem); color: var(--muted); line-height: 1.4; max-width: 60ch; }
+  .s-dark .note { color: #b9bfe6; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* camisas */
+  .kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--kw, 140px), 1fr)); gap: clamp(10px, 1.6vw, 20px); }
+  .kit { margin: 0; display: grid; gap: 6px; justify-items: center; text-align: center; position: relative; min-width: 0; }
+  .kit img { width: 100%; max-width: 220px; height: var(--kh, min(24vh, 190px)); object-fit: contain; filter: drop-shadow(0 6px 10px rgba(19, 20, 40, .16)); }
+  .kit figcaption { display: grid; gap: 2px; font-size: clamp(.78rem, 1.7vh, .95rem); line-height: 1.25; }
+  .kit b { font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(.68rem, 1.5vh, .82rem); letter-spacing: .03em; }
+  .kit .st { font-weight: 700; }
+  .kit.hero img { max-width: min(100%, 520px); }
+  .kit .sub { font-size: .82em; color: var(--muted); }
+  .s-dark .kit .st { color: var(--lime); }
+  .rank { position: absolute; top: 0; left: 4px; font-family: var(--display); font-size: clamp(1.6rem, 4vh, 2.4rem); line-height: 1; color: var(--navy); background: var(--lime); padding: 2px 7px 0; border-radius: 4px; }
+  .k10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pill { display: inline-block; font-family: var(--wide); font-weight: 700; font-size: .7rem; padding: 3px 7px; border-radius: 4px; background: var(--navy); color: var(--lime); text-transform: uppercase; letter-spacing: .03em; }
+
+  /* números grandes */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+  .tile { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: clamp(14px, 2.4vh, 22px); display: grid; gap: 4px; align-content: start; }
+  @media (min-width: 821px) { .tiles.t7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.t7 > :first-child { grid-row: span 2; align-content: center; } .tiles.t7 > :first-child .big { font-size: clamp(4rem, min(10vw, 17vh), 9rem); } }
+  .tile.on { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .big { font-family: var(--display); font-size: clamp(3rem, min(7vw, 11vh), 6rem); line-height: .95; font-variant-numeric: tabular-nums; }
+  .tile.on .big { color: var(--lime); }
+  .tile-l { font-family: var(--wide); font-weight: 700; font-size: clamp(.68rem, 1.5vh, .8rem); text-transform: uppercase; letter-spacing: .04em; }
+  .tile-s { font-size: clamp(.8rem, 1.7vh, .92rem); color: var(--muted); }
+  .tile.on .tile-s { color: #c9cdf0; }
+
+  /* barras */
+  .bars { display: grid; gap: clamp(4px, .8vh, 8px); min-width: 0; }
+  .bar { display: grid; grid-template-columns: minmax(96px, 30%) 1fr 3.4em; align-items: center; gap: 10px; font-size: clamp(.78rem, 1.7vh, .95rem); }
+  .bar-l { display: flex; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+  .bar-t { height: clamp(10px, 1.9vh, 18px); background: var(--paper); border-radius: 3px; overflow: hidden; }
+  .s-dark .bar-t { background: rgba(255, 255, 255, .12); }
+  .bar-f { display: block; height: 100%; background: var(--navy); border-radius: 3px; }
+  .s-dark .bar-f { background: var(--lime); }
+  .bar.hi .bar-f { background: var(--lime); box-shadow: inset 0 0 0 1px var(--navy); }
+  .bar-v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sw { width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--line); flex: none; }
+  .bars h3, .blk h3 { margin: 0 0 4px; font-family: var(--wide); font-weight: 700; font-size: clamp(.72rem, 1.6vh, .85rem); text-transform: uppercase; letter-spacing: .04em; }
+  .blk { display: grid; gap: 10px; align-content: start; min-width: 0; }
+
+  .stack { display: grid; gap: 14px; }
+  .stack-row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; font-family: var(--wide); font-weight: 700; font-size: .78rem; text-transform: uppercase; }
+  .stack-t { display: flex; height: clamp(40px, 7vh, 64px); border-radius: 6px; overflow: hidden; }
+  .stack-s { width: calc(var(--p, 0) * 1%); display: grid; place-items: center; font-family: var(--display); font-size: clamp(1.1rem, 3vh, 1.9rem); color: var(--white); overflow: hidden; white-space: nowrap; min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* gráficos svg */
+  .chart { width: 100%; min-width: 0; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--body); font-size: 12px; fill: var(--muted); }
+  .s-dark .chart text { fill: #c9cdf0; }
+  .chart .grid { stroke: var(--line); }
+  .s-dark .chart .grid { stroke: rgba(255, 255, 255, .14); }
+  .chart .band { fill: var(--lime); opacity: .22; }
+  .s-dark .chart .band { opacity: .14; }
+  .chart .band-t { font-family: var(--wide); font-weight: 700; font-size: 11px; text-transform: uppercase; fill: var(--navy); }
+  .s-dark .chart .band-t { fill: var(--lime); }
+
+  /* liderança */
+  .strip { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 4px; }
+  .cell { display: grid; place-items: center; align-content: center; height: clamp(44px, 8vh, 70px); border-radius: 5px; font-family: var(--wide); font-weight: 700; font-size: clamp(.62rem, 1.4vh, .8rem); border: 1px solid var(--line); line-height: 1.1; }
+  .cell small { font-family: var(--body); font-weight: 400; font-size: .66rem; opacity: .8; }
+
+  /* tabelas */
+  .tw { overflow-x: auto; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(.74rem, 1.65vh, .92rem); font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-family: var(--wide); font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .03em; padding: 5px 8px; border-bottom: 2px solid var(--navy); white-space: nowrap; }
+  td { padding: clamp(3px, .55vh, 6px) 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.n, th.n { text-align: right; }
+  tr.g4 td:first-child { box-shadow: inset 4px 0 0 var(--lime); }
+  tr.z4 td:first-child { box-shadow: inset 4px 0 0 #e0444f; }
+  tr.champ td { font-weight: 700; }
+  .t2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+
+  /* placar */
+  .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+  .score img { width: 100%; height: clamp(60px, 13vh, 120px); object-fit: contain; }
+  .score .sc { font-family: var(--display); font-size: clamp(1.8rem, 5vh, 3rem); background: var(--navy); color: var(--white); padding: 2px 12px 0; border-radius: 6px; white-space: nowrap; }
+  .match { display: grid; gap: 4px; text-align: center; font-size: .82rem; }
+  .match b { font-family: var(--wide); font-size: .72rem; text-transform: uppercase; }
+  .matches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); }
+
+  /* clubes */
+  .clubs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+  .club { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; min-width: 0; }
+  .club img { width: 100%; height: clamp(52px, 10vh, 104px); object-fit: contain; }
+  .club b { font-family: var(--wide); font-weight: 700; font-size: clamp(.64rem, 1.45vh, .78rem); text-transform: uppercase; }
+  .club dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; width: 100%; font-size: clamp(.68rem, 1.45vh, .8rem); }
+  .club dt { color: var(--muted); text-align: left; }
+  .club dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .club .top { font-size: clamp(.66rem, 1.4vh, .76rem); color: var(--muted); }
+
+  /* clube a clube */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: clamp(10px, 1.8vh, 18px) clamp(12px, 1.4vw, 20px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(12px, 1.6vw, 24px); align-items: center; min-width: 0; }
+  .card-i { display: grid; gap: clamp(6px, 1.3vh, 12px); min-width: 0; }
+  .card-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .card-h img { width: clamp(30px, 5.6vh, 48px); height: clamp(30px, 5.6vh, 48px); object-fit: contain; flex: none; }
+  .card-h div { display: grid; min-width: 0; }
+  .card-h b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(.74rem, 1.75vh, .95rem); letter-spacing: .02em; }
+  .card-h div span { font-size: clamp(.7rem, 1.5vh, .82rem); color: var(--muted); }
+  .pos { margin-left: auto; font-family: var(--display); font-size: clamp(1.5rem, 4.2vh, 2.4rem); line-height: 1; background: var(--lime); color: var(--navy); padding: 3px 8px 0; border-radius: 5px; flex: none; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(2px, .55vh, 6px) 12px; font-size: clamp(.7rem, 1.55vh, .86rem); }
+  .card dt { color: var(--muted); white-space: nowrap; }
+  .card dd { margin: 0; text-align: right; font-weight: 700; }
+  .ck { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 6px; align-items: end; --ch: min(19vh, 150px); }
+  .ck.two { --ch: min(8.4vh, 76px); }
+  .ck figure { margin: 0; display: grid; gap: 2px; justify-items: center; text-align: center; min-width: 0; }
+  .ck img { width: 100%; height: var(--ch); object-fit: contain; filter: drop-shadow(0 4px 7px rgba(19, 20, 40, .16)); }
+  .ck figcaption { display: grid; font-size: clamp(.58rem, 1.3vh, .72rem); line-height: 1.2; color: var(--muted); }
+  .ck figcaption b { font-weight: 700; color: var(--navy); }
+
+  /* patches */
+  .pt-sb { grid-template-rows: auto minmax(0, 1fr); align-content: center; gap: clamp(12px, 2.4vh, 26px); }
+  .pt-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: clamp(20px, 4vw, 64px); align-items: end; }
+  .pt-lead h2 { grid-row: span 2; }
+  .pt-lead p { margin: 0; }
+  .ptc { display: grid; grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); --ph: min(12.5vh, 112px); }
+  .pt { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: clamp(6px, 1.1vh, 10px) 6px clamp(5px, .9vh, 8px); display: grid; grid-template-rows: var(--ph) auto; gap: clamp(4px, .8vh, 8px); min-width: 0; }
+  .s-dark .pt { border-color: transparent; }
+  .pt > img { width: 100%; height: var(--ph); object-fit: contain; }
+  .pt figcaption { display: grid; gap: 1px; justify-items: center; text-align: center; color: var(--navy); }
+  .pt-c { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 3px 5px; }
+  .pt-c img { width: clamp(16px, 2.8vh, 24px); height: clamp(16px, 2.8vh, 24px); object-fit: contain; }
+  .pt.wide { grid-column: span 2; }
+  .pt-t { font-size: clamp(.56rem, 1.25vh, .7rem); line-height: 1.15; color: var(--muted); }
+  /* roda das fornecedoras */
+  .roda { width: 100%; max-width: min(100%, 60vh, 580px); justify-self: center; display: grid; gap: clamp(6px, 1.4vh, 14px); }
+  .roda .antes { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 22px; opacity: .5; filter: grayscale(1); }
+  .roda .antes > b { flex-basis: 100%; text-align: center; font-family: var(--wide); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .roda .old { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .roda .old .cr { width: 30px; height: 30px; object-fit: contain; }
+  .roda .old .fl { width: 64px; height: 22px; object-fit: contain; }
+  .roda svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .roda .seg-f { fill: var(--navy); }
+  .roda .seg-f.alt { fill: #2b2f5e; }
+  .roda .lead .seg-f { fill: var(--lime); }
+  .roda .seg-l { filter: brightness(0) invert(1); }
+  .roda .lead .seg-l { filter: none; }
+  .roda .mid-c { fill: var(--white); stroke: var(--line); }
+  .roda .mid { --lg-outline: var(--navy); --lg-accent: var(--lime); }
+  .roda .mid-n { font-family: var(--display); font-size: 40px; fill: var(--navy); }
+  .roda .mid-t { font-family: var(--wide); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; fill: var(--muted); }
+  .roda .crest { filter: drop-shadow(0 2px 3px rgba(19, 20, 40, .18)); }
+
+  /* linha do tempo */
+  .tl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); position: relative; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--kh2, min(22vh, 170px)) + 22px); height: 3px; background: var(--lime); }
+  .ev { display: grid; gap: 8px; justify-items: start; position: relative; min-width: 0; }
+  .ev img { width: 100%; height: var(--kh2, min(22vh, 170px)); object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3)); }
+  .ev .rd { font-family: var(--display); font-size: clamp(1.3rem, 3.4vh, 2rem); background: var(--lime); color: var(--navy); padding: 2px 8px 0; border-radius: 4px; line-height: 1; position: relative; z-index: 1; }
+  .ev h3 { margin: 0; font-family: var(--wide); font-weight: 700; font-size: clamp(.74rem, 1.7vh, .9rem); text-transform: uppercase; }
+  .ev p { margin: 0; font-size: clamp(.78rem, 1.75vh, .92rem); line-height: 1.4; color: #dfe3ff; }
+
+  .list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: clamp(.8rem, 1.75vh, .95rem); line-height: 1.4; columns: 2; column-gap: 36px; }
+  .list li { break-inside: avoid; margin-bottom: 6px; }
+
+  .wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, .8vw, 12px); }
+  .wall img { width: 100%; height: auto; max-height: 15vh; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(10px, 2vw, 28px); align-items: center; }
+  .vs-arrow { font-family: var(--display); font-size: clamp(2.4rem, 7vh, 4.4rem); color: var(--lime); }
+  .badge-ic { width: 54px; height: 48px; flex: none; }
+  .selos { display: grid; gap: 14px; }
+  .selo { display: flex; gap: 14px; align-items: center; font-size: clamp(.9rem, 1.9vh, 1.05rem); line-height: 1.35; }
+  .vde { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .vde div { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 10px; padding: 14px 6px; display: grid; gap: 2px; }
+  .vde span { font-family: var(--wide); font-weight: 700; font-size: .72rem; text-transform: uppercase; color: #c9cdf0; }
+
+  /* navegação */
+  .nav { position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; background: var(--navy); color: var(--white); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 5px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+  .nav button { appearance: none; border: 0; background: transparent; color: inherit; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .nav button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .nav svg { width: 20px; height: 20px; }
+  .count { font-family: var(--wide); font-weight: 700; font-size: .8rem; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .prog { position: fixed; z-index: 10; left: 0; top: env(safe-area-inset-top, 0px); height: 4px; background: var(--lime); width: 0; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .hint { font-size: .85rem; color: #b9bfe6; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .prog { transition: width .3s ease-out; }
+  }
+
+
+  /* texto */
+  p, li, h3, figcaption span, .tile-s, .note { text-wrap: pretty; }
+
+  /* logo monocromático nos slides escuros: sem contorno, verde vira branco */
+  .s-dark { --lg-accent: #ffffff; --lg-outline: transparent; }
+
+  /* ---------- motion, no espírito do Wrapped ---------- */
+  :root { --spring: cubic-bezier(.34, 1.56, .64, 1); --out: cubic-bezier(.16, 1, .3, 1); }
+  .s-dark::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background-size: 180% 180%; background-position: 0% 0%;
+    background-image: radial-gradient(circle at 30% 35%, rgba(199, 255, 0, .16), transparent 22%), radial-gradient(circle at 70% 65%, rgba(90, 120, 255, .55), transparent 30%); }
+  .deco { position: absolute; z-index: 0; pointer-events: none; width: var(--ds, 34vmin); height: auto; opacity: .9; }
+  .s-light .deco { fill: none; stroke: var(--lime); stroke-width: 2.2; }
+  .s-dark .deco { --lg-outline: transparent; --lg-accent: rgba(255, 255, 255, .09); }
+  .deco.p0 { top: 6%; right: -6vmin; transform: rotate(14deg); }
+  .deco.p1 { bottom: 4%; right: -4vmin; transform: rotate(-12deg); --ds: 40vmin; }
+  .deco.p2 { top: 18%; right: 3vw; transform: rotate(-22deg); --ds: 22vmin; }
+  .deco.p3 { bottom: 10%; right: 22vw; transform: rotate(8deg); --ds: 18vmin; }
+  .deco.p4 { top: 4%; right: 30vw; transform: rotate(28deg); --ds: 14vmin; }
+  .slide > .frame { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .s-dark::before { animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+    /* cada slide tem seu par de animações: título (--t) e itens (--e) */
+    [data-fx="rise"] { --t: tRise; --e: ePop; }
+    [data-fx="zoom"] { --t: tZoom; --e: eZoom; }
+    [data-fx="left"] { --t: tLeft; --e: eRight; }
+    [data-fx="drop"] { --t: tDrop; --e: eDrop; }
+    [data-fx="flip"] { --t: tFlip; --e: eFlip; }
+    [data-fx="track"] { --t: tTrack; --e: eFan; }
+    .motion .in .deco { animation: var(--deco, decoSpin) 1.4s .1s var(--out) both, decoFloat 7s 1.6s ease-in-out infinite alternate; }
+    @keyframes decoSpin { from { opacity: 0; scale: .4; rotate: -90deg; } to { opacity: .9; scale: 1; rotate: 0deg; } }
+    @keyframes decoFloat { from { translate: 0 0; } to { translate: 0 -14px; } }
+    @keyframes tRise { from { opacity: 0; transform: translateY(.5em); } to { opacity: 1; transform: none; } }
+    @keyframes tZoom { from { opacity: 0; transform: scale(1.35); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes tLeft { from { opacity: 0; transform: translateX(-12%) skewX(-10deg); } to { opacity: 1; transform: none; } }
+    @keyframes tDrop { 0% { opacity: 0; transform: translateY(-70%); } 60% { opacity: 1; transform: translateY(6%); } 100% { opacity: 1; transform: none; } }
+    @keyframes tFlip { from { opacity: 0; transform: perspective(600px) rotateX(-85deg); transform-origin: 50% 0; } to { opacity: 1; transform: none; } }
+    @keyframes tTrack { from { opacity: 0; letter-spacing: .35em; filter: blur(4px); } to { opacity: 1; letter-spacing: .005em; filter: none; } }
+    @keyframes ePop { from { opacity: 0; transform: translateY(46px) rotate(var(--r, -7deg)) scale(.72); } to { opacity: 1; transform: none; } }
+    @keyframes eZoom { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+    @keyframes eRight { from { opacity: 0; transform: translateX(80px) rotate(4deg); } to { opacity: 1; transform: none; } }
+    @keyframes eDrop { from { opacity: 0; transform: translateY(-70px) rotate(var(--r, -10deg)); } to { opacity: 1; transform: none; } }
+    @keyframes eFlip { from { opacity: 0; transform: perspective(500px) rotateY(80deg); } to { opacity: 1; transform: none; } }
+    @keyframes eFan { from { opacity: 0; transform: translateY(30px) rotate(calc(var(--r, -7deg) * 3)) scale(.85); transform-origin: 50% 120%; } to { opacity: 1; transform: none; } }
+
+    /* antes de entrar, o conteúdo animável espera fora de cena */
+    .motion .slide:not(.in) :is(.pt, .card, .roda .seg, .roda .crest, .roda .mid, .roda .antes, .deco, h1, h2, .lead p, .p, .note, .hint, .kit, .bar, .bars h3, .blk h3, .tile, .cell, .club, .ev, .wall img, .match, .vde > div, .stack-row, .chart, .tw, .list li, .selo, .legend, .vs > *, .chip, .tl, .swap, .pair) { opacity: 0; }
+
+    .motion .in :is(h1, h2) { animation: var(--t, tRise) .9s .15s var(--out) both; }
+    .motion .in .chip { animation: slideL .7s .2s var(--out) both; }
+    .motion .in :is(.lead p, .p, .note, .hint, .bars h3, .blk h3, .legend, .chart, .tw) { animation: fadeUp .7s .5s var(--out) both; }
+    .motion .in .hl { animation: wipe .7s .7s cubic-bezier(.7, 0, .3, 1) both; }
+    .motion .in .kit { animation: var(--e, ePop) .8s calc(.45s + var(--i, 0) * 75ms) var(--spring) both; }
+    .motion .in .tile { animation: var(--e, ePop) .75s calc(.4s + var(--i, 0) * 80ms) var(--spring) both; }
+    .motion .in .bar { animation: fadeUp .5s calc(.45s + var(--i, 0) * 40ms) var(--out) both; }
+    .motion .in .bar-f { transform-origin: left; animation: growX 1s calc(.55s + var(--i, 0) * 40ms) var(--out) both; }
+    .motion .in .stack-row { animation: fadeUp .6s calc(.45s + var(--i, 0) * 120ms) var(--out) both; }
+    .motion .in .stack-s { transform-origin: left; animation: growX .9s calc(.6s + var(--i, 0) * 120ms) var(--out) both; }
+    .motion .in .chart rect.col { transform-box: fill-box; transform-origin: bottom; animation: growY .7s calc(.6s + var(--i, 0) * 22ms) var(--out) both; }
+    .motion .in .cell { animation: flip .55s calc(.5s + var(--i, 0) * 28ms) var(--out) both; }
+    .motion .in .pt { animation: ePop .6s calc(.45s + var(--i, 0) * 45ms) var(--spring) both; }
+    .motion .in .card { animation: var(--e, ePop) .7s calc(.4s + var(--i, 0) * 90ms) var(--spring) both; }
+    .motion .in .roda .seg { transform-box: view-box; transform-origin: 50% 50%; animation: segIn .8s calc(.35s + var(--i, 0) * 70ms) var(--out) both; }
+    .motion .in .roda .crest { transform-box: fill-box; transform-origin: 50% 50%; animation: crestIn .6s calc(1s + var(--i, 0) * 40ms) var(--spring) both; }
+    .motion .in .roda .antes { animation: tRise .6s 1.5s var(--out) both; }
+    .motion .in .roda .mid { transform-box: view-box; transform-origin: 50% 50%; animation: crestIn .7s .3s var(--spring) both; }
+    @keyframes segIn { from { opacity: 0; transform: rotate(-30deg) scale(.7); } to { opacity: 1; transform: none; } }
+    @keyframes crestIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+    .motion .in .club { animation: var(--e, ePop) .7s calc(.4s + var(--i, 0) * 60ms) var(--spring) both; }
+    .motion .in .tl { animation: fadeUp .4s .3s ease-out both; }
+    .motion .in .tl::before { transform-origin: left; animation: growX 1.2s .4s var(--out) both; }
+    .motion .in .ev { animation: rise .8s calc(.5s + var(--i, 0) * 130ms) var(--spring) both; }
+    .motion .in :is(.match, .vde > div, .selo, .vs > *, .swap, .pair) { animation: var(--e, ePop) .75s calc(.5s + var(--i, 0) * 110ms) var(--spring) both; }
+    .motion .in .list li { animation: fadeUp .5s calc(.4s + var(--i, 0) * 45ms) var(--out) both; }
+    .motion .in .wall img { animation: drop .9s calc(.45s + var(--i, 0) * 55ms) var(--spring) both, float 3.6s calc(2s + var(--i, 0) * 170ms) ease-in-out infinite alternate; }
+    .motion .in .rank { animation: pop .6s calc(.9s + var(--i, 0) * 75ms) var(--spring) both; }
+
+    .kit img, .club img { transition: transform .35s var(--spring); }
+    .kit:hover img, .club:hover img { transform: translateY(-8px) rotate(-3deg) scale(1.04); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes slideL { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: translateY(46px) rotate(var(--r, -7deg)) scale(.72); } to { opacity: 1; transform: none; } }
+    @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes flip { from { opacity: 0; transform: perspective(400px) rotateY(95deg); } to { opacity: 1; transform: none; } }
+    @keyframes wipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+    @keyframes drop { from { opacity: 0; transform: translateY(-80px) rotate(var(--r, -10deg)); } to { opacity: 1; transform: none; } }
+    @keyframes float { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-7px) rotate(2deg); } }
+  }
+
+  /* telas baixas (notebook): tudo um pouco mais compacto para caber sem rolar */
+  @media (min-width: 821px) and (max-height: 720px) {
+    .frame { gap: 10px; padding-block: max(12px, env(safe-area-inset-top, 0px)) calc(68px + env(safe-area-inset-bottom, 0px)); }
+    h1 { font-size: clamp(2.6rem, 11vh, 7rem); }
+    h2 { font-size: clamp(2rem, 8vh, 4.6rem); }
+    .sb { gap: clamp(12px, 2vw, 32px); }
+    .lead { gap: 8px; }
+    .wall img { max-height: 13vh; }
+    .club img { height: 8.5vh; }
+    .club { padding: 6px 8px; gap: 3px; }
+    .clubs { gap: 8px; }
+    .list { gap: 4px; }
+    .list li { margin-bottom: 3px; }
+    .nav { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* ---------- celular: telas próprias (.m-only), montadas pelo script; cada uma ocupa a tela inteira, sem rolagem ---------- */
+  @media (min-width: 821px) { .slide.m-only { display: none; } }
+  @media (max-width: 820px) {
+    .slide.d-only, .nav { display: none; }
+    .deck { -webkit-tap-highlight-color: transparent; }
+    .prog { height: 3px; }
+    .frame {
+      height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); gap: clamp(12px, 2.2svh, 22px);
+      padding: max(14px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+    }
+    .logo { height: 30px; }
+    .chip { font-size: 10px; padding: 6px 9px; }
+
+    .m-sb { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: clamp(12px, 2.3svh, 22px); min-height: 0; }
+    .m-sb > * { flex: none; min-width: 0; }
+    .m-sb > .m-fill { flex: 1 1 0; min-height: 0; }
+    .m-only h1 { font-size: clamp(2.8rem, 14.5vw, 4.8rem); }
+    .m-only h2 { font-size: clamp(2.15rem, 10.6vw, 3.5rem); }
+    .m-only h2.h2c { font-size: clamp(1.55rem, 7.4vw, 2.4rem); }
+    .m-only .lead { gap: 10px; }
+    .m-only .lead p, .m-only .p, .m-sb > p:not(.note):not(.hint) { font-size: clamp(.95rem, 4.15vw, 1.12rem); line-height: 1.42; max-width: none !important; }
+    .m-only .note { font-size: clamp(.8rem, 3.5vw, .92rem); max-width: none; }
+    .m-only .hint { text-align: center; }
+
+    /* camisas em grade que preenche a altura */
+    .m-sb > .kits.m-fill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 2svh, 18px) 12px; }
+    .kits.m-fill > .kit:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .kits.m-fill.solo { grid-template-columns: minmax(0, 1fr); }
+    .kits.m-fill.rows { grid-template-columns: minmax(0, 1fr); }
+    .kits.m-fill.rows > .kit, .kits.m-fill.rows > .kit:last-child:nth-child(odd) { grid-column: auto; grid-template-columns: minmax(0, 56%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; column-gap: 16px; }
+    .kits.m-fill.rows .kit figcaption { font-size: clamp(.86rem, 3.8vw, 1rem); gap: 3px; }
+    .kits.m-fill.rows .kit b { font-size: clamp(.74rem, 3.3vw, .86rem); }
+    .pairs { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+    .pair { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; min-height: 0; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 14px; }
+    .pair .kit { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+    .pair .kit img { height: 100%; min-height: 0; width: 100%; max-width: none; }
+    .m-fill .kit, .kit.m-fill { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; justify-items: center; }
+    .m-fill .kit img, .kit.m-fill img { width: 100%; max-width: none; height: 100%; min-height: 0; }
+    .m-fill .kit figcaption { font-size: clamp(.78rem, 3.4vw, .9rem); }
+    .m-fill .rank { font-size: 1.9rem; }
+
+    /* capa */
+    .m-sb > .wall.m-fill { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 6px 10px; }
+    .wall.m-fill img { max-height: none; height: 100%; min-height: 0; }
+
+    /* números */
+    .m-sb > .tiles.m-fill { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+    .tiles.m-fill > :first-child { grid-column: 1 / -1; }
+    .tiles.m-fill .tile { align-content: center; padding: 12px 14px; }
+    .tiles.m-fill .big { font-size: clamp(2.6rem, 12vw, 4.4rem); }
+    .tiles.m-fill > :first-child .big { font-size: clamp(3.4rem, 17vw, 6rem); }
+
+    /* barras que ocupam a altura */
+    .m-sb > .bars.m-fill { display: flex; flex-direction: column; gap: 0; }
+    .bars.m-fill > h3 { flex: none; margin-bottom: 6px; }
+    .bars.m-fill .bar { flex: 1 1 0; min-height: 0; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 3em; font-size: clamp(.8rem, 3.5vw, .95rem); line-height: 1.15; }
+    .bars.m-fill .bar-t { height: clamp(10px, 2.2svh, 22px); }
+    .bars.m-fill.few .bar-t { height: clamp(16px, 3.4svh, 30px); }
+
+    /* titular x reserva: colunas verticais */
+    .m-sb > .stack.vert { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 16px; }
+    .stack.vert .stack-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; text-align: center; min-height: 0; }
+    .stack.vert .stack-t { flex-direction: column; height: 100%; }
+    .stack.vert .stack-s { width: auto; height: calc(var(--p, 0) * 1%); font-size: clamp(1.4rem, 7vw, 2.2rem); }
+    .m-only .stack-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+
+    /* gráficos de colunas */
+    .chart.m-fill { position: relative; }
+    .chart.m-fill svg { position: absolute; inset: 0; height: 100%; }
+
+    /* estreia dá sorte */
+    .m-sb > .vde.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+    .vde.m-fill > div { display: flex; align-items: center; justify-content: space-between; padding: 0 22px; text-align: left; }
+    .vde.m-fill > div > span { font-size: clamp(.82rem, 3.6vw, 1rem); }
+    .vde.m-fill .big { order: 2; font-size: clamp(3.4rem, 19vw, 6.4rem); }
+    .m-only .vde .big { font-size: clamp(2.6rem, 12vw, 4rem); }
+    .m-only .selos { gap: 12px; }
+    .m-only .selo { font-size: clamp(.92rem, 4vw, 1.05rem); }
+    .m-only .badge-ic { width: 46px; height: 41px; }
+
+    /* bets: o número grande */
+    .vs.m-big { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; }
+    .vs.m-big .big { font-size: clamp(5rem, 31vw, 11rem); line-height: .9; }
+    .vs.m-big .vs-arrow { font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: 1; transform: rotate(90deg); margin: 4px 0 4px .25em; }
+
+    /* antes e depois: uma camisa sobre a outra */
+    .m-sb > .vs.m-fill:not(.m-big) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); justify-items: stretch; gap: 2px; }
+    .vs.m-fill .kit { height: 100%; min-height: 0; }
+    .vs.m-fill .vs-arrow { justify-self: center; transform: rotate(90deg); line-height: 1; font-size: 2.6rem; }
+
+    /* patches */
+    .m-sb > .ptc.m-fill { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+    .ptc.m-fill .pt { grid-column: auto / span 2; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+    .ptc.m-fill .pt.wide { grid-column: auto / span 4; }
+    .ptc.m-fill .pt > img { height: 100%; min-height: 0; }
+    .ptc.m-fill .pt-t { font-size: clamp(.62rem, 2.8vw, .74rem); }
+    .ptc.m-fill .pt-c img { width: 20px; height: 20px; }
+
+    /* fornecedoras */
+    .roda.m-fill { max-width: none; width: 100%; position: relative; }
+    .roda.m-fill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .swaps { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+    .swap { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: clamp(12px, 2svh, 20px) 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; align-items: center; justify-items: center; gap: 8px 10px; min-height: 0; }
+    .sw-cr { grid-column: 1 / -1; width: 100%; height: 100%; max-height: 130px; min-height: 0; object-fit: contain; }
+    .sw-n { grid-column: 1 / -1; font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: .9rem; letter-spacing: .03em; }
+    .sw-f { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: .8rem; line-height: 1.25; color: var(--muted); }
+    .sw-f img { width: 100%; max-width: 120px; height: clamp(28px, 5svh, 44px); object-fit: contain; }
+    .sw-f.old img { opacity: .45; filter: grayscale(1); }
+    .sw-f b { color: var(--navy); }
+    .sw-a { font-family: var(--display); font-size: 2.4rem; color: var(--navy); }
+
+    /* liderança */
+    .m-sb > .strip.m-fill { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 5px; }
+    .strip.m-fill .cell { height: auto; font-size: .82rem; }
+
+    /* tabelas */
+    .tw.m-fill { overflow: hidden; }
+    .tw.m-fill table { height: 100%; font-size: clamp(.8rem, 3.6vw, .95rem); }
+    .tw.m-fill th { padding: 4px 3px 6px; font-size: .62rem; }
+    .tw.m-fill td { padding: 0 3px; }
+    .tw.m-fill:not(.adi) td:nth-child(2) { width: 100%; }
+    .tw.m-fill.adi td { white-space: normal; line-height: 1.25; padding: 4px; }
+    .tw.m-fill.adi td:nth-child(2), .tw.m-fill.adi th:nth-child(2) { white-space: nowrap; }
+    .tw.m-fill.adi td:nth-child(3) { width: 100%; }
+
+    /* goleadas */
+    .m-sb > .matches.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 2svh, 18px); }
+    .matches.m-fill .match { grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; }
+    .matches.m-fill .score { height: 100%; min-height: 0; }
+    .matches.m-fill .score img { height: 100%; min-height: 0; }
+    .matches.m-fill .sc { font-size: clamp(1.8rem, 9vw, 2.8rem); }
+
+    /* clube a clube: um clube por tela */
+    .m-sb > .cards.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
+    .cards.m-fill .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: clamp(12px, 2.4svh, 22px); padding: 16px; }
+    .cards.m-fill .card-h img { width: 52px; height: 52px; }
+    .cards.m-fill .card-h b { font-size: 1.05rem; white-space: normal; }
+    .cards.m-fill .pos { font-size: 2.4rem; }
+    .cards.m-fill .card dl { font-size: clamp(.84rem, 3.7vw, .95rem); gap: 6px 12px; }
+    .cards.m-fill .ck { grid-auto-rows: minmax(0, 1fr); gap: 10px 8px; align-items: stretch; }
+    .cards.m-fill .ck figure { grid-column-end: span 2; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+    .cards.m-fill .ck img { height: 100%; min-height: 0; }
+    .cards.m-fill .ck figcaption { font-size: clamp(.68rem, 3vw, .8rem); }
+
+    /* linha do tempo */
+    .m-sb > .tl.m-fill { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 2svh, 18px); }
+    .tl.m-fill::before { display: none; }
+    .tl.m-fill .ev { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: 14px; row-gap: 6px; min-height: 0; }
+    .tl.m-fill .ev img { grid-row: 1 / -1; height: 100%; min-height: 0; align-self: stretch; }
+    .tl.m-fill .ev h3 { font-size: clamp(.8rem, 3.6vw, .95rem); }
+    .tl.m-fill .ev p { font-size: clamp(.82rem, 3.7vw, .95rem); }
+
+    /* encerramento */
+    .m-end { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: clamp(10px, 2svh, 20px); padding-top: 2svh; }
+    .m-end h2 { font-size: clamp(3rem, 17vw, 5.4rem); }
+    .m-end > svg { width: 82% !important; }
+  }
+  @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+    .motion .in .stack.vert .stack-s { transform-origin: top; animation-name: growY; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 389.01 118.53"><!--__LOGO__--></symbol>
+  <symbol id="icon" viewBox="0 0 116 118.53"><!--__ICON__--></symbol>
+  <symbol id="shirt" viewBox="0 0 54 48"><path d="M17 0 0 10l7 13 6-3v28h28V20l6 3 7-13L37 0c0 5-4.5 8.5-10 8.5S17 5 17 0Z"/></symbol>
+</svg>
+
+<div class="prog" aria-hidden="true"></div>
+<main class="deck" id="deck" aria-roledescription="apresentação" aria-label="Retrospectiva Kits do Brasileirão 2026">
+
+  <!-- 1 Capa -->
+  <section class="slide s-dark" aria-label="Capa">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" role="img" aria-label="Kits do Brasileirão"><use href="#logo"/></svg><span class="chip">Temporada 2026</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h1><span class="lime">Retrospectiva</span><br>Brasileirão 2026</h1>
+          <p>As 38 rodadas contadas pelas camisas: <b data-v="meta.games"></b> jogos, <b data-v="resumo.modelos"></b> modelos, <b data-v="resumo.estreias"></b> estreias e <b data-v="resumo.modif"></b> modificações.</p>
+        </div>
+        <div class="wall" data-r="wall"></div>
+        <p class="hint">Use as setas do teclado, os botões abaixo ou deslize para avançar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Números -->
+  <section class="slide s-light" aria-label="A temporada em números">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">A temporada</span></header>
+      <div class="sb">
+        <h2>A temporada <span class="hl">em números</span></h2>
+        <div class="tiles t7">
+          <div class="tile on"><span class="tile-l">Jogos</span><span class="big" data-v="meta.games"></span><span class="tile-s">uma arte de feed para cada</span></div>
+          <div class="tile"><span class="tile-l">Gols</span><span class="big" data-v="meta.goals"></span><span class="tile-s"><span data-v="meta.avgGoals"></span> por jogo</span></div>
+          <div class="tile"><span class="tile-l">Modelos de camisa</span><span class="big" data-v="resumo.modelos"></span><span class="tile-s">titulares, reservas, alternativos e especiais</span></div>
+          <div class="tile"><span class="tile-l">Estreias</span><span class="big" data-v="resumo.estreias"></span><span class="tile-s">selos dourados</span></div>
+          <div class="tile"><span class="tile-l">Modificações</span><span class="big" data-v="resumo.modif"></span><span class="tile-s">selos prateados</span></div>
+          <div class="tile"><span class="tile-l">Stories de detalhe</span><span class="big" data-v="meta.realStories"></span><span class="tile-s">explicando cada mudança</span></div>
+          <div class="tile"><span class="tile-l">Artes no total</span><span class="big" data-v="meta.files"></span><span class="tile-s">feed, stories e capas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Rótulos -->
+  <section class="slide s-light" aria-label="Titular ou reserva">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Titular ou reserva</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Em casa, titular. <span class="hl">Fora, depende.</span></h2>
+          <p>Os mandantes entraram de titular em <b data-v="resumo.pctCasa"></b>% dos jogos. Os visitantes, em <b data-v="resumo.pctFora"></b>%. Em <b data-v="resumo.semTitular"></b> jogos nenhum dos dois times estava de titular.</p>
+        </div>
+        <div class="blk">
+          <div class="stack" data-r="rotulos" role="img" aria-label="Rótulo das camisas de mandantes e visitantes"></div>
+          <div class="legend" data-r="rotulos-legend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Titular por clube -->
+  <section class="slide s-light" aria-label="Jogos de titular por clube">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Titular ou reserva</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Mirassol, <span class="hl">o mais fiel</span></h2>
+          <p>Foi o único clube a entrar de titular nos 38 jogos: o modelo 2025 nas rodadas 1 e 2 e o 2026 da rodada 3 em diante. O Vasco foi o que menos usou o titular: <b data-v="clube.VAS.pctTit"></b>% dos jogos.</p>
+          <figure class="kit" style="--kh: min(26vh, 200px); justify-items: start"><img data-img="mirassol" alt="Camisa titular 2026 do Mirassol"></figure>
+        </div>
+        <div class="bars" data-r="bars-titular"><h3>% de jogos de titular</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Coritiba -->
+  <section class="slide s-light" aria-label="Os sete modelos do Coritiba">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Modelos por clube</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Os sete modelos <span class="hl">do Coritiba</span></h2>
+          <p>Ninguém usou mais camisas diferentes. Em ordem de estreia, com a rodada da primeira aparição e quantos jogos cada uma teve.</p>
+        </div>
+        <div class="kits k7" data-r="kits-ctb" style="--kw: 120px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Botafogo -->
+  <section class="slide s-light" aria-label="Os sete modelos do Botafogo">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Modelos por clube</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>E os sete <span class="hl">do Botafogo</span></h2>
+          <p>Da Reebok à Mizuno, passando pelo 4º uniforme inspirado nas cerejeiras japonesas.</p>
+        </div>
+        <div class="kits k7" data-r="kits-bot" style="--kw: 120px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Modelos por clube -->
+  <section class="slide s-light" aria-label="Modelos usados por clube">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Modelos por clube</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Quantos modelos <span class="hl">cada clube usou</span></h2>
+          <p>Conta cada versão separada: um titular novo lançado no meio do ano soma um modelo a mais.</p>
+        </div>
+        <div class="bars" data-r="bars-modelos"><h3>Modelos diferentes em campo</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Mais usadas -->
+  <section class="slide s-light" aria-label="As 10 camisas mais usadas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Camisas</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>As 10 que mais <span class="hl">entraram em campo</span></h2>
+        </div>
+        <div class="kits k10" data-r="kits-usadas" style="--kw: 150px; --kh: min(19vh, 160px)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Sorte -->
+  <section class="slide s-light" aria-label="Camisas da sorte">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Camisas</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Camisas <span class="hl">da sorte</span></h2>
+          <p>Aproveitamento é a porcentagem dos pontos possíveis que o clube somou vestindo a camisa. Só entram camisas com 5 jogos ou mais.</p>
+        </div>
+        <div class="kits" data-r="kits-sorte" style="--kw: 160px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Azar -->
+  <section class="slide s-light" aria-label="Camisas do azar">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Camisas</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Camisas <span class="hl">do azar</span></h2>
+          <p>A reserva 2026 do Grêmio entrou em campo <b data-v="azar0.J"></b> vezes e não venceu nenhuma.</p>
+        </div>
+        <div class="kits" data-r="kits-azar" style="--kw: 160px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Estreia dá sorte -->
+  <section class="slide s-dark" aria-label="Estreia dá sorte">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Estreias e modificações</span></header>
+      <div class="sb split-even">
+        <div class="lead">
+          <h2>Estreia <span class="lime">dá sorte?</span></h2>
+          <p>Nos <b data-v="resumo.estreias"></b> jogos em que um clube estreou camisa, o aproveitamento foi de <b data-v="calc.estreiaAprov"></b>%. A média geral do campeonato foi de <b data-v="calc.aprovGeral"></b>%.</p>
+          <div class="vde">
+            <div><b class="big lime" data-v="resumo.estreiaRec.V"></b><span>Vitórias</span></div>
+            <div><b class="big" data-v="resumo.estreiaRec.E"></b><span>Empates</span></div>
+            <div><b class="big" data-v="resumo.estreiaRec.D"></b><span>Derrotas</span></div>
+          </div>
+        </div>
+        <div class="selos">
+          <div class="selo"><svg class="badge-ic" aria-hidden="true" style="fill: var(--gold)"><use href="#shirt"/></svg><span><b>Selo dourado:</b> estreia de camisa ou primeira aparição dela no perfil. Foram <b data-v="resumo.estreias"></b> na temporada.</span></div>
+          <div class="selo"><svg class="badge-ic" aria-hidden="true" style="fill: var(--silver)"><use href="#shirt"/></svg><span><b>Selo prateado:</b> camisa já conhecida com alguma mudança, como patch, patrocínio novo ou retirado. Foram <b data-v="resumo.modif"></b>.</span></div>
+          <div class="kits" style="--kw: 130px; --kh: min(20vh, 160px)">
+            <figure class="kit"><img data-img="goldEx" alt="Titular do Atlético estreado na rodada 1"><figcaption><b>Atlético-MG · R1</b><span>Estreia da Nike</span></figcaption></figure>
+            <figure class="kit"><img data-img="silverEx" alt="Titular do Corinthians com o patch do Brasileirão"><figcaption><b>Corinthians · R12</b><span>Patch do Brasileirão</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Selos por rodada -->
+  <section class="slide s-light" aria-label="Selos por rodada">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Estreias e modificações</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Ouro no começo, <span class="hl">prata no fim</span></h2>
+          <p style="max-width: 70ch">A rodada 1 teve <b data-v="selos.1.E"></b> estreias. As modificações dispararam com o patch do Brasileirão (<b data-v="selos.13.M"></b> na rodada 13) e com o fim das bets (<b data-v="selos.31.M"></b> na rodada 31).</p>
+        </div>
+        <div class="blk">
+          <div class="legend"><span><svg class="sw" style="fill: var(--gold); border: 0" aria-hidden="true"><rect width="13" height="13" rx="3"/></svg>Estreias</span><span><svg class="sw" style="fill: var(--silver); border: 0" aria-hidden="true"><rect width="13" height="13" rx="3"/></svg>Modificações</span></div>
+          <div class="chart" data-r="chart-selos" role="img" aria-label="Estreias e modificações em cada uma das 38 rodadas"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Bets -->
+  <section class="slide s-dark" aria-label="O fim das bets">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patrocínio master</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>O dia em que as bets <span class="lime">saíram do peito</span></h2>
+          <div class="vs" style="grid-template-columns: auto auto auto; justify-content: start">
+            <span class="big lime"><span data-v="calc.betAntes"></span>%</span><span class="vs-arrow">→</span><span class="big" data-v="betPhase.depois.bet"></span>
+          </div>
+          <p>Até 6 de outubro, <span data-v="calc.betAntes"></span>% das camisas em campo tinham casa de apostas no master. Da rodada 29 em diante, nenhuma.</p>
+        </div>
+        <div class="blk">
+          <h3>Camisas com bet no master, por rodada (de 20)</h3>
+          <div class="chart" data-r="chart-bets" role="img" aria-label="Camisas com casa de apostas no master em cada rodada"></div>
+          <p class="note">A rodada 21 aparece mais baixa porque quatro jogos dela foram disputados entre setembro e novembro, alguns depois da proibição.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Antes e depois -->
+  <section class="slide s-light" aria-label="Antes e depois da proibição">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patrocínio master</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Uma rodada <span class="hl">de diferença</span></h2>
+          <p>O Flamengo abriu o protesto. Fluminense e São Paulo usaram a mesma frase depois, e no Fla-Flu da rodada 30 as duas camisas traziam "Proibir não é proteger".</p>
+        </div>
+        <div class="vs">
+          <figure class="kit hero" style="--kh: min(40vh, 300px)"><img data-img="antesDepois.antes" alt="Titular do Flamengo com Betano na rodada 28"><figcaption><b>Rodada 28</b><span>Betano</span></figcaption></figure>
+          <span class="vs-arrow" style="color: var(--navy)">→</span>
+          <figure class="kit hero" style="--kh: min(40vh, 300px)"><img data-img="antesDepois.depois" alt="Titular do Flamengo com Proibir não é proteger na rodada 29"><figcaption><b>Rodada 29</b><span>"Proibir não é proteger"</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Patches: Patches: causas -->
+  <section class="slide s-light" aria-label="Patches: causas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patches · 1/2</span></header>
+      <div class="sb pt-sb">
+        <div class="lead pt-lead">
+          <h2>Causas <span class="hl">na camisa</span></h2>
+          <p>Entre as rodadas 9 e 13, cinco clubes levaram patches sobre o autismo. Na reta final, nove clubes vestiram o "Racismo Não" nas rodadas 35 e 36.</p>
+          <p class="note">Em ordem de rodada. O patch do Brasileirão, comum a todos os clubes, fica de fora.</p>
+        </div>
+        <div class="ptc" data-r="patches-causas" style="--cols: 11"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patches: Patches: homenagens e datas -->
+  <section class="slide s-dark" aria-label="Patches: homenagens e datas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Patches · 2/2</span></header>
+      <div class="sb pt-sb">
+        <div class="lead pt-lead">
+          <h2><span class="lime">Homenagens</span> e datas</h2>
+          <p>Ídolos, torcedores e aniversários. O Corinthians lembrou Sabotage, Oscar Schmidt e Wladimir; o Santos, Pelé, Juary e a torcedora Naty Potira.</p>
+          <p class="note">Na rodada 37, Palmeiras e Chapecoense entraram com o mesmo patch pelos 10 anos de amizade.</p>
+        </div>
+        <div class="ptc" data-r="patches-homenagens"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 Fornecedores -->
+  <section class="slide s-light" aria-label="Fornecedoras">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Fornecedoras</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Puma <span class="hl">na frente</span></h2>
+          <p>Quatro clubes jogaram de Puma: Palmeiras, Bragantino, Fluminense e Bahia. <span class="m-x">Grêmio (Umbro para New Balance, rodada 7) e Botafogo (Reebok para Mizuno, rodada 17) trocaram de fornecedora no meio do ano.</span> Na roda, cada clube está com a fornecedora atual.</p>
+          <p class="note">Dez fornecedoras vestem os vinte clubes hoje, onze passaram pelo campeonato. A Puma vestiu <b data-v="calc.puma"></b> das 760 camisas em campo.</p>
+        </div>
+        <div class="roda" data-r="roda" role="img" aria-label="As fornecedoras atuais dos vinte clubes e, abaixo, as que Grêmio e Botafogo usaram antes da troca"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 Cores -->
+  <section class="slide s-light" aria-label="Cores em campo">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Cores</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Branco na linha, <span class="hl">amarelo no gol</span></h2>
+          <p style="max-width: 70ch">A cor predominante de cada camisa de linha e de goleiro nas artes. Em nenhum jogo os dois times entraram com a mesma cor.</p>
+        </div>
+        <div class="sb split-even" style="align-items: start">
+          <div class="bars" data-r="bars-cores"><h3>Camisa de linha</h3></div>
+          <div class="bars" data-r="bars-gk"><h3>Camisa de goleiro</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 Temas -->
+  <section class="slide s-light" aria-label="Temas dos stories">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Stories</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>Do que falaram <span class="hl">os stories</span></h2>
+          <p>Os <b data-v="meta.realStories"></b> stories de detalhe explicaram cada estreia e mudança. Entrada e saída de patrocínio foi o assunto mais comum, em <b data-v="temas.0.n"></b> deles. Um story pode ter mais de um tema.</p>
+        </div>
+        <div class="bars" data-r="bars-temas"><h3>Stories por tema</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 Corrida -->
+  <section class="slide s-light" aria-label="A corrida pelo título">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">O título</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>O Palmeiras liderou mais. <span class="hl">O&nbsp;Flamengo, na hora certa.</span></h2>
+          <p style="max-width: 70ch">Palmeiras: <b data-v="lideranca.PAL"></b> rodadas em primeiro. Flamengo: as últimas <b data-v="lideranca.FLA"></b>, da 26 à 38. Cada quadrado é uma rodada e mostra quem terminou nela na liderança.</p>
+        </div>
+        <div class="strip" data-r="strip" role="img" aria-label="Líder ao fim de cada uma das 38 rodadas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 Campeão -->
+  <section class="slide s-dark" aria-label="Flamengo campeão">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">O título</span></header>
+      <div class="sb split-even">
+        <div class="lead">
+          <h2><span class="lime">Flamengo</span><br>campeão</h2>
+          <p>A camisa da última rodada: "Energia da Nação" no peito e o patch dourado de campeão na manga.</p>
+          <div class="vde" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+            <div><b class="big lime" data-v="tab0.P"></b><span>Pontos</span></div>
+            <div><b class="big" data-v="tab0.V"></b><span>Vitórias</span></div>
+            <div><b class="big" data-v="tab0.GP"></b><span>Gols marcados</span></div>
+            <div><b class="big" data-v="tab0.D"></b><span>Derrotas</span></div>
+          </div>
+        </div>
+        <figure class="kit hero" style="--kh: min(58vh, 440px)"><img data-img="campeao" alt="Titular do Flamengo na rodada 38, com Energia da Nação no peito"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 Placares -->
+  <section class="slide s-light" aria-label="Placares">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Placares</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2>2 a 1, <span class="hl">o placar da temporada</span></h2>
+          <p><b data-v="placar.mand"></b> vitórias do mandante, <b data-v="placar.emp"></b> empates e <b data-v="placar.vis"></b> do visitante. Só <b data-v="placar.zero"></b> jogos terminaram 0 a 0.</p>
+        </div>
+        <div class="blk">
+          <div class="stack" data-r="resultados" role="img" aria-label="Vitórias do mandante, empates e vitórias do visitante"></div>
+          <div class="bars" data-r="bars-placares"><h3>Placares mais comuns</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 Goleadas -->
+  <section class="slide s-light" aria-label="As maiores goleadas">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Placares</span></header>
+      <div class="sb">
+        <div class="lead"><h2>As maiores <span class="hl">goleadas</span></h2></div>
+        <div class="matches" data-r="goleadas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 Calendário -->
+  <section class="slide s-light" aria-label="Calendário e estádios">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Calendário</span></header>
+      <div class="sb">
+        <div class="lead">
+          <h2>Domingo é dia <span class="hl">de Brasileirão</span></h2>
+          <p style="max-width: 70ch">O Maracanã, casa de Flamengo e Fluminense, recebeu <b data-v="estadio0.n"></b> jogos. O Cícero de Souza Marques, do Bragantino, vem em segundo porque o São Paulo também mandou dois jogos lá.</p>
+        </div>
+        <div class="sb split-even" style="align-items: start">
+          <div class="bars" data-r="bars-dias"><h3>Jogos por dia da semana</h3></div>
+          <div class="bars" data-r="bars-estadios"><h3>Estádios com mais jogos</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 Adiados -->
+  <section class="slide s-light" aria-label="Jogos adiados">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Calendário</span></header>
+      <div class="sb split">
+        <div class="lead">
+          <h2><span data-v="calc.adiadosTxt"></span> jogos <span class="hl">adiados</span></h2>
+          <p>O mais atrasado, Flamengo x Mirassol, era da rodada 4 e só foi disputado em 2 de setembro. A rodada 21 teve quatro jogos remarcados.</p>
+        </div>
+        <div class="tw" data-r="adiados"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clube a clube -->
+  <section class="slide s-light" aria-label="Clube a clube, parte 1">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 1/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards1"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 2">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 2/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards2"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 3">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 3/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards3"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 4">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 4/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards4"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-light" aria-label="Clube a clube, parte 5">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Clube a clube · 5/5</span></header>
+      <div class="sb">
+        <div class="lead"><h2>A temporada <span class="hl">de cada clube</span></h2></div>
+        <div class="cards" data-r="cards5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 e 29 Linha do tempo -->
+  <section class="slide s-dark" aria-label="Linha do tempo, parte 1">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Linha do tempo · 1/2</span></header>
+      <div class="sb">
+        <h2>Os momentos <span class="lime">da temporada</span></h2>
+        <div class="tl" data-r="tl1"></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide s-dark" aria-label="Linha do tempo, parte 2">
+    <div class="frame">
+      <header class="sh"><svg class="logo" viewBox="0 0 389.01 118.53" aria-hidden="true"><use href="#logo"/></svg><span class="chip">Linha do tempo · 2/2</span></header>
+      <div class="sb">
+        <h2>Os momentos <span class="lime">da temporada</span></h2>
+        <div class="tl" data-r="tl2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 31 Encerramento -->
+  <section class="slide s-dark" aria-label="Encerramento">
+    <div class="frame">
+      <header class="sh"><span></span><span class="chip">Temporada 2026</span></header>
+      <div class="sb" style="justify-items: center; text-align: center">
+        <svg viewBox="0 0 389.01 118.53" role="img" aria-label="Kits do Brasileirão" style="width: min(80vw, 520px); height: auto; color: var(--white)"><use href="#logo"/></svg>
+        <h2>Até <span class="lime">2027</span></h2>
+        <p class="p" style="color: #dfe3ff; max-width: 52ch">Retrospectiva montada a partir das <b data-v="meta.files"></b> artes do perfil: uma por jogo, as capas e os stories de cada rodada.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navegação dos slides">
+  <button type="button" id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 33</span>
+  <button type="button" id="next" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button type="button" id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const D = /*__DATA__*/null;
+  const nf = new Intl.NumberFormat('pt-BR');
+  const fmt = (v) => (typeof v === 'number' ? nf.format(v) : String(v));
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const COR = {
+    preto: '#151515', branco: '#ffffff', 'azul-marinho': '#1b2a4a', vermelho: '#d0202e', bege: '#e6d8bc', 'grená': '#7a1f2b',
+    'azul-claro': '#8ec9ec', verde: '#1e7b45', azul: '#1f4fb4', amarelo: '#f5d10d', 'azul-celeste': '#3ba7e0', 'verde-petróleo': '#0e5a57',
+    'bordô': '#6d1a2c', laranja: '#f07a1a', rosa: '#f4a6c0', 'verde-escuro': '#1f3d2b', 'verde-limão': '#c6f02a', cinza: '#9aa0a6',
+    'verde-claro': '#9ed9a8', roxo: '#7b3fb3', 'lilás': '#c3a6e6', marrom: '#6b4a2e', turquesa: '#2ec4c0', 'verde-água': '#7fd6c2', 'cinza-escuro': '#4a4f55',
+  };
+  const CURTO = Object.fromEntries(D.cards.map((c) => [c.tm, c.clube]));
+  const TIME = { FLA: ['#c8102e', '#fff'], PAL: ['#1e7b45', '#fff'], SAO: ['#fff', '#b5121b'], BOT: ['#151515', '#fff'], RBB: ['#fff', '#c8102e'] };
+
+  // valores derivados usados no texto
+  const rec = D.resumo.estreiaRec;
+  const calc = {
+    estreiaAprov: Math.round(100 * (3 * rec.V + rec.E) / (3 * (rec.V + rec.E + rec.D))),
+    aprovGeral: Math.round(100 * (3 * (D.placar.mand + D.placar.vis) + 2 * D.placar.emp) / (6 * D.meta.games)),
+    betAntes: Math.round(100 * D.betPhase.antes.bet / D.betPhase.antes.J),
+    puma: (D.roda.atuais.find((r) => r.f === 'Puma') || {}).n,
+    adiadosTxt: ['Zero', 'Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez'][D.adiados.length] || String(D.adiados.length),
+  };
+  const ctx = {
+    ...D, calc, azar0: D.azar[0], tab0: D.tabela[0], estadio0: D.estadios[0],
+    clube: Object.fromEntries(D.clubes.map((c) => [c.tm, c])),
+    selos: Object.fromEntries(D.selos.map((s) => [s.r, s])),
+  };
+  const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), ctx);
+  document.querySelectorAll('[data-v]').forEach((e) => { const v = get(e.dataset.v); e.textContent = v == null ? '—' : fmt(v); });
+  document.querySelectorAll('img[data-img]').forEach((e) => { e.src = get(e.dataset.img); e.decoding = 'async'; });
+
+  const kit = ({ img, alt, club, line, sub, stat, rank }) => {
+    const f = el('figure', 'kit');
+    const i = el('img'); i.src = img; i.alt = alt; i.loading = 'lazy'; i.decoding = 'async';
+    f.append(i);
+    if (rank) f.append(el('span', 'rank', String(rank)));
+    const c = el('figcaption');
+    c.append(el('b', null, club));
+    if (line) c.append(el('span', null, line));
+    if (sub) c.append(el('span', 'sub', sub));
+    if (stat) c.append(el('span', 'st', stat));
+    f.append(c);
+    return f;
+  };
+  const bars = (host, rows, { label, value, suffix = '', swatch, hi }) => {
+    const max = Math.max(...rows.map(value), 1);
+    for (const r of rows) {
+      const b = el('div', 'bar' + (hi && hi(r) ? ' hi' : ''));
+      const l = el('span', 'bar-l');
+      if (swatch) { const s = el('i', 'sw'); s.style.background = swatch(r); l.append(s); }
+      l.append(document.createTextNode(label(r)));
+      const t = el('span', 'bar-t'); const f = el('span', 'bar-f'); f.style.width = (100 * value(r) / max) + '%'; t.append(f);
+      b.append(l, t, el('span', 'bar-v', fmt(value(r)) + suffix));
+      host.append(b);
+    }
+  };
+  const stack = (host, rows, colors, label) => {
+    for (const row of rows) {
+      const total = row.parts.reduce((s, p) => s + p.v, 0);
+      const line = el('div', 'stack-row'); line.append(el('span', null, row.name));
+      const t = el('div', 'stack-t');
+      row.parts.forEach((p, i) => {
+        if (!p.v) return;
+        const s = el('div', 'stack-s', p.v / total >= 0.07 ? fmt(p.v) : '');
+        s.style.setProperty('--p', 100 * p.v / total); s.style.background = colors[i].bg; s.style.color = colors[i].fg;
+        s.title = `${row.name}: ${p.v} ${label(i)}`;
+        t.append(s);
+      });
+      line.append(t); host.append(line);
+    }
+  };
+  const columns = (host, rows, series, bands) => {
+    const draw = () => {
+      host.replaceChildren();
+      const W = Math.max(300, host.clientWidth); const H = host.classList.contains('m-fill') && host.clientHeight > 120 ? host.clientHeight : Math.round(Math.min(320, Math.max(180, W * 0.36)));
+      const m = { t: 24, r: 4, b: 24, l: 28 };
+      const n = rows.length; const step = (W - m.l - m.r) / n; const bw = step * 0.78;
+      const total = (r) => series.reduce((s, x) => s + r[x.k], 0);
+      const top = Math.max(...rows.map(total)); const ymax = Math.ceil(top / 5) * 5 || 5;
+      const y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
+      const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; svg.append(e); return e; };
+      for (const b of bands) {
+        const x0 = m.l + (b.from - 1) * step; const x1 = m.l + b.to * step;
+        add('rect', { class: 'band', x: x0, y: m.t - 18, width: x1 - x0, height: H - m.b - m.t + 18 });
+        add('text', { class: 'band-t', x: b.end ? x1 - 4 : x0 + 4, y: m.t - 6, 'text-anchor': b.end ? 'end' : 'start' }, b.label);
+      }
+      for (let v = 0; v <= ymax; v += ymax / 4) {
+        add('line', { class: 'grid', x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) });
+        add('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, fmt(Math.round(v)));
+      }
+      const every = W < 560 ? 5 : 2;
+      rows.forEach((r, i) => {
+        const x = m.l + i * step + (step - bw) / 2;
+        let base = 0;
+        for (const s of series) {
+          const v = r[s.k];
+          if (v > 0) add('rect', { class: 'col', style: '--i:' + i, x, width: bw, y: y(base + v), height: y(base) - y(base + v), fill: s.c, rx: 1.5 });
+          base += v;
+        }
+        const tip = add('rect', { x: m.l + i * step, width: step, y: m.t, height: H - m.t - m.b, fill: 'transparent' });
+        const t = document.createElementNS(NS, 'title'); t.textContent = `Rodada ${r.r}: ` + series.map((s) => `${r[s.k]} ${s.name}`).join(', '); tip.append(t);
+        if (r.r === 1 || r.r % every === 0) add('text', { x: x + bw / 2, y: H - 6, 'text-anchor': 'middle' }, r.r);
+      });
+      host.append(svg);
+    };
+    draw();
+    new ResizeObserver(() => draw()).observe(host);
+  };
+
+  const R = {
+    wall: (h) => D.capa.forEach((c) => { const i = el('img'); i.src = c.img; i.alt = c.clube + ', rodada ' + c.r; i.title = c.clube + ' · rodada ' + c.r; i.decoding = 'async'; h.append(i); }),
+    rotulos: (h) => {
+      const colors = [{ bg: '#131428', fg: '#fff' }, { bg: '#3e5bc7', fg: '#fff' }, { bg: '#9cb4e8', fg: '#131428' }, { bg: '#c7ff00', fg: '#131428' }, { bg: '#c7ff00', fg: '#131428' }];
+      stack(h, [
+        { name: 'Mandantes', parts: D.rotulos.map((r) => ({ v: r.casa })) },
+        { name: 'Visitantes', parts: D.rotulos.map((r) => ({ v: r.fora })) },
+      ], colors, (i) => D.rotulos[i].k.toLowerCase());
+    },
+    'rotulos-legend': (h) => {
+      [['#131428', 'Titular'], ['#3e5bc7', 'Reserva'], ['#9cb4e8', 'Alternativo'], ['#c7ff00', 'Especial e 4º uniforme']].forEach(([c, t]) => {
+        const s = el('span'); const i = el('i', 'sw'); i.style.background = c; s.append(i, document.createTextNode(t)); h.append(s);
+      });
+    },
+    'bars-titular': (h) => bars(h, D.clubes, { label: (r) => CURTO[r.tm] || r.clube, value: (r) => r.pctTit, suffix: '%', hi: (r) => r.tm === 'MIR' }),
+    'bars-modelos': (h) => bars(h, [...D.clubes].sort((a, b) => b.modelos - a.modelos || a.clube.localeCompare(b.clube)), { label: (r) => CURTO[r.tm] || r.clube, value: (r) => r.modelos, hi: (r) => r.modelos >= 7 }),
+    'kits-ctb': (h) => D.ctb.forEach((k) => h.append(kit({ img: k.img, alt: `Coritiba ${k.modelo}`, club: k.modelo, line: `Estreia na rodada ${k.primeira}`, stat: `${k.J} ${k.J === 1 ? 'jogo' : 'jogos'}` }))),
+    'kits-bot': (h) => D.bot.forEach((k) => h.append(kit({ img: k.img, alt: `Botafogo ${k.modelo}`, club: k.modelo, line: `Estreia na rodada ${k.primeira}`, stat: `${k.J} ${k.J === 1 ? 'jogo' : 'jogos'}` }))),
+    'kits-usadas': (h) => D.maisUsadas.forEach((k, i) => h.append(kit({ img: k.img, alt: `${k.clube} ${k.modelo}`, club: k.clube, line: k.modelo, sub: /-26$/.test(k.kid) && k.primeira > 1 ? `Estreou na rodada ${k.primeira}` : '', stat: `${k.J} jogos`, rank: i + 1 }))),
+    'kits-sorte': (h) => D.sorte.forEach((k) => h.append(kit({ img: k.img, alt: `${k.clube} ${k.modelo}`, club: k.clube, line: `${k.modelo} · ${k.V}V ${k.E}E ${k.D}D`, stat: `${k.aprov}% de aproveitamento` }))),
+    'kits-azar': (h) => D.azar.forEach((k) => h.append(kit({ img: k.img, alt: `${k.clube} ${k.modelo}`, club: k.clube, line: `${k.modelo} · ${k.V}V ${k.E}E ${k.D}D`, stat: `${k.aprov}% de aproveitamento` }))),
+    'chart-selos': (h) => columns(h, D.selos, [{ k: 'E', c: '#d9a82b', name: 'estreias' }, { k: 'M', c: '#aeb5c0', name: 'modificações' }],
+      [{ from: 12, to: 13, label: 'Patch' }, { from: 29, to: 31, label: 'Fim das bets', end: true }]),
+    'chart-bets': (h) => columns(h, D.bets, [{ k: 'n', c: '#c7ff00', name: 'com bet no master' }], [{ from: 29, to: 38, label: 'Proibição' }]),
+    'kits-trocas': (h) => D.trocas.forEach((t) => h.append(kit({ img: t.img, alt: `${t.clube} na rodada ${t.r}`, club: t.clube, line: `Rodada ${t.r} · antes: ${t.de}`, stat: t.para }))),
+    'bars-forn': (h) => bars(h, D.fornecedores, { label: (r) => r.f, value: (r) => r.n, hi: (r) => r.f === 'Puma' }),
+    'bars-cores': (h) => bars(h, D.cores.slice(0, 10), { label: (r) => r.c, value: (r) => r.n, swatch: (r) => COR[r.c] || 'transparent' }),
+    'bars-gk': (h) => bars(h, D.goleiros, { label: (r) => r.c, value: (r) => r.n, swatch: (r) => COR[r.c] || 'transparent' }),
+    'bars-temas': (h) => bars(h, D.temas, { label: (r) => r.t, value: (r) => r.n }),
+    strip: (h) => D.lideres.forEach((l) => {
+      const [bg, fg] = TIME[l.tm] || ['#f3f4f7', '#131428'];
+      const c = el('div', 'cell'); c.style.background = bg; c.style.color = fg;
+      c.title = `Rodada ${l.r}: ${l.tm} com ${l.P} pontos, ${l.gap} à frente do ${l.vice}`;
+      c.append(el('small', null, 'R' + l.r), document.createTextNode(l.tm));
+      h.append(c);
+    }),
+    resultados: (h) => stack(h, [{ name: 'Resultados', parts: [{ v: D.placar.mand }, { v: D.placar.emp }, { v: D.placar.vis }] }],
+      [{ bg: '#131428', fg: '#fff' }, { bg: '#aeb5c0', fg: '#131428' }, { bg: '#c7ff00', fg: '#131428' }], (i) => ['vitórias do mandante', 'empates', 'vitórias do visitante'][i]),
+    'bars-placares': (h) => bars(h, D.placares, { label: (r) => r.p, value: (r) => r.n, suffix: '', hi: (r, i) => r.p === '2 a 1' }),
+    goleadas: (h) => D.goleadas.forEach((g) => {
+      const m = el('div', 'match');
+      const s = el('div', 'score');
+      const a = el('img'); a.src = g.hi; a.alt = `${g.hc}, ${g.hk}`; a.loading = 'lazy';
+      const b = el('img'); b.src = g.ai; b.alt = `${g.ac}, ${g.ak}`; b.loading = 'lazy';
+      s.append(a, el('span', 'sc', `${g.s.replace('x', ' x ')}`), b);
+      m.append(s, el('b', null, `${g.hc} x ${g.ac}`), el('span', null, `Rodada ${g.r}`));
+      h.append(m);
+    }),
+    'bars-dias': (h) => bars(h, D.dias, { label: (r) => r.d, value: (r) => r.n, hi: (r) => r.d === 'Domingo' }),
+    'bars-estadios': (h) => bars(h, D.estadios, { label: (r) => r.e.toLowerCase().split(' ').map((w, i) => (/^[a-z]{2,4}$/.test(w) && !/[aeiouáéíóúâêôãõ]/.test(w) ? w.toUpperCase() : i && ['de', 'do', 'da'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ').replace(/-([a-zà-ú])/g, (m, c) => '-' + c.toUpperCase()), value: (r) => r.n }),
+    adiados: (h) => {
+      const t = el('table'); const head = el('thead'); const tr = el('tr');
+      [['Rodada', 0], ['Disputado em', 0], ['Jogo', 0], ['Placar', 1]].forEach(([n, num]) => tr.append(el('th', num ? 'n' : null, n)));
+      head.append(tr); t.append(head);
+      const b = el('tbody');
+      for (const p of D.adiados) {
+        const row = el('tr');
+        row.append(el('td', null, String(p.r)), el('td', null, p.d), el('td', null, `${p.hc} x ${p.ac}`), el('td', 'n', p.s.replace('x', ' x ')));
+        b.append(row);
+      }
+      t.append(b); h.append(t);
+    },
+    'patches-causas': (h) => D.patches.causas.forEach((p, i) => h.append(patchTile(p, i))),
+    'patches-homenagens': (h) => D.patches.homenagens.forEach((p, i) => h.append(patchTile(p, i))),
+    cards1: (h) => D.cards.slice(0, 4).forEach((c) => h.append(card(c))),
+    cards2: (h) => D.cards.slice(4, 8).forEach((c) => h.append(card(c))),
+    cards3: (h) => D.cards.slice(8, 12).forEach((c) => h.append(card(c))),
+    cards4: (h) => D.cards.slice(12, 16).forEach((c) => h.append(card(c))),
+    cards5: (h) => D.cards.slice(16, 20).forEach((c) => h.append(card(c))),
+    roda: (h) => roda(h),
+    tl1: (h) => D.tempo.slice(0, 5).forEach((t) => h.append(ev(t))),
+    tl2: (h) => D.tempo.slice(5).forEach((t) => h.append(ev(t))),
+  };
+  function patchTile(p, i) {
+    const nomes = p.clubes.map((c) => c.nome).join(', ');
+    const f = el('figure', 'pt' + (p.largo ? ' wide' : '')); f.style.setProperty('--i', i); f.title = `${nomes} · ${p.t}`;
+    const im = el('img'); im.src = p.file; im.alt = `Patch ${p.t}: ${nomes}`; im.loading = 'lazy';
+    const fc = el('figcaption');
+    const cs = el('span', 'pt-c');
+    p.clubes.forEach((c) => { const cr = el('img'); cr.src = c.crest; cr.alt = c.nome; cs.append(cr); });
+    fc.append(cs, el('span', 'pt-t', p.t));
+    f.append(im, fc);
+    return f;
+  }
+  function card(c) {
+    const d = el('article', 'card');
+    const info = el('div', 'card-i');
+    const top = el('div', 'card-h');
+    const cr = el('img'); cr.src = 'logos/escudos/' + c.tm + '.svg'; cr.alt = ''; cr.loading = 'lazy';
+    const nm = el('div'); nm.append(el('b', null, c.clube), el('span', null, fmt(c.P) + ' pontos'));
+    top.append(cr, nm, el('span', 'pos', c.pos + 'º'));
+    const dl = el('dl');
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    [['Fornecedora', c.forn], ['Camisa da sorte', c.sorte ? `${c.sorte.modelo} · ${c.sorte.aprov}%` : '—'], ['Modificações', fmt(c.modif)], ['Stories de detalhe', fmt(c.stories)], ['Goleiro', `${cap(c.gk)} · ${c.gkJ} jogos`]]
+      .forEach(([k, v]) => dl.append(el('dt', null, k), el('dd', null, v)));
+    info.append(top, dl);
+    const n = c.kits.length;
+    const ks = el('div', 'ck' + (n > 4 ? ' two' : ''));
+    ks.style.setProperty('--n', n > 4 ? Math.ceil(n / 2) : n);
+    c.kits.forEach((k) => {
+      const fg = el('figure');
+      const i = el('img'); i.src = k.img; i.alt = `${c.clube}, ${k.modelo}`; i.loading = 'lazy';
+      const fc = el('figcaption'); fc.append(el('b', null, k.modelo), el('span', null, `${k.J} ${k.J === 1 ? 'jogo' : 'jogos'}`));
+      fg.append(i, fc); ks.append(fg);
+    });
+    d.append(info, ks);
+    return d;
+  }
+  function roda(host) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '-292 -292 584 584');
+    const add = (p, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); p.append(e); return e; };
+    const RD = D.roda.atuais;
+    const slots = RD.reduce((s, r) => s + r.clubes.length, 0);
+    const step = 2 * Math.PI / slots; const R = 206; const r = 104; const RC = 252;
+    const pt = (rad, a) => [rad * Math.cos(a), rad * Math.sin(a)];
+    let a = -Math.PI / 2 - RD[0].clubes.length * step / 2; let ci = 0;
+    RD.forEach((s, i) => {
+      const a0 = a; const a1 = a + s.clubes.length * step; const mid = (a0 + a1) / 2;
+      const g = add(svg, 'g', { class: 'seg' + (i === 0 ? ' lead' : ''), style: '--i:' + i });
+      const big = a1 - a0 > Math.PI ? 1 : 0; const gap = 0.012;
+      const [x0, y0] = pt(R, a0 + gap); const [x1, y1] = pt(R, a1 - gap); const [x2, y2] = pt(r, a1 - gap); const [x3, y3] = pt(r, a0 + gap);
+      add(g, 'path', { d: `M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${big} 0 ${x3} ${y3}Z`, class: 'seg-f' + (i % 2 ? ' alt' : '') });
+      const t = add(g, 'title', {}); t.textContent = `${s.f}: ${s.clubes.map((c) => c.clube).join(', ')} · ${s.n} camisas em campo`;
+      const [cx, cy] = pt((R + r) / 2, mid);
+      const one = s.clubes.length === 1;
+      const w = one ? 74 : Math.min(86, 0.62 * (a1 - a0) * (R + r) / 2); const hgt = one ? 30 : 44;
+      let deg = one ? mid * 180 / Math.PI : 0; if (one && Math.cos(mid) < 0) deg += 180;
+      add(g, 'image', { href: s.file, x: cx - w / 2, y: cy - hgt / 2, width: w, height: hgt, class: 'seg-l', transform: `rotate(${deg} ${cx} ${cy})` });
+      s.clubes.forEach((c, k) => {
+        const ac = a0 + (k + 0.5) * step; const [ex, ey] = pt(RC, ac); const z = 50;
+        const im = add(svg, 'image', { href: c.file, x: ex - z / 2, y: ey - z / 2, width: z, height: z, class: 'crest', style: '--i:' + ci++ });
+        const tt = add(im, 'title', {}); tt.textContent = `${c.clube} · ${s.f}`;
+      });
+      a = a1;
+    });
+    const mid = add(svg, 'g', { class: 'mid' });
+    add(mid, 'circle', { r: r - 10, class: 'mid-c' });
+    add(mid, 'use', { href: '#icon', x: -27, y: -80, width: 54, height: 55 });
+    const t1 = add(mid, 'text', { y: 24, class: 'mid-n', 'text-anchor': 'middle' }); t1.textContent = String(RD.length);
+    const t2 = add(mid, 'text', { y: 46, class: 'mid-t', 'text-anchor': 'middle' }); t2.textContent = 'fornecedoras';
+    host.append(svg);
+    const antes = el('div', 'antes'); antes.append(el('b', null, 'Antes da troca'));
+    D.roda.antigas.forEach((o) => {
+      const d = el('div', 'old'); d.title = `${o.clube} vestiu ${o.f} até a rodada ${o.ate}`;
+      const c = el('img', 'cr'); c.src = o.file; c.alt = o.clube;
+      const f = el('img', 'fl'); f.src = o.ffile; f.alt = o.f;
+      d.append(c, f, el('span', null, 'até a R' + o.ate)); antes.append(d);
+    });
+    host.append(antes);
+  }
+  function ev(t) {
+    const d = el('div', 'ev');
+    const i = el('img'); i.src = t.img; i.alt = t.t; i.loading = 'lazy';
+    d.append(i, el('span', 'rd', 'R' + t.r), el('h3', null, t.t), el('p', null, t.d));
+    return d;
+  }
+  document.querySelectorAll('[data-r]').forEach((h) => { const f = R[h.dataset.r]; if (f) f(h); });
+  // ---------- celular: cada slide vira uma ou mais telas próprias (.m-only), sem rolagem ----------
+  // O slide de desktop fica como .d-only. Cada receita devolve as telas: uma lista de partes por tela.
+  // A parte marcada com F() ocupa a altura que sobra.
+  function buildMobile() {
+    const F = (n, ...cls) => { n.classList.add('m-fill', ...cls); return n; };
+    const h2 = (html, compact) => { const e = el('h2', compact ? 'h2c' : null); e.innerHTML = html; return e; };
+    const curto = (tm, nome) => CURTO[tm] || nome;
+    const helper = (s) => ({
+      c: (sel) => { const n = s.querySelector(sel); return n ? n.cloneNode(true) : null; },
+      t: (compact) => { const h = s.querySelector('h1, h2').cloneNode(true); if (compact) { h.classList.add('h2c'); h.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); } return h; },
+      take: (sel, a, b = Infinity) => {
+        const n = s.querySelector(sel).cloneNode(true); n.removeAttribute('style');
+        [...n.children].filter((x) => x.tagName !== 'H3').forEach((x, i) => { if (i < a || i >= b) x.remove(); });
+        return n;
+      },
+      // gráficos são redesenhados (não clonados) para medir a própria tela
+      fresh: (sel) => { const n = s.querySelector(sel).cloneNode(false); R[n.dataset.r](n); return n; },
+    });
+    const kitsBox = (h, a, b) => { const k = h.take('.kits', a, b); k.classList.add(k.children.length === 1 ? 'solo' : 'rows'); return k; };
+
+    // patches: 3 por linha; a primeira tela leva o texto e duas linhas, as outras até quatro linhas
+    const patchPages = (h) => {
+      const tiles = [...h.s.querySelectorAll('.ptc > .pt')];
+      const w = (t) => (t.classList.contains('wide') ? 2 : 1);
+      const total = tiles.reduce((a, t) => a + w(t), 0);
+      const first = 6; const rest = Math.max(0, total - first); const pages = 1 + Math.ceil(rest / 12); const per = Math.ceil(rest / Math.max(1, pages - 1));
+      const out = [[]]; let acc = 0;
+      for (const t of tiles) {
+        const lim = out.length === 1 ? first : per;
+        if (acc + w(t) > lim && out.length < pages) { out.push([]); acc = 0; }
+        out[out.length - 1].push(t); acc += w(t);
+      }
+      return out.map((list, k) => {
+        const box = h.s.querySelector('.ptc').cloneNode(false); box.removeAttribute('style');
+        let col = 0; const row = [];
+        const center = () => { const used = row.reduce((a, c) => a + w(c), 0); if (used < 3 && row.length) row[0].style.gridColumnStart = String(3 - used + 1); };
+        list.forEach((t, i) => { const c = t.cloneNode(true); c.style.setProperty('--i', i); box.append(c); if (col + w(t) > 3) { center(); row.length = 0; col = 0; } row.push(c); col += w(t); if (col === 3) { row.length = 0; col = 0; } });
+        center();
+        return k === 0 ? [h.t(), ...[...h.s.querySelectorAll('.lead p')].map((p) => p.cloneNode(true)), F(box)] : [h.t(true), F(box)];
+      });
+    };
+    const adiadosM = () => {
+      const w = el('div', 'tw adi'); const t = el('table'); const tr = el('tr');
+      [['R', 0], ['Data', 0], ['Jogo', 0], ['Placar', 1]].forEach(([n, num]) => tr.append(el('th', num ? 'n' : null, n)));
+      const head = el('thead'); head.append(tr); t.append(head); const b = el('tbody');
+      D.adiados.forEach((p) => { const r = el('tr'); r.append(el('td', null, String(p.r)), el('td', null, p.d), el('td', null, `${curto(p.h, p.hc)} x ${curto(p.a, p.ac)}`), el('td', 'n', p.s.replace('x', ' x '))); b.append(r); });
+      t.append(b); w.append(t); return w;
+    };
+    const swaps = () => {
+      const box = el('div', 'swaps');
+      D.roda.antigas.forEach((o, i) => {
+        const nova = D.roda.atuais.find((r) => r.clubes.some((c) => c.tm === o.tm));
+        const d = el('div', 'swap'); d.style.setProperty('--i', i);
+        const cr = el('img', 'sw-cr'); cr.src = o.file; cr.alt = o.clube;
+        const a = el('div', 'sw-f old'); const ai = el('img'); ai.src = o.ffile; ai.alt = o.f; a.append(ai, el('span', null, 'até a rodada ' + o.ate));
+        const b = el('div', 'sw-f'); const bi = el('img'); bi.src = nova.file; bi.alt = nova.f; const bs = el('span'); bs.append(el('b', null, 'da rodada ' + (o.ate + 1)), document.createTextNode(' em diante')); b.append(bi, bs);
+        d.append(cr, el('b', 'sw-n', o.clube), a, el('span', 'sw-a', '→'), b);
+        box.append(d);
+      });
+      return box;
+    };
+    const cardBox = (c) => {
+      const b = el('div', 'cards'); const k = card(c); b.append(k);
+      const ck = k.querySelector('.ck'); ck.dataset.n = c.kits.length; ckCols(ck);
+      (roCk = roCk || new ResizeObserver((es) => es.forEach((x) => ckCols(x.target)))).observe(ck);
+      return b;
+    };
+    const tlBox = (a, b) => { const t = el('div', 'tl'); D.tempo.slice(a, b).forEach((x) => t.append(ev(x))); return t; };
+
+    const REC = {
+      'Capa': (h) => [[h.c('.lead'), F(h.c('.wall')), el('p', 'hint', 'Deslize para o lado ou toque na borda direita da tela para avançar.')]],
+      'A temporada em números': (h) => [[h.t(), F(h.c('.tiles'))]],
+      'Titular ou reserva': (h) => [[h.c('.lead'), F(h.c('.stack'), 'vert'), h.c('.legend')]],
+      'Jogos de titular por clube': (h) => { const k = h.c('.lead .kit'); k.removeAttribute('style'); return [[h.t(), h.c('.lead p'), F(k)], [h.t(true), F(h.c('.bars'))]]; },
+      'Os sete modelos do Coritiba': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 3))], [h.t(true), F(kitsBox(h, 3))]],
+      'Os sete modelos do Botafogo': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 3))], [h.t(true), F(kitsBox(h, 3))]],
+      'Modelos usados por clube': (h) => [[h.c('.lead'), F(h.c('.bars'))]],
+      'As 10 camisas mais usadas': (h) => [[h.t(), F(kitsBox(h, 0, 4))], [h.t(true), F(kitsBox(h, 4, 7))], [h.t(true), F(kitsBox(h, 7))]],
+      'Camisas da sorte': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 1))], [h.t(true), F(kitsBox(h, 1))]],
+      'Camisas do azar': (h) => [[h.c('.lead'), F(kitsBox(h, 0, 1))], [h.t(true), F(kitsBox(h, 1))]],
+      'Estreia dá sorte': (h) => {
+        const kits = [...h.s.querySelectorAll('.selos .kit')]; const box = el('div', 'pairs');
+        [...h.s.querySelectorAll('.selo')].forEach((x, i) => { const p = el('div', 'pair'); p.style.setProperty('--i', i); p.append(x.cloneNode(true), kits[i].cloneNode(true)); box.append(p); });
+        return [[h.t(), h.c('.lead p'), F(h.c('.vde'))], [h2('<span class="lime">Ouro</span> e prata'), F(box)]];
+      },
+      'Selos por rodada': (h) => [[h.c('.lead'), h.c('.legend'), F(h.fresh('[data-r="chart-selos"]'))]],
+      'O fim das bets': (h) => { const vs = h.c('.vs'); vs.removeAttribute('style'); return [[h.t(), F(vs, 'm-big'), h.c('.lead p')], [h.t(true), h.c('.blk h3'), F(h.fresh('[data-r="chart-bets"]')), h.c('.blk .note')]]; },
+      'Antes e depois da proibição': (h) => [[h.c('.lead'), F(h.c('.vs'))]],
+      'Patches: causas': patchPages,
+      'Patches: homenagens e datas': patchPages,
+      'Fornecedoras': (h) => {
+        const p = h.c('.lead p'); const x = p.querySelector('.m-x'); const troca = x.textContent.trim(); x.remove();
+        const roda = h.c('.roda'); roda.querySelector('.antes').remove();
+        return [[h.t(), p, F(roda)], [h2('Troca <span class="hl">no meio do ano</span>'), el('p', 'p', troca), F(swaps())]];
+      },
+      'Cores em campo': (h) => [[h.c('.lead'), F(h.c('[data-r="bars-cores"]'))], [h.t(true), F(h.c('[data-r="bars-gk"]'))]],
+      'Temas dos stories': (h) => [[h.c('.lead'), F(h.c('.bars'))]],
+      'A corrida pelo título': (h) => [[h.c('.lead'), F(h.c('.strip'))]],
+      'Flamengo campeão': (h) => { const k = h.c('.kit'); k.removeAttribute('style'); return [[h.t(), h.c('.lead p'), h.c('.vde'), F(k)]]; },
+      'Placares': (h) => [[h.c('.lead'), h.c('.stack'), F(h.c('.bars'), 'few')]],
+      'As maiores goleadas': (h) => [[h.t(), F(h.take('.matches', 0, 3))], [h.t(true), F(h.take('.matches', 3))]],
+      'Calendário e estádios': (h) => [[h.t(), F(h.c('[data-r="bars-dias"]'), 'few')], [h.t(true), h.c('.lead p'), F(h.c('[data-r="bars-estadios"]'), 'few')]],
+      'Jogos adiados': (h) => [[h.c('.lead'), F(adiadosM())]],
+      'Clube a clube, parte 1': () => D.cards.map((c, i) => [i ? null : h2('A temporada <span class="hl">de cada clube</span>', true), F(cardBox(c))]),
+      'Clube a clube, parte 2': () => [], 'Clube a clube, parte 3': () => [], 'Clube a clube, parte 4': () => [], 'Clube a clube, parte 5': () => [],
+      'Linha do tempo, parte 1': (h) => [[0, 4], [4, 7], [7, 10]].map(([a, b], k) => [h.t(k > 0), F(tlBox(a, b))]),
+      'Linha do tempo, parte 2': () => [],
+      'Encerramento': (h) => { const e = h.c('.sb'); e.className = 'm-end'; e.removeAttribute('style'); return [[e, F(document.querySelector('.slide[aria-label="Capa"] .wall').cloneNode(true))]]; },
+    };
+
+    [...document.querySelectorAll('#deck > .slide')].forEach((s, g) => {
+      s.dataset.g = g;
+      const rec = REC[s.getAttribute('aria-label')];
+      if (!rec) return;
+      const base = s.className;
+      const pages = rec({ s, ...helper(s) });
+      s.classList.add('d-only');
+      let at = s;
+      pages.forEach((parts, k) => {
+        const sec = el('section', base + ' m-only');
+        sec.setAttribute('aria-label', s.getAttribute('aria-label').replace(/, parte \d+$/, '') + (pages.length > 1 ? ` (${k + 1} de ${pages.length})` : ''));
+        sec.dataset.g = g;
+        const fr = el('div', 'frame'); const hd = s.querySelector('.sh').cloneNode(true);
+        const chip = hd.querySelector('.chip'); if (chip) chip.textContent = chip.textContent.replace(/\s*·\s*\d+\/\d+\s*$/, '');
+        const sb = el('div', 'sb m-sb');
+        parts.filter(Boolean).forEach((p) => sb.append(p));
+        fr.append(hd, sb); sec.append(fr); at.after(sec); at = sec;
+      });
+    });
+  }
+  // colunas da grade de camisas de cada clube: medidas na própria tela, para as camisas ficarem o maior possível
+  let roCk;
+  function ckCols(ck) {
+    const n = +ck.dataset.n; const W = ck.clientWidth || Math.min(innerWidth, 820) - 74; const H = ck.clientHeight || innerHeight * 0.55;
+    let best = 1; let size = 0;
+    for (let c = 1; c <= Math.min(n, 4); c++) { const s = Math.min(W / c - 8, (H / Math.ceil(n / c) - 44) * 1.15); if (s > size + 1) { size = s; best = c; } }
+    ck.style.setProperty('--n', best * 2);
+    const kids = [...ck.children]; kids.forEach((k) => { k.style.gridColumnStart = ''; });
+    const k = n % best; if (k) kids[n - k].style.gridColumnStart = String(best - k + 1);
+  }
+
+  buildMobile();
+
+  // estilo de entrada de cada slide, alternando para nunca repetir em seguida
+  const FX = ['zoom', 'rise', 'left', 'drop', 'flip', 'track'];
+  const seq = (list) => list.forEach((s, k) => { s.dataset.fx = FX[k % FX.length]; });
+  seq([...document.querySelectorAll('.slide:not(.m-only)')]);
+  seq([...document.querySelectorAll('.slide:not(.d-only)')]);
+
+  // motion: índice de cada item para o escalonamento e uma inclinação alternada
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motion) document.documentElement.classList.add('motion');
+  document.querySelectorAll('.cards, .kits, .tiles, .strip, .clubs, .tl, .wall, .matches, .vde, .list, .stack, .stack-t, .selos, .vs, .ptc, .swaps').forEach((p) => {
+    [...p.children].forEach((c, k) => { c.style.setProperty('--i', k); c.style.setProperty('--r', (k % 2 ? 7 : -7) + 'deg'); });
+  });
+  document.querySelectorAll('.bars').forEach((p) => p.querySelectorAll('.bar').forEach((b, k) => { b.style.setProperty('--i', k); b.querySelector('.bar-f').style.setProperty('--i', k); }));
+  document.querySelectorAll('.kits').forEach((p) => p.querySelectorAll('.rank').forEach((r, k) => r.style.setProperty('--i', k)));
+
+  // números grandes contam do zero até o valor
+  const counters = [...document.querySelectorAll('.big[data-v], .big [data-v]')].map((e) => ({ e, v: get(e.dataset.v) })).filter((c) => typeof c.v === 'number');
+  const countUp = (slide) => {
+    if (!motion) return;
+    for (const c of counters) {
+      if (!slide.contains(c.e)) continue;
+      const t0 = performance.now() + 450; const dur = 1100; const dec = Number.isInteger(c.v) ? 0 : 2;
+      const tick = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / dur)); const k = 1 - Math.pow(1 - p, 4);
+        c.e.textContent = fmt(dec ? +(c.v * k).toFixed(dec) : Math.round(c.v * k));
+        if (p < 1) requestAnimationFrame(tick); else c.e.textContent = fmt(c.v);
+      };
+      c.e.textContent = fmt(0);
+      requestAnimationFrame(tick);
+    }
+  };
+  const enter = (slide) => {
+    document.querySelectorAll('.slide.in').forEach((s) => { if (s !== slide) s.classList.remove('in'); });
+    if (slide.classList.contains('in')) return;
+    slide.classList.add('in');
+    countUp(slide);
+  };
+
+
+  // navegação
+  const deck = document.getElementById('deck');
+  // só contam as telas visíveis: as de desktop ou as do celular, conforme a largura
+  const every = [...deck.querySelectorAll('.slide')];
+  const visible = () => every.filter((s) => getComputedStyle(s).display !== 'none');
+  let slides = visible();
+  const mqM = matchMedia('(max-width: 820px)');
+  const count = document.getElementById('count');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const prog = document.querySelector('.prog');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+  const idx = () => Math.round(deck.scrollLeft / deck.clientWidth);
+  const go = (i, instant) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: instant || reduce ? 'auto' : 'smooth' });
+  };
+  const update = () => {
+    const i = idx();
+    if (i === cur && count.dataset.ready) return;
+    cur = i; count.dataset.ready = '1';
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    prog.style.width = (100 * (i + 1) / slides.length) + '%';
+    slides.forEach((s, k) => s.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+    enter(slides[i]);
+    try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) { /* o visualizador pode bloquear */ }
+  };
+  let raf = 0;
+  deck.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  // roda do mouse vertical vira troca de slide quando o slide não tem o que rolar
+  let lock = 0;
+  deck.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) < 12) return;
+    const s = slides[cur];
+    const down = e.deltaY > 0;
+    const canScroll = down ? s.scrollTop + s.clientHeight < s.scrollHeight - 2 : s.scrollTop > 2;
+    if (canScroll) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lock < 700) return;
+    lock = now;
+    go(cur + (down ? 1 : -1));
+  }, { passive: false });
+  addEventListener('resize', () => { go(cur, true); });
+  // ao cruzar a largura do celular, troca o conjunto de telas e fica no mesmo assunto
+  mqM.addEventListener('change', () => {
+    const g = slides[cur] && slides[cur].dataset.g;
+    slides = visible();
+    const i = Math.max(0, slides.findIndex((s) => s.dataset.g === g));
+    count.dataset.ready = '';
+    go(i, true); requestAnimationFrame(() => { cur = -1; update(); });
+  });
+  // no celular, tocar na borda direita avança e na esquerda volta, como nos stories
+  deck.addEventListener('click', (e) => {
+    if (!mqM.matches || (e.target.closest && e.target.closest('a, button'))) return;
+    const x = e.clientX / innerWidth;
+    if (x > 0.72) go(cur + 1); else if (x < 0.28) go(cur - 1);
+  });
+
+  const fs = document.getElementById('fs');
+  if (!document.documentElement.requestFullscreen) fs.hidden = true;
+  fs.addEventListener('click', () => {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => { fs.hidden = true; });
+  });
+
+  const start = /^#s(\d+)$/.exec(location.hash);
+  requestAnimationFrame(() => { if (start) go(+start[1] - 1, true); update(); });
+  addEventListener('hashchange', () => { const m = /^#s(\d+)$/.exec(location.hash); if (m && +m[1] - 1 !== cur) go(+m[1] - 1); });
+})();
+</script>
