@@ -15,3 +15,10 @@ Apresentação horizontal com a temporada 2026 contada pelas camisas.
 - `tools/wrap.mjs`: envolve o deck no documento HTML final.
 
 O build lê as artes originais em uma pasta local (`CAMISAS` em `build-deck.mjs`), que não está no repositório.
+
+## Publicação em kitsdobrasileirao.com
+
+- A retrospectiva fica em `/retrospectiva-2026/` (o conteúdo da raiz deste repositório).
+- `raiz-do-dominio/` tem o que vai direto em `public_html`: `robots.txt`, `sitemap.xml` e `favicon.ico`.
+- `og.jpg` é a imagem de compartilhamento (1200×630); o HTML dela está em `src/compartilhamento/og.html`.
+- `src/tools/wrap-site.mjs` gera o `index.html` do site com título, descrição, Open Graph e ícones.
