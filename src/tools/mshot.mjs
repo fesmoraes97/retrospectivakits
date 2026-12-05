@@ -1,5 +1,6 @@
 // Screenshots de cada slide em viewport de celular via CDP (Edge headless).
 // uso: node mshot.mjs <html> <outDir> <W> <H> [prefix]
+import { BROWSER } from './browser.mjs';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +10,7 @@ const [html, outDir, W = '390', H = '844', prefix = 'm'] = process.argv.slice(2)
 fs.mkdirSync(outDir, { recursive: true });
 const port = 9300 + Math.floor(Math.random() * 500);
 const udd = path.resolve(outDir, '.edge-' + port);
-const edge = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', [
+const edge = spawn(BROWSER, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${udd}`, '--no-first-run', '--allow-file-access-from-files', 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] }); edge.stderr.on('data', (d) => process.env.DBG && process.stderr.write(d));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

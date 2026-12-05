@@ -1,0 +1,5 @@
+src/out/
+src/node_modules/
+src/config.local.json
+.snap-*/
+.dbg-*/

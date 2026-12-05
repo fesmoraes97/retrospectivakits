@@ -1,0 +1,17 @@
+{
+  "name": "retrospectiva-kits-2026",
+  "private": true,
+  "description": "Build da Retrospectiva Kits do Brasileirão 2026",
+  "scripts": {
+    "analyze": "node tools/analyze.js",
+    "export": "node tools/export.js",
+    "deck": "node build-deck.mjs",
+    "site": "node tools/wrap-site.mjs out/deck.html ../index.html",
+    "build": "npm run analyze && npm run deck && npm run site",
+    "mshot": "node tools/mshot.mjs ../index.html out/shots 390 844",
+    "og": "node tools/snap.mjs compartilhamento/og.html 1200 630 out/og.jpg"
+  },
+  "optionalDependencies": {
+    "mupdf": "^1.26.0"
+  }
+}

@@ -1,17 +1,28 @@
-// Monta os dados do deck a partir de out/*.json, escolhe as camisas de cada slide,
-// renderiza os .ai correspondentes em PNG e injeta tudo no deck.html.
-import * as mupdf from 'mupdf';
+// Monta os dados do deck a partir de src/out/*.json (gerados por tools/analyze.js), escolhe as camisas
+// de cada slide e injeta tudo em deck.src.html -> src/out/deck.html.
+// As camisas já renderizadas ficam em img/ na raiz; só as que faltarem são renderizadas dos .ai
+// (precisa de CAMISAS configurado e do pacote mupdf). O mesmo vale para os patches (PATCHES_SRC).
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
+import { createHash } from 'crypto';
 
-const S = '../';
-const CAMISAS = 'C:/Users/Web 2/Desktop/Rodadas/Camisas';
-const IMG = S + 'deck/img';
+const SRC = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(SRC, '..'); // raiz do site (index.html, img/, patches/, logos/)
+const OUT = path.join(SRC, 'out');
+const cfgFile = path.join(SRC, 'config.local.json');
+const CFG = fs.existsSync(cfgFile) ? JSON.parse(fs.readFileSync(cfgFile, 'utf8')) : {};
+// pasta com <Clube>/Rodadas/<nº> ... .ai  e pasta com <Clube>/<patch>.svg e _Novos/
+const dirOf = (p) => (p ? path.resolve(SRC, p) : null); // caminhos relativos valem a partir de src/
+const CAMISAS = dirOf(process.env.CAMISAS || CFG.camisas);
+const PATCHES_SRC = dirOf(process.env.PATCHES_SRC || CFG.patches);
+// IMG_DIR: renderiza as camisas em outra pasta (útil para testar sem mexer em img/)
+const IMG = process.env.IMG_DIR ? path.resolve(process.env.IMG_DIR) : path.join(ROOT, 'img');
 fs.mkdirSync(IMG, { recursive: true });
+fs.mkdirSync(OUT, { recursive: true });
 
-const stats = JSON.parse(fs.readFileSync(S + 'out/stats.json', 'utf8'));
-const apps = JSON.parse(fs.readFileSync(S + 'out/apps.json', 'utf8'));
-const camisas = JSON.parse(fs.readFileSync(S + 'out/camisas.json', 'utf8')).rows;
+const stats = JSON.parse(fs.readFileSync(path.join(OUT, 'stats.json'), 'utf8'));
+const apps = JSON.parse(fs.readFileSync(path.join(OUT, 'apps.json'), 'utf8'));
 const TEAMS = stats.teams;
 const FOLDER = {
   CAM: 'Atlético MG', PAL: 'Palmeiras', CTB: 'Coritiba', RBB: 'RB Bragantino', INT: 'Internacional', CAP: 'Athletico PR',
@@ -23,6 +34,7 @@ const FOLDER = {
 const index = {};
 const fileFor = (tm, r) => {
   if (!index[tm]) {
+    if (!CAMISAS) throw new Error(`falta img/${tm}-${r}.png e a pasta de artes não foi configurada (CAMISAS ou src/config.local.json)`);
     const dir = path.join(CAMISAS, FOLDER[tm], 'Rodadas');
     index[tm] = {};
     for (const f of fs.readdirSync(dir)) {
@@ -222,7 +234,7 @@ const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/
 const patchPng = [];
 const patches = Object.fromEntries(Object.entries(PATCHES).map(([g, list]) => [g, list.map(([tms, src, rs, t]) => {
   const file = 'patches/' + slug(src.split('/')[1]) + '.svg';
-  patchPng.push({ src: S + 'deck/patches-src/' + src + '.svg', out: S + 'deck/' + file });
+  patchPng.push({ src, out: path.join(ROOT, file) });
   const ts = [].concat(tms);
   return { clubes: ts.map((tm) => ({ nome: CURTO[tm] || TEAMS[tm], crest: 'logos/escudos/' + tm + '.svg' })), file, r: rs, t, largo: ts.length > 3 };
 })]));
@@ -251,40 +263,90 @@ const DATA = {
   tempo, goldEx, silverEx, campeao, mirassol,
 };
 
-// --- renderiza as camisas
+// --- renderiza as camisas que ainda não existem em img/
 const WIDTH = 380;
-let bytes = 0;
+let mupdf = null;
+const renderAi = async (file, w) => {
+  mupdf ||= await import('mupdf').catch(() => { throw new Error('para renderizar camisas novas instale o mupdf: npm install (em src/)'); });
+  // libera tudo no fim: a memória do mupdf (wasm) não é recolhida sozinha e estoura em centenas de artes
+  const doc = mupdf.Document.openDocument(fs.readFileSync(file), 'application/pdf');
+  const page = doc.loadPage(0);
+  try {
+    const [x0, , x1] = page.getBounds();
+    const s = w / (x1 - x0);
+    const pix = page.toPixmap(mupdf.Matrix.scale(s, s), mupdf.ColorSpace.DeviceRGB, true);
+    try { return Buffer.from(pix.asPNG()); } finally { pix.destroy(); }
+  } finally { page.destroy(); doc.destroy(); }
+};
+let bytes = 0, novas = 0;
 for (const [key, { tm, r, w }] of wanted) {
   const out = path.join(IMG, `${key}.png`);
   if (!fs.existsSync(out)) {
-    const { file } = fileFor(tm, r);
-    const doc = mupdf.Document.openDocument(fs.readFileSync(file), 'application/pdf');
-    const page = doc.loadPage(0);
-    const [x0, , x1] = page.getBounds();
-    const s = (w || WIDTH) / (x1 - x0);
-    fs.writeFileSync(out, page.toPixmap(mupdf.Matrix.scale(s, s), mupdf.ColorSpace.DeviceRGB, true).asPNG());
+    fs.writeFileSync(out, await renderAi(fileFor(tm, r).file, w || WIDTH));
+    novas++;
   }
   bytes += fs.statSync(out).size;
 }
+console.log('camisas', wanted.size, '(renderizadas agora:', novas + ')', 'total', Math.round(bytes / 1024), 'KB');
+
+// --- patches: copia da pasta de origem só os que ainda não estão em patches/
 let pbytes = 0;
 for (const { src, out } of patchPng) {
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  const svg = fs.readFileSync(src, 'utf8');
-  if (/<script|on[a-z]+=|javascript:/i.test(svg)) throw new Error('svg com script: ' + src);
-  fs.writeFileSync(out, svg);
+  if (!fs.existsSync(out)) {
+    if (!PATCHES_SRC) throw new Error(`falta ${path.relative(ROOT, out)} e a pasta de patches não foi configurada (PATCHES_SRC ou src/config.local.json)`);
+    const svg = fs.readFileSync(path.join(PATCHES_SRC, src + '.svg'), 'utf8');
+    if (/<script|on[a-z]+=|javascript:/i.test(svg)) throw new Error('svg com script: ' + src);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, svg);
+  }
   pbytes += fs.statSync(out).size;
 }
 console.log('patches', patchPng.length, Math.round(pbytes / 1024), 'KB');
-fs.writeFileSync(S + 'deck/patches.json', JSON.stringify(patchPng.map((p) => p.out.replace(S + 'deck/', ''))));
-console.log('camisas', wanted.size, 'total', Math.round(bytes / 1024), 'KB');
-fs.writeFileSync(S + 'deck/data.json', JSON.stringify(DATA));
-fs.writeFileSync(S + 'deck/imgs.json', JSON.stringify([...wanted.keys()].map((k) => `img/${k}.png`)));
 
-// injeta no html se existir
-const tpl = S + 'deck/deck.src.html';
-if (fs.existsSync(tpl)) {
-  const logo = fs.readFileSync(S + 'deck/logo-paths.txt', 'utf8');
-  const html = fs.readFileSync(tpl, 'utf8').replace('/*__DATA__*/null', () => JSON.stringify(DATA)).replace('<!--__LOGO__-->', () => logo).replace('<!--__ICON__-->', () => logo.match(/<(path|polygon|rect|circle)[^>]*>/g).slice(0, 10).join(''));
-  fs.writeFileSync(S + 'deck/deck.html', html);
-  console.log('deck.html', html.length);
+// --- galeria: a camisa de cada clube em cada uma das 38 rodadas, em alta (GAL_W px de largura).
+// Camisas iguais viram um arquivo só (nome = clube + hash do conteúdo, em img/galeria/).
+// src/galeria-imgs.json guarda qual arquivo serve a cada clube/rodada: com ele o build não precisa
+// das artes de novo. Apague a linha (ou o arquivo) para renderizar outra vez.
+const GAL_W = 760;
+const GAL_DIR = path.join(ROOT, 'img', 'galeria');
+const galFile = path.join(SRC, 'galeria-imgs.json');
+const galMap = fs.existsSync(galFile) ? JSON.parse(fs.readFileSync(galFile, 'utf8')) : {};
+fs.mkdirSync(GAL_DIR, { recursive: true });
+// rodada sem arte: usa a arte do mesmo modelo na rodada mais próxima
+const kidOf = Object.fromEntries(apps.map((a) => [`${a.tm}-${a.r}`, a.kid]));
+const artFor = (tm, r) => {
+  fileFor(tm, 1); // carrega o índice do clube
+  if (index[tm][r]) return index[tm][r];
+  const kid = kidOf[`${tm}-${r}`];
+  const alt = Object.keys(index[tm]).map(Number).filter((x) => kidOf[`${tm}-${x}`] === kid).sort((a, b) => Math.abs(a - r) - Math.abs(b - r) || a - b)[0];
+  if (!alt) throw new Error(`sem arte para ${tm} rodada ${r}`);
+  console.log(`  galeria: ${tm} rodada ${r} sem arte, usando a da rodada ${alt} (${kid})`);
+  return index[tm][alt];
+};
+let gNovas = 0;
+for (const a of apps) {
+  const key = `${a.tm}-${a.r}`;
+  if (galMap[key] && fs.existsSync(path.join(GAL_DIR, galMap[key]))) continue;
+  const png = await renderAi(artFor(a.tm, a.r), GAL_W);
+  const name = `${a.tm}-${createHash('sha1').update(png).digest('hex').slice(0, 10)}.png`;
+  if (!fs.existsSync(path.join(GAL_DIR, name))) fs.writeFileSync(path.join(GAL_DIR, name), png);
+  galMap[key] = name; gNovas++;
 }
+fs.writeFileSync(galFile, JSON.stringify(Object.fromEntries(Object.entries(galMap).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))), null, 1));
+const usados = new Set(Object.values(galMap));
+for (const f of fs.readdirSync(GAL_DIR)) if (!usados.has(f)) fs.rmSync(path.join(GAL_DIR, f)); // sobras de renders antigos
+const gBytes = [...usados].reduce((t, f) => t + fs.statSync(path.join(GAL_DIR, f)).size, 0);
+console.log('galeria', apps.length, 'jogos,', usados.size, 'camisas distintas (renderizadas agora:', gNovas + ')', Math.round(gBytes / 1024), 'KB');
+// por clube, em ordem alfabética: [rodada, adversário, 'h'|'a', gols pró, gols contra, modelo, selo, arquivo, data]
+DATA.galeria = Object.values(R).map((T) => T.tm).sort((a, b) => TEAMS[a].localeCompare(TEAMS[b], 'pt-BR')).map((tm) => ({
+  tm, clube: TEAMS[tm], curto: CURTO[tm] || TEAMS[tm], ...posOf[tm],
+  jogos: apps.filter((a) => a.tm === tm).sort((a, b) => a.r - b.r)
+    .map((a) => [a.r, a.opp, a.side, a.gf, a.ga, modelo(a.kid), a.b || '', galMap[`${a.tm}-${a.r}`], a.d]),
+}));
+fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify(DATA));
+
+// --- injeta no modelo
+const logo = fs.readFileSync(path.join(SRC, 'logo-paths.txt'), 'utf8');
+const html = fs.readFileSync(path.join(SRC, 'deck.src.html'), 'utf8').replace('/*__DATA__*/null', () => JSON.stringify(DATA)).replace('<!--__LOGO__-->', () => logo).replace('<!--__ICON__-->', () => logo.match(/<(path|polygon|rect|circle)[^>]*>/g).slice(0, 10).join(''));
+fs.writeFileSync(path.join(OUT, 'deck.html'), html);
+console.log('out/deck.html', html.length);
