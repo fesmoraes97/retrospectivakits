@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+build.sh
+README.md
+src/node_modules
+src/out
+src/config.local.json
+.snap-*
+.dbg-*
